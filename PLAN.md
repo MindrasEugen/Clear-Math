@@ -96,7 +96,7 @@ Clear-math/
 │   │   ├── topics.js
 │   │   ├── schemas.js
 │   │   └── curriculum/
-│   │       ├── grade1/ ... grade7/   # numeri, spazio_e_figure, relazioni_e_funzioni, dati_e_previsioni, index.js (dati completi)
+│   │       ├── grade1/ ... grade8/   # numeri, spazio_e_figure, relazioni_e_funzioni, dati_e_previsioni, index.js (dati completi)
 │   │       └── index.js
 │   ├── types/
 │   │   └── index.d.ts
@@ -113,12 +113,13 @@ Clear-math/
 │       │   ├── grade4/   # completo (4 nuclei)
 │       │   ├── grade5/   # completo (4 nuclei)
 │       │   ├── grade6/   # completo (4 nuclei)
-│       │   └── grade7/   # completo (4 nuclei)
+│       │   ├── grade7/   # completo (4 nuclei)
+│       │   └── grade8/   # completo (4 nuclei)
 │       └── validators/
 │           └── grade1/
 ```
 
-**Nota**: i dati di curriculum (`src/data/curriculum/`) e i generatori di esercizi (`src/utils/exerciseGenerators/`) sono completi per i gradi 1-7 (Scuola Primaria + Gradi 6-7/Prima e Seconda Media della Secondaria di Primo Grado). I Gradi 8-13 sono ancora da iniziare (vedi programma dettagliato in appendice).
+**Nota**: i dati di curriculum (`src/data/curriculum/`) e i generatori di esercizi (`src/utils/exerciseGenerators/`) sono completi per i gradi 1-8: **tutta la Scuola Primaria (1-5) e tutta la Secondaria di Primo Grado (6-8)**. I Gradi 9-13 (Secondaria di Secondo Grado) sono ancora da iniziare (vedi programma dettagliato in appendice).
 
 ### Struttura Proposta
 
@@ -914,6 +915,38 @@ Secondo grado della Scuola Secondaria di Primo Grado implementato, sullo stesso 
 - **Assigned**: 2026-08-27
 - **Completed**: 2026-08-27
 - **Notes**: Verificato manualmente nel browser (`npm run dev`): selezione "Classe Seconda Media" dal GradeSelector, generazione scheda con tutti e 12 gli argomenti (72 esercizi), header scheda mostra correttamente "Classe Seconda Media", nessun errore in console. Build di produzione verificata (`npm run build`, nessun errore).
+
+---
+
+## 🎯 Grado 8 - Terza Media (Completato)
+
+Terzo e ultimo grado della Scuola Secondaria di Primo Grado implementato, sullo stesso modello di LOGIC-14→17 (Gradi 6-7). Con questo, **tutta la Scuola Secondaria di Primo Grado (Gradi 6-8) ha curriculum e generatori di esercizi completi**, e l'intera copertura Gradi 1-8 (Primaria + Secondaria I Grado) e completa.
+
+#### LOGIC-18: Implementare curriculum e generatori per Grado 8 (tutti i nuclei) ed entry point
+- **Owner**: React Engine
+- **Status**: IMPLEMENTED
+- **DependsOn**: -
+- **Acceptance**:
+  - File `src/data/curriculum/grade8/{numeri,spazio_e_figure,relazioni_e_funzioni,dati_e_previsioni,index}.js` creati, con 14 argomenti totali (4 Numeri, 4 Spazio e Figure, 3 Relazioni e Funzioni, 3 Dati e Previsioni) basati sul programma ministeriale per la Classe Terza Media (numeri relativi, potenze con esponente relativo, monomi, polinomi e prodotti notevoli; circonferenza/cerchio, archi/settori, solidi di rotazione, poliedri/peso specifico; principi di equivalenza ed equazioni di primo grado, problemi con le equazioni, geometria analitica; variabili discrete/continue, probabilita composta e condizionata, interpretazione critica dei dati)
+  - File `src/utils/exerciseGenerators/grade8/{numeri,spazio_e_figure,relazioni_e_funzioni,dati_e_previsioni,index}.js` creati con `generateGrade8Exercises(topicId, difficulty, count)`, struttura esercizio coerente con i generatori di Grado 1-7
+- **Files**: `src/data/curriculum/grade8/`, `src/utils/exerciseGenerators/grade8/`
+- **Assigned**: 2026-08-27
+- **Completed**: 2026-08-27
+- **Notes**: Verificato con smoke test Node su tutte le 42 combinazioni argomento/difficolta (14 argomenti × 3 livelli × 20 esercizi = 840 esercizi), nessun errore o valore `undefined`/`NaN`. Campioni verificati manualmente per correttezza matematica (prodotti notevoli, volumi di cilindro/cono/sfera con π≈3.14, distanza tra punti nel piano cartesiano, retta y=mx+q, probabilita condizionata senza reinserimento). Corretto un piccolo difetto cosmetico nel generatore prodotti notevoli (coefficiente 1 mostrato come "1x²" invece di "x²") prima del commit finale.
+
+#### LOGIC-19: Integrare Grado 8 nell'entry point globale e nella UI
+- **Owner**: React Engine
+- **Status**: IMPLEMENTED
+- **DependsOn**: LOGIC-18
+- **Acceptance**:
+  - Aggiorna `src/data/curriculum/index.js`: import/export di `grade8/index.js`, voce `8` in `allGrades`, messaggi aggiornati a "Gradi 1-8"
+  - Aggiorna `src/utils/exerciseGenerators/index.js`: `case 8` in `generateExercises`, voce `8` in `getGeneratorsStatus()`
+  - Aggiorna `src/context/AppContext.jsx`: limite di `setSelectedGrade` esteso da 7 a 8
+  - Aggiorna `src/components/GradeSelector.jsx`: aggiunta opzione "Classe Terza Media" (grado 8), limite esteso a 8
+- **Files**: `src/data/curriculum/index.js`, `src/utils/exerciseGenerators/index.js`, `src/context/AppContext.jsx`, `src/components/GradeSelector.jsx`
+- **Assigned**: 2026-08-27
+- **Completed**: 2026-08-27
+- **Notes**: Verificato manualmente nel browser (`npm run dev`): selezione "Classe Terza Media" dal GradeSelector, generazione scheda con tutti e 14 gli argomenti (84 esercizi), header scheda mostra correttamente "Classe Terza Media", nessun errore in console. Build di produzione verificata (`npm run build`, nessun errore). Notato (non corretto, preesistente da Grado 5/6) un difetto cosmetico minore: l'icona `exponent` non e un nome valido di Material Symbols e viene mostrata come testo letterale "EXPON" nella sidebar per i tre argomenti di potenze (Gradi 5, 6, 8).
 
 ---
 

@@ -1,6 +1,6 @@
 /**
  * Curriculum Completo - Clear-Math
- * Esportazione unificata di tutti i curriculum per i gradi 1-7 (Scuola Primaria e Secondaria di Primo Grado)
+ * Esportazione unificata di tutti i curriculum per i gradi 1-8 (Scuola Primaria e Secondaria di Primo Grado)
  * Basato sulle Indicazioni Nazionali MIM e Quadri INVALSI
  */
 
@@ -12,6 +12,7 @@ import * as grade4Exports from './grade4/index.js';
 import * as grade5Exports from './grade5/index.js';
 import * as grade6Exports from './grade6/index.js';
 import * as grade7Exports from './grade7/index.js';
+import * as grade8Exports from './grade8/index.js';
 
 // Re-export di tutto per retrocompatibilità
 export * from './grade1/index.js';
@@ -21,6 +22,7 @@ export * from './grade4/index.js';
 export * from './grade5/index.js';
 export * from './grade6/index.js';
 export * from './grade7/index.js';
+export * from './grade8/index.js';
 
 // Estrai i nomi necessari per allGrades
 const grade1Info = grade1Exports.grade1Info;
@@ -64,6 +66,12 @@ const grade7Topics = grade7Exports.grade7Topics;
 const grade7Curriculum = grade7Exports.grade7Curriculum;
 const grade7Stats = grade7Exports.grade7Stats;
 const grade7TopicMap = grade7Exports.grade7TopicMap;
+
+const grade8Info = grade8Exports.grade8Info;
+const grade8Topics = grade8Exports.grade8Topics;
+const grade8Curriculum = grade8Exports.grade8Curriculum;
+const grade8Stats = grade8Exports.grade8Stats;
+const grade8TopicMap = grade8Exports.grade8TopicMap;
 
 /**
  * Mappa di tutti i gradi disponibili
@@ -117,18 +125,25 @@ export const allGrades = {
     curriculum: grade7Curriculum,
     stats: grade7Stats,
     topicMap: grade7TopicMap
+  },
+  8: {
+    info: grade8Info,
+    topics: grade8Topics,
+    curriculum: grade8Curriculum,
+    stats: grade8Stats,
+    topicMap: grade8TopicMap
   }
 };
 
 /**
  * Ottieni informazioni su un grado specifico
- * @param {number} gradeNumber - Numero del grado (1-7)
+ * @param {number} gradeNumber - Numero del grado (1-8)
  * @returns {Object} Informazioni complete sul grado
  */
 export const getGradeInfo = (gradeNumber) => {
   const grade = allGrades[gradeNumber];
   if (!grade) {
-    console.warn(`Grado ${gradeNumber} non trovato. Gradi disponibili: 1-7`);
+    console.warn(`Grado ${gradeNumber} non trovato. Gradi disponibili: 1-8`);
     return null;
   }
   return grade;
