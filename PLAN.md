@@ -96,7 +96,7 @@ Clear-math/
 │   │   ├── topics.js
 │   │   ├── schemas.js
 │   │   └── curriculum/
-│   │       ├── grade1/ ... grade6/   # numeri, spazio_e_figure, relazioni_e_funzioni, dati_e_previsioni, index.js (dati completi)
+│   │       ├── grade1/ ... grade7/   # numeri, spazio_e_figure, relazioni_e_funzioni, dati_e_previsioni, index.js (dati completi)
 │   │       └── index.js
 │   ├── types/
 │   │   └── index.d.ts
@@ -112,12 +112,13 @@ Clear-math/
 │       │   ├── grade3/   # completo (4 nuclei)
 │       │   ├── grade4/   # completo (4 nuclei)
 │       │   ├── grade5/   # completo (4 nuclei)
-│       │   └── grade6/   # completo (4 nuclei)
+│       │   ├── grade6/   # completo (4 nuclei)
+│       │   └── grade7/   # completo (4 nuclei)
 │       └── validators/
 │           └── grade1/
 ```
 
-**Nota**: i dati di curriculum (`src/data/curriculum/`) e i generatori di esercizi (`src/utils/exerciseGenerators/`) sono completi per i gradi 1-6 (Scuola Primaria + Grado 6/Prima Media della Secondaria di Primo Grado). I Gradi 7-13 sono ancora da iniziare (vedi programma dettagliato in appendice).
+**Nota**: i dati di curriculum (`src/data/curriculum/`) e i generatori di esercizi (`src/utils/exerciseGenerators/`) sono completi per i gradi 1-7 (Scuola Primaria + Gradi 6-7/Prima e Seconda Media della Secondaria di Primo Grado). I Gradi 8-13 sono ancora da iniziare (vedi programma dettagliato in appendice).
 
 ### Struttura Proposta
 
@@ -881,6 +882,38 @@ Primo grado della Scuola Secondaria di Primo Grado implementato, sul modello di 
 - **Assigned**: 2026-08-27
 - **Completed**: 2026-08-27
 - **Notes**: Verificato manualmente nel browser (`npm run dev`): selezione "Classe Prima Media" dal GradeSelector, generazione scheda con tutti e 16 gli argomenti (96 esercizi), header scheda mostra correttamente "Classe Prima Media", nessun errore in console. Build di produzione verificata (`npm run build`, nessun errore).
+
+---
+
+## 🎯 Grado 7 - Seconda Media (Completato)
+
+Secondo grado della Scuola Secondaria di Primo Grado implementato, sullo stesso modello di LOGIC-14/15 (Grado 6). Curriculum dati e generatori di esercizi completi per tutti e 4 i nuclei.
+
+#### LOGIC-16: Implementare curriculum e generatori per Grado 7 (tutti i nuclei) ed entry point
+- **Owner**: React Engine
+- **Status**: IMPLEMENTED
+- **DependsOn**: -
+- **Acceptance**:
+  - File `src/data/curriculum/grade7/{numeri,spazio_e_figure,relazioni_e_funzioni,dati_e_previsioni,index}.js` creati, con 12 argomenti totali (3 per nucleo) basati sul programma ministeriale per la Classe Seconda Media (frazioni generatrici di decimali finiti/periodici semplici/misti, radice quadrata e radicali, rapporti e proporzioni con proprieta del comporre e terzo proporzionale, equiestensione e aree, Teorema di Pitagora, similitudine/Talete/primo teorema di Euclide, proporzionalita diretta e inversa, problema del tre e ripartizione semplice, eventi/spazio campionario/probabilita classica/eventi compatibili-unione-intersezione)
+  - File `src/utils/exerciseGenerators/grade7/{numeri,spazio_e_figure,relazioni_e_funzioni,dati_e_previsioni,index}.js` creati con `generateGrade7Exercises(topicId, difficulty, count)`, struttura esercizio coerente con i generatori di Grado 1-6
+- **Files**: `src/data/curriculum/grade7/`, `src/utils/exerciseGenerators/grade7/`
+- **Assigned**: 2026-08-27
+- **Completed**: 2026-08-27
+- **Notes**: Verificato con smoke test Node su tutte le 36 combinazioni argomento/difficolta (12 argomenti × 3 livelli × 20 esercizi = 720 esercizi), nessun errore o valore `undefined`/`NaN`. Campioni verificati manualmente per correttezza matematica (frazione generatrice di decimale periodico misto con formula antiperiodo/periodo, teorema di Talete, primo teorema di Euclide, proporzionalita inversa velocita/tempo, unione di eventi nel lancio di un dado).
+
+#### LOGIC-17: Integrare Grado 7 nell'entry point globale e nella UI
+- **Owner**: React Engine
+- **Status**: IMPLEMENTED
+- **DependsOn**: LOGIC-16
+- **Acceptance**:
+  - Aggiorna `src/data/curriculum/index.js`: import/export di `grade7/index.js`, voce `7` in `allGrades`, messaggi aggiornati a "Gradi 1-7"
+  - Aggiorna `src/utils/exerciseGenerators/index.js`: `case 7` in `generateExercises`, voce `7` in `getGeneratorsStatus()`
+  - Aggiorna `src/context/AppContext.jsx`: limite di `setSelectedGrade` esteso da 6 a 7
+  - Aggiorna `src/components/GradeSelector.jsx`: aggiunta opzione "Classe Seconda Media" (grado 7), limite esteso a 7
+- **Files**: `src/data/curriculum/index.js`, `src/utils/exerciseGenerators/index.js`, `src/context/AppContext.jsx`, `src/components/GradeSelector.jsx`
+- **Assigned**: 2026-08-27
+- **Completed**: 2026-08-27
+- **Notes**: Verificato manualmente nel browser (`npm run dev`): selezione "Classe Seconda Media" dal GradeSelector, generazione scheda con tutti e 12 gli argomenti (72 esercizi), header scheda mostra correttamente "Classe Seconda Media", nessun errore in console. Build di produzione verificata (`npm run build`, nessun errore).
 
 ---
 

@@ -26,7 +26,7 @@ export function AppProvider({ children }) {
     return saved ? new Set(JSON.parse(saved)) : new Set();
   });
   
-  // Grado selezionato (1-6)
+  // Grado selezionato (1-7)
   const [selectedGrade, setSelectedGradeState] = useState(() => {
     const saved = localStorage.getItem('selectedGrade');
     return saved ? parseInt(saved, 10) : 1;
@@ -207,7 +207,7 @@ export function AppProvider({ children }) {
   // Cambia grado (con reset stato correlato)
   const setSelectedGrade = (gradeNumber) => {
     const gradeNum = parseInt(gradeNumber, 10);
-    if (gradeNum < 1 || gradeNum > 6 || isNaN(gradeNum)) return;
+    if (gradeNum < 1 || gradeNum > 7 || isNaN(gradeNum)) return;
 
     // Reset esercizi
     setExercises({});
