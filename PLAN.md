@@ -96,7 +96,7 @@ Clear-math/
 │   │   ├── topics.js
 │   │   ├── schemas.js
 │   │   └── curriculum/
-│   │       ├── grade1/ ... grade5/   # numeri, spazio_e_figure, relazioni_e_funzioni, dati_e_previsioni, index.js (dati completi)
+│   │       ├── grade1/ ... grade6/   # numeri, spazio_e_figure, relazioni_e_funzioni, dati_e_previsioni, index.js (dati completi)
 │   │       └── index.js
 │   ├── types/
 │   │   └── index.d.ts
@@ -108,15 +108,16 @@ Clear-math/
 │       ├── exerciseGenerators/
 │       │   ├── index.js
 │       │   ├── grade1/   # completo (4 nuclei)
-│       │   ├── grade2/   # in completamento
-│       │   ├── grade3/   # vuoto
-│       │   ├── grade4/   # vuoto
-│       │   └── grade5/   # vuoto
+│       │   ├── grade2/   # completo (4 nuclei)
+│       │   ├── grade3/   # completo (4 nuclei)
+│       │   ├── grade4/   # completo (4 nuclei)
+│       │   ├── grade5/   # completo (4 nuclei)
+│       │   └── grade6/   # completo (4 nuclei)
 │       └── validators/
 │           └── grade1/
 ```
 
-**Nota**: i dati di curriculum (`src/data/curriculum/`) sono completi per i gradi 1-5. I generatori di esercizi (`src/utils/exerciseGenerators/`) coprono per intero solo il Grado 1; il Grado 2 è in completamento (vedi task LOGIC-02→07); i Gradi 3-5 sono ancora da iniziare (vedi task LOGIC-08+).
+**Nota**: i dati di curriculum (`src/data/curriculum/`) e i generatori di esercizi (`src/utils/exerciseGenerators/`) sono completi per i gradi 1-6 (Scuola Primaria + Grado 6/Prima Media della Secondaria di Primo Grado). I Gradi 7-13 sono ancora da iniziare (vedi programma dettagliato in appendice).
 
 ### Struttura Proposta
 
@@ -848,6 +849,38 @@ Le due funzionalita "Alta Priorita" indicate in README come prossimi passi sono 
 - **Aggiornamento 27 Agosto 2026**: entrambi gli item lasciati in sospeso sono stati chiusi.
   - Nome della classe in `WorkspacePage.jsx`: verificato che usa gia' `getGradeInfo(selectedGrade)?.info?.className` (non piu' hardcoded); nessuna modifica necessaria.
   - "Sfida Rapida" nel Centro Ripasso (`ReviewPage.jsx`): ogni sfida ora genera un `id` univoco e, alla verifica della risposta, chiama `recordAnswerResults` di `AppContext` esattamente come gli esercizi delle schede, cosi' "Risolti Oggi" e "Risposte Corrette" includono anche i tentativi della sfida rapida (contati una sola volta per sfida grazie al `recordedExerciseIds` gia' esistente).
+
+---
+
+## 🎯 Grado 6 - Prima Media (Completato)
+
+Primo grado della Scuola Secondaria di Primo Grado implementato, sul modello di LOGIC-08→13 (Gradi 3-5). Curriculum dati e generatori di esercizi completi per tutti e 4 i nuclei.
+
+#### LOGIC-14: Implementare curriculum e generatori per Grado 6 (tutti i nuclei) ed entry point
+- **Owner**: React Engine
+- **Status**: IMPLEMENTED
+- **DependsOn**: -
+- **Acceptance**:
+  - File `src/data/curriculum/grade6/{numeri,spazio_e_figure,relazioni_e_funzioni,dati_e_previsioni,index}.js` creati, con 16 argomenti totali (5 Numeri, 5 Spazio e Figure, 3 Relazioni e Funzioni, 3 Dati e Previsioni) basati sul programma ministeriale per la Classe Prima Media (insiemi N/Q+, espressioni, numeri primi/M.C.D./m.c.m., frazioni, potenze, enti geometrici, segmenti, angoli sessagesimali, poligoni, triangoli, piano cartesiano, misure, frequenze e indici di posizione statistici)
+  - File `src/utils/exerciseGenerators/grade6/{numeri,spazio_e_figure,relazioni_e_funzioni,dati_e_previsioni,index}.js` creati con `generateGrade6Exercises(topicId, difficulty, count)`, struttura esercizio coerente con i generatori di Grado 1-5
+- **Files**: `src/data/curriculum/grade6/`, `src/utils/exerciseGenerators/grade6/`
+- **Assigned**: 2026-08-27
+- **Completed**: 2026-08-27
+- **Notes**: Verificato con smoke test Node su tutte le 48 combinazioni argomento/difficolta (16 argomenti × 3 livelli × 15 esercizi = 720 esercizi), nessun errore o valore `undefined`/`NaN`. Campioni verificati manualmente per correttezza matematica (somma frazioni con denominatori diversi via m.c.m., disuguaglianza triangolare, punto medio nel piano cartesiano, mediana pari/dispari).
+
+#### LOGIC-15: Integrare Grado 6 nell'entry point globale e nella UI
+- **Owner**: React Engine
+- **Status**: IMPLEMENTED
+- **DependsOn**: LOGIC-14
+- **Acceptance**:
+  - Aggiorna `src/data/curriculum/index.js`: import/export di `grade6/index.js`, voce `6` in `allGrades`, messaggi aggiornati a "Gradi 1-6"
+  - Aggiorna `src/utils/exerciseGenerators/index.js`: `case 6` in `generateExercises`, voce `6` in `getGeneratorsStatus()`
+  - Aggiorna `src/context/AppContext.jsx`: limite di `setSelectedGrade` esteso da 5 a 6
+  - Aggiorna `src/components/GradeSelector.jsx`: aggiunta opzione "Classe Prima Media" (grado 6), limite esteso a 6
+- **Files**: `src/data/curriculum/index.js`, `src/utils/exerciseGenerators/index.js`, `src/context/AppContext.jsx`, `src/components/GradeSelector.jsx`
+- **Assigned**: 2026-08-27
+- **Completed**: 2026-08-27
+- **Notes**: Verificato manualmente nel browser (`npm run dev`): selezione "Classe Prima Media" dal GradeSelector, generazione scheda con tutti e 16 gli argomenti (96 esercizi), header scheda mostra correttamente "Classe Prima Media", nessun errore in console. Build di produzione verificata (`npm run build`, nessun errore).
 
 ---
 
