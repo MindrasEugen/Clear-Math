@@ -3,13 +3,15 @@ import { Button, Card, Row, Col, Badge, Form, ListGroup } from 'react-bootstrap'
 import { useAppContext } from '../context/AppContext';
 import { COLORS, FONTS } from '../data/constants';
 import { randomInt, randomChoice } from '../utils/random';
+import { getGradeInfo } from '../data/curriculum/index.js';
 
 /**
  * Pagina Centro Ripasso
  * Contiene sfida quotidiana, statistiche e consigli di studio
  */
 export default function ReviewPage() {
-  const { selectedCount, totalExercises, progressStats, recordAnswerResults } = useAppContext();
+  const { selectedCount, totalExercises, progressStats, recordAnswerResults, selectedGrade } = useAppContext();
+  const gradeLabel = getGradeInfo(selectedGrade)?.info?.className || '';
 
   // Stato locale per la sfida
   const [challenge, setChallenge] = useState({
@@ -132,7 +134,22 @@ export default function ReviewPage() {
         >
           Centro di Ripasso
         </h1>
-        <p 
+        {gradeLabel && (
+          <p
+            className="mb-2"
+            style={{
+              fontFamily: FONTS.BODY,
+              fontSize: '14px',
+              fontWeight: '600',
+              color: COLORS.PRIMARY_LIGHT,
+              textTransform: 'uppercase',
+              letterSpacing: '0.5px'
+            }}
+          >
+            {gradeLabel}
+          </p>
+        )}
+        <p
           className="mx-auto mb-0"
           style={{
             fontFamily: FONTS.BODY,

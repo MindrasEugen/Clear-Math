@@ -968,6 +968,16 @@ Corretto anche un piccolo dettaglio di spaziatura nell'hint di `grado7_numeri_ra
 
 ---
 
+## 🎯 Etichetta Classe nel Centro di Ripasso (27 Agosto 2026)
+
+Su segnalazione dell'utente ("nella sezione centro ripasso, viene applicata la stessa classe scelta per il grado scolastico?"), verificato che `ReviewPage.jsx` non mostrava da nessuna parte il grado/classe selezionato (a differenza di `WorkspacePage.jsx`, che gia lo mostra nell'header della scheda). Inoltre e emerso che la "Sfida Rapida" e i "Consigli di Studio" sono completamente indipendenti dal grado selezionato (stessa aritmetica semplice e stessi consigli generici per qualsiasi classe) — segnalato all'utente, che ha scelto di intervenire solo sulla visibilita dell'etichetta, lasciando invariati sfida e consigli.
+
+- **Fix**: aggiunta l'etichetta del grado (es. "CLASSE TERZA MEDIA") sotto il titolo "Centro di Ripasso" in `ReviewPage.jsx`, derivata da `getGradeInfo(selectedGrade)` esattamente come in `WorkspacePage.jsx`. Verificato nel browser per Grado 1 ("CLASSE PRIMA PRIMARIA") e Grado 8 ("CLASSE TERZA MEDIA"), nessun errore in console.
+- **Files**: `src/pages/ReviewPage.jsx`
+- **Non incluso (per scelta esplicita dell'utente)**: la Sfida Rapida non usa i generatori di esercizi del grado selezionato (resta aritmetica generica) e i Consigli di Studio non sono adattati per fascia scolastica.
+
+---
+
 ## 📚 Appendice: Programma Ministeriale Dettagliato
 
 *Fonte: Indicazioni Nazionali MIM, Quadri di Riferimento INVALSI*
