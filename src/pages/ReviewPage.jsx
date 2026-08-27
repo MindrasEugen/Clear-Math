@@ -9,12 +9,13 @@ import { randomInt, randomChoice } from '../utils/random';
  * Contiene sfida quotidiana, statistiche e consigli di studio
  */
 export default function ReviewPage() {
-  const { selectedCount, totalExercises, progressStats } = useAppContext();
-  
+  const { selectedCount, totalExercises, progressStats, recordAnswerResults } = useAppContext();
+
   // Stato locale per la sfida
   const [challenge, setChallenge] = useState({
     question: '24 × 5 = ?',
-    answer: '120'
+    answer: '120',
+    id: 'sfida-iniziale'
   });
   const [userAnswer, setUserAnswer] = useState('');
   const [feedback, setFeedback] = useState(null);
@@ -25,7 +26,7 @@ export default function ReviewPage() {
     const operations = ['+', '-', '×', '÷'];
     const op = randomChoice(operations);
     let question, answer;
-    
+
     if (op === '+' || op === '-') {
       const a = randomInt(10, 100);
       const b = randomInt(10, 100);
@@ -49,8 +50,8 @@ export default function ReviewPage() {
       question = `${a * b} ÷ ${a} = ?`;
       answer = String(b);
     }
-    
-    setChallenge({ question, answer });
+
+    setChallenge({ question, answer, id: `sfida-${Date.now()}-${Math.random().toString(36).slice(2, 8)}` });
     setUserAnswer('');
     setFeedback(null);
     setIsCorrect(null);
@@ -59,10 +60,12 @@ export default function ReviewPage() {
   // Verifica risposta
   const checkAnswer = () => {
     if (!userAnswer.trim()) return;
-    
+
     const isCorrect = userAnswer.trim() === challenge.answer;
     setIsCorrect(isCorrect);
     setFeedback(isCorrect ? 'Corretto! ✓' : `Sbagliato. La risposta corretta è: ${challenge.answer}`);
+    // Registra il tentativo nelle statistiche di progresso persistite (una sola volta per sfida)
+    recordAnswerResults([{ exerciseId: challenge.id, correct: isCorrect }]);
   };
 
   // Handler change input

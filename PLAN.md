@@ -845,7 +845,9 @@ Le due funzionalita "Alta Priorita" indicate in README come prossimi passi sono 
 - **Assigned**: 2026-08-13
 - **Completed**: 2026-08-13
 - **Notes**: Verificato nel browser: risposta corretta/sbagliata segnalate correttamente, statistiche persistite correttamente anche dopo un refresh completo della pagina (non solo navigazione client-side). Il confronto risposta e "best effort" (normalizzato ma esatto) coerente con il formato di `exercise.answer.value` gia usato dai generatori; non gestisce equivalenze semantiche (es. "1/2" vs "0.5").
-- **Non incluso in questa iterazione**: nome della classe corretto in `WorkspacePage.jsx` (era hardcoded "Classe Quarta Elementare", ora usa `getGradeInfo(selectedGrade)`); la "Sfida Rapida" nel Centro Ripasso resta un mini-gioco a se, non ancora integrata nelle statistiche di progresso persistite.
+- **Aggiornamento 27 Agosto 2026**: entrambi gli item lasciati in sospeso sono stati chiusi.
+  - Nome della classe in `WorkspacePage.jsx`: verificato che usa gia' `getGradeInfo(selectedGrade)?.info?.className` (non piu' hardcoded); nessuna modifica necessaria.
+  - "Sfida Rapida" nel Centro Ripasso (`ReviewPage.jsx`): ogni sfida ora genera un `id` univoco e, alla verifica della risposta, chiama `recordAnswerResults` di `AppContext` esattamente come gli esercizi delle schede, cosi' "Risolti Oggi" e "Risposte Corrette" includono anche i tentativi della sfida rapida (contati una sola volta per sfida grazie al `recordedExerciseIds` gia' esistente).
 
 ---
 
