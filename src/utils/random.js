@@ -7,10 +7,18 @@ let randomSeed = 1;
 
 /**
  * Genera un numero casuale tra min e max (inclusi)
+ *
+ * Nota: il range e ricavato scalando l'intero a 32 bit generato (usando i bit
+ * piu significativi), non con l'operatore modulo. I bit meno significativi di
+ * un LCG hanno periodi molto piu corti di quelli piu significativi: usarli
+ * direttamente con `% range` (specialmente per range piccoli e potenze di 2,
+ * frequenti nei generatori di esercizi) puo far collassare la sequenza in
+ * cicli cortissimi (es. solo 2 valori alternati), indipendentemente dal seed.
  */
 export function randomInt(min, max) {
   randomSeed = (randomSeed * 1664525 + 1013904223) >>> 0;
-  return min + (randomSeed % (max - min + 1));
+  const range = max - min + 1;
+  return min + Math.floor((randomSeed / 4294967296) * range);
 }
 
 /**
