@@ -4,9 +4,9 @@ import { COLORS, FONTS } from '../data/constants';
 
 /**
  * Componente GradeSelector
- * Permette di selezionare il grado scolastico (1-8)
+ * Permette di selezionare il grado scolastico (1-9)
  *
- * @param {number} selectedGrade - Grado attualmente selezionato (1-8)
+ * @param {number} selectedGrade - Grado attualmente selezionato (1-9)
  * @param {function} onGradeChange - Callback quando cambia il grado
  * @param {boolean} disabled - Disabilita il selettore
  */
@@ -19,12 +19,13 @@ export default function GradeSelector({ selectedGrade, onGradeChange, disabled =
     5: 'Classe Quinta',
     6: 'Classe Prima Media',
     7: 'Classe Seconda Media',
-    8: 'Classe Terza Media'
+    8: 'Classe Terza Media',
+    9: 'Classe Prima Superiore'
   };
 
   const handleGradeChange = (event) => {
     const grade = parseInt(event.target.value, 10);
-    if (!isNaN(grade) && grade >= 1 && grade <= 8) {
+    if (!isNaN(grade) && grade >= 1 && grade <= 9) {
       onGradeChange(grade);
     }
   };

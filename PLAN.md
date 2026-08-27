@@ -96,7 +96,7 @@ Clear-math/
 │   │   ├── topics.js
 │   │   ├── schemas.js
 │   │   └── curriculum/
-│   │       ├── grade1/ ... grade8/   # numeri, spazio_e_figure, relazioni_e_funzioni, dati_e_previsioni, index.js (dati completi)
+│   │       ├── grade1/ ... grade9/   # numeri, spazio_e_figure, relazioni_e_funzioni, dati_e_previsioni, index.js (dati completi)
 │   │       └── index.js
 │   ├── types/
 │   │   └── index.d.ts
@@ -114,12 +114,13 @@ Clear-math/
 │       │   ├── grade5/   # completo (4 nuclei)
 │       │   ├── grade6/   # completo (4 nuclei)
 │       │   ├── grade7/   # completo (4 nuclei)
-│       │   └── grade8/   # completo (4 nuclei)
+│       │   ├── grade8/   # completo (4 nuclei)
+│       │   └── grade9/   # completo (4 nuclei)
 │       └── validators/
 │           └── grade1/
 ```
 
-**Nota**: i dati di curriculum (`src/data/curriculum/`) e i generatori di esercizi (`src/utils/exerciseGenerators/`) sono completi per i gradi 1-8: **tutta la Scuola Primaria (1-5) e tutta la Secondaria di Primo Grado (6-8)**. I Gradi 9-13 (Secondaria di Secondo Grado) sono ancora da iniziare (vedi programma dettagliato in appendice).
+**Nota**: i dati di curriculum (`src/data/curriculum/`) e i generatori di esercizi (`src/utils/exerciseGenerators/`) sono completi per i gradi 1-9: **tutta la Scuola Primaria (1-5), tutta la Secondaria di Primo Grado (6-8) e il primo anno della Secondaria di Secondo Grado (9)**. I Gradi 10-13 sono ancora da iniziare (vedi programma dettagliato in appendice).
 
 ### Struttura Proposta
 
@@ -975,6 +976,40 @@ Su segnalazione dell'utente ("nella sezione centro ripasso, viene applicata la s
 - **Fix**: aggiunta l'etichetta del grado (es. "CLASSE TERZA MEDIA") sotto il titolo "Centro di Ripasso" in `ReviewPage.jsx`, derivata da `getGradeInfo(selectedGrade)` esattamente come in `WorkspacePage.jsx`. Verificato nel browser per Grado 1 ("CLASSE PRIMA PRIMARIA") e Grado 8 ("CLASSE TERZA MEDIA"), nessun errore in console.
 - **Files**: `src/pages/ReviewPage.jsx`
 - **Non incluso (per scelta esplicita dell'utente)**: la Sfida Rapida non usa i generatori di esercizi del grado selezionato (resta aritmetica generica) e i Consigli di Studio non sono adattati per fascia scolastica.
+
+---
+
+## 🎯 Grado 9 - Prima Superiore (Completato)
+
+Primo grado della Scuola Secondaria di Secondo Grado implementato. Rispetto ai Gradi 1-8, il programma cambia natura: piu algebra simbolica (insiemi, logica, scomposizione, frazioni algebriche, equazioni/disequazioni con verso) e geometria assiomatica (criteri di congruenza, postulati) invece del solo calcolo numerico. Curriculum e generatori progettati per restare compatibili con la struttura esistente (risposta singola verificabile via stringa esatta).
+
+#### LOGIC-20: Implementare curriculum e generatori per Grado 9 (tutti i nuclei) ed entry point
+- **Owner**: React Engine
+- **Status**: IMPLEMENTED
+- **DependsOn**: -
+- **Acceptance**:
+  - File `src/data/curriculum/grade9/{numeri,spazio_e_figure,relazioni_e_funzioni,dati_e_previsioni,index}.js` creati, con 15 argomenti totali (5 Numeri e Algebra, 4 Spazio e Figure, 4 Relazioni e Funzioni, 2 Dati e Previsioni) basati sul programma ministeriale per la Classe Prima Superiore (insiemi/logica, insiemi numerici N-Z-Q, prodotti notevoli, scomposizione di polinomi/Ruffini, frazioni algebriche con C.E.; congruenza dei triangoli, rette parallele/trasversale, quadrilateri, fondamenti di geometria razionale; equazioni fratte, equazioni determinate/indeterminate/impossibili, disequazioni con inversione del verso, sistemi di disequazioni; dati raggruppati in classi, deviazione standard e varianza)
+  - File `src/utils/exerciseGenerators/grade9/{numeri,spazio_e_figure,relazioni_e_funzioni,dati_e_previsioni,index}.js` creati con `generateGrade9Exercises(topicId, difficulty, count)`, struttura esercizio coerente con i generatori di Grado 1-8
+- **Files**: `src/data/curriculum/grade9/`, `src/utils/exerciseGenerators/grade9/`
+- **Assigned**: 2026-08-27
+- **Completed**: 2026-08-27
+- **Notes**: Verificato con smoke test Node su tutte le 45 combinazioni argomento/difficolta (15 argomenti × 3 livelli × 25 esercizi = 1125 esercizi), nessun errore, nessun `undefined`/`NaN`, nessuna ricorrenza del pattern "+ -" (controllo esplicito dato l'uso estensivo di numeri con segno). Campioni verificati a mano (scomposizione trinomio/differenza di cubi, equazioni fratte determinate/indeterminate/impossibili, disequazioni con e senza inversione del verso, sistemi di disequazioni, varianza/deviazione standard). Corretti due piccoli difetti cosmetici trovati durante la verifica: frazione algebrica semplificata mostrava "/1" ridondante quando il denominatore si riduceva a 1; il denominatore di un'equazione fratta con termine noto zero mostrava "x - 0" invece di "x".
+
+#### LOGIC-21: Integrare Grado 9 nell'entry point globale e nella UI
+- **Owner**: React Engine
+- **Status**: IMPLEMENTED
+- **DependsOn**: LOGIC-20
+- **Acceptance**:
+  - Aggiorna `src/data/curriculum/index.js`: import/export di `grade9/index.js`, voce `9` in `allGrades`, messaggi aggiornati a "Gradi 1-9"
+  - Aggiorna `src/utils/exerciseGenerators/index.js`: `case 9` in `generateExercises`, voce `9` in `getGeneratorsStatus()`
+  - Aggiorna `src/context/AppContext.jsx`: limite di `setSelectedGrade` esteso da 8 a 9
+  - Aggiorna `src/components/GradeSelector.jsx`: aggiunta opzione "Classe Prima Superiore" (grado 9), limite esteso a 9
+- **Files**: `src/data/curriculum/index.js`, `src/utils/exerciseGenerators/index.js`, `src/context/AppContext.jsx`, `src/components/GradeSelector.jsx`
+- **Assigned**: 2026-08-27
+- **Completed**: 2026-08-27
+- **Notes**: Verificato manualmente nel browser (`npm run dev`): selezione "Classe Prima Superiore" dal GradeSelector, generazione scheda con tutti e 15 gli argomenti (90 esercizi), header scheda corretto, nessun errore in console. Testato anche il flusso "Verifica Risposte" su 18 esercizi (disequazioni con verso, equazioni fratte incluso caso limite x=0, condizioni di esistenza) con 2 risposte volutamente sbagliate: riscontro visivo e conteggio sempre esatti. Build di produzione verificata.
+
+**Osservazione emersa durante il test (non risolta, in attesa di indicazioni)**: il generatore pseudo-casuale in `src/utils/random.js` usa un seed fisso (`randomSeed = 1`) all'avvio del modulo, e `resetRandomSeed()` non viene mai chiamato da nessun componente dell'app. Di conseguenza, ogni volta che la pagina viene ricaricata da zero, la sequenza di esercizi "casuali" generata e identica (verificato: due generazioni successive dopo un reload completo hanno prodotto esattamente gli stessi esercizi). La variabilita esiste solo all'interno della stessa sessione di pagina (generazioni successive senza reload). Questo riguarda tutti i gradi (1-9), non solo il Grado 9, ed e presumibilmente presente fin dall'implementazione iniziale del generatore.
 
 ---
 
