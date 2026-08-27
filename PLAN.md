@@ -950,6 +950,24 @@ Terzo e ultimo grado della Scuola Secondaria di Primo Grado implementato, sullo 
 
 ---
 
+## 🐛 Bug Trovati e Corretti Durante la Verifica Post-Grado 8 (27 Agosto 2026)
+
+Alla domanda "hai gia eseguito tutti i test necessari?" e emerso che l'esportazione PDF non era mai stata testata specificamente per i nuovi simboli matematici introdotti nei Gradi 6-8. Generando un PDF reale con `pdfService.js` e ispezionandolo, sono emersi due bug reali (non solo cosmetici):
+
+- **Troncamento silenzioso del testo nel PDF per caratteri non-WinAnsi**: `pdfService.js` usa il font `helvetica` standard di jsPDF, che supporta solo la WinAnsiEncoding (ASCII + Latin-1 esteso, incluso €, °, ×, ÷, ², ³, accenti italiani). Caratteri come π, √, ∪, ∩, ≈, →, ≠, ⬜ (usati per rendere piu leggibili gli enunciati nel browser) causavano il troncamento silenzioso di tutto il testo successivo nella stessa riga del PDF stampato — non solo la sostituzione del singolo carattere con un glifo sbagliato. Questo era un **bug preesistente** (non introdotto in questa sessione): gia presente nel Grado 1 (simbolo `⬜` per gli esercizi di confronto) e Grado 2 (`≠`), semplicemente non ancora notato perche l'export PDF (FEAT-01) non era mai stato verificato con quei contenuti specifici. Impattava anche tutti gli argomenti di Grado 7 (radicali `√`, eventi `∪`/`∩`) e Grado 8 (π nel nucleo Spazio e Figure, `∩` in Dati e Previsioni) introdotti in questa sessione.
+  - **Fix**: aggiunta una funzione `sanitizeForPdf()` in `src/services/pdfService.js` che sostituisce i simboli matematici non supportati con equivalenti testuali sicuri (π→"pi", √→"rad ", ∪→" unione ", ∩→" intersezione ", ≈→"~", ≠→"!=", →→"->", ⬜→"?", ecc.) e, come rete di sicurezza, sostituisce con "?" qualsiasi altro carattere fuori dal range ASCII/Latin-1 (preservando esplicitamente € e — gia supportati). Applicata a domande, nome argomento, dati studente e risposte inserite. Verificato rigenerando PDF di test per Grado 1, 2, 6, 7, 8 e ispezionando visivamente il risultato: nessun troncamento, tutti i simboli sostituiti in modo leggibile.
+  - **Files**: `src/services/pdfService.js`
+
+- **Formato scorretto "+ -N" nelle equazioni con termine noto negativo**: in `grado8_relazioni_equazioni_principi` (branch HIGH, es. `${a}x + ${b} = ${c}x + ${d}`) e `grado8_relazioni_geometria_analitica` (branch LOW, `y = ${m}x + ${q}`), quando il termine noto (`b`, `d` o `q`) era negativo, la domanda mostrava letteralmente "y = 2x + -4" invece di "y = 2x - 4". Bug matematico/di formattazione reale, non solo cosmetico — visibile sia nel browser che nel PDF.
+  - **Fix**: aggiunta una funzione `signedTerm(value)` in `src/utils/exerciseGenerators/grade8/relazioni_e_funzioni.js` che restituisce `"+ N"` o `"- N"` in base al segno, usata al posto della concatenazione diretta `+ ${value}`. Verificato che nessun altro generatore di Grado 6/7/8 avesse lo stesso pattern (tutti gli altri usano solo valori non-negativi in quella posizione, oppure racchiudono i numeri relativi tra parentesi come in `grado8_numeri_relativi`, che e gia sicuro). Rieseguito uno smoke test dedicato con controllo esplicito del pattern `+ -` su tutti gli esercizi di Grado 6-8 (1890 esercizi generati): nessuna occorrenza residua.
+  - **Files**: `src/utils/exerciseGenerators/grade8/relazioni_e_funzioni.js`
+
+Corretto anche un piccolo dettaglio di spaziatura nell'hint di `grado7_numeri_radici` (mancava uno spazio intorno a `√` in un caso, causava "coefficienterad radicando" dopo la sanitizzazione PDF).
+
+**Nota per i gradi futuri (9-13)**: la Secondaria di Secondo Grado introdurra molti piu simboli matematici (≤, ≥, ∞, Δ, lettere greche, integrali, ecc.). La rete di sicurezza in `sanitizeForPdf()` evita troncamenti anche per simboli non ancora mappati esplicitamente (li sostituisce con "?"), ma per una resa tipografica migliore converra valutare l'embedding di un font Unicode in jsPDF invece di continuare ad aggiungere trascrizioni testuali manuali.
+
+---
+
 ## 📚 Appendice: Programma Ministeriale Dettagliato
 
 *Fonte: Indicazioni Nazionali MIM, Quadri di Riferimento INVALSI*

@@ -108,7 +108,7 @@ export function generateRadiciExercises(topicId, difficulty = DIFFICULTY.LOW, co
       const a = randomInt(2, 8);
       const b = randomChoice([2, 3, 5, 6, 7, 10, 11]);
       const radicand = a * a * b;
-      question = `Semplifica il radicale portando fuori i fattori possibili: √${radicand} = ___ √___ (forma: coefficiente√radicando)`;
+      question = `Semplifica il radicale portando fuori i fattori possibili: √${radicand} = ___ √___ (forma: coefficiente √ radicando)`;
       answer = `${a}√${b}`;
       hints = [`Scomponi ${radicand} cercando il piu grande fattore quadrato perfetto`];
     }

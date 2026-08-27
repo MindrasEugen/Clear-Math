@@ -13,6 +13,55 @@ const CONTENT_WIDTH = PAGE_WIDTH - MARGIN * 2;
 const PRIMARY_COLOR = [0, 77, 91]; // #004d5b
 
 /**
+ * Caratteri matematici/unicode usati nei testi degli esercizi che non fanno parte
+ * della WinAnsiEncoding usata dai font standard di jsPDF (Helvetica). Se non sostituiti,
+ * jsPDF puo troncare silenziosamente il resto della stringa a partire dal carattere non supportato.
+ */
+const PDF_UNSAFE_CHAR_MAP = {
+  'π': 'pi',            // π
+  '≈': '~',              // ≈
+  '√': 'rad ',           // √
+  '∪': ' unione ',       // ∪
+  '∩': ' intersezione ', // ∩
+  '≠': '!=',             // ≠
+  '≤': '<=',             // ≤
+  '≥': '>=',             // ≥
+  '→': '->',             // →
+  '←': '<-',             // ←
+  '∞': 'infinito',       // ∞
+  '⬜': '?',              // ⬜
+  '□': '?'               // □
+};
+
+// Code point di caratteri fuori dal range Latin-1 ma comunque supportati dalla WinAnsiEncoding
+const PDF_SAFE_EXTRA_CODEPOINTS = new Set([0x20AC, 0x2014]); // € , —
+
+/**
+ * Sostituisce i caratteri non supportati dal font PDF standard con equivalenti sicuri
+ * e, come rete di sicurezza, rimuove qualsiasi altro carattere al di fuori di ASCII/Latin-1
+ * (che jsPDF con i font standard non e in grado di rendere correttamente, troncando
+ * silenziosamente il resto della stringa).
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+function sanitizeForPdf(text) {
+  if (!text) return '';
+  let result = String(text);
+  for (const [unsafe, safe] of Object.entries(PDF_UNSAFE_CHAR_MAP)) {
+    result = result.split(unsafe).join(safe);
+  }
+  result = Array.from(result)
+    .map((ch) => {
+      const code = ch.codePointAt(0);
+      if (PDF_SAFE_EXTRA_CODEPOINTS.has(code)) return ch;
+      return code >= 0x20 && code <= 0xFF ? ch : '?';
+    })
+    .join('');
+  return result.replace(/\s+/g, ' ').trim();
+}
+
+/**
  * Converte l'HTML semplice usato nelle domande (br, pre) in testo semplice
  * mantenendo gli a-capo per gli esercizi di calcolo in colonna
  *
@@ -21,12 +70,16 @@ const PRIMARY_COLOR = [0, 77, 91]; // #004d5b
  */
 function stripHtml(html) {
   if (!html) return '';
-  return String(html)
+  const plain = String(html)
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/?pre>/gi, '')
     .replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ')
     .trim();
+  return plain
+    .split('\n')
+    .map((line) => sanitizeForPdf(line))
+    .join('\n');
 }
 
 /**
@@ -61,7 +114,7 @@ export function generateWorksheetPdf({ studentData, gradeLabel, selectedTopicIds
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(11);
   doc.setTextColor(90, 90, 90);
-  doc.text(gradeLabel || '', MARGIN, y);
+  doc.text(sanitizeForPdf(gradeLabel) || '', MARGIN, y);
   y += 20;
 
   // Riga divisoria
@@ -72,11 +125,11 @@ export function generateWorksheetPdf({ studentData, gradeLabel, selectedTopicIds
   // Dati studente
   doc.setFontSize(10);
   doc.setTextColor(60, 60, 60);
-  doc.text(`Studente: ${studentData?.name?.trim() || '_______________________'}`, MARGIN, y);
-  doc.text(`Data: ${studentData?.date || ''}`, PAGE_WIDTH - MARGIN - 150, y);
+  doc.text(`Studente: ${sanitizeForPdf(studentData?.name?.trim()) || '_______________________'}`, MARGIN, y);
+  doc.text(`Data: ${sanitizeForPdf(studentData?.date) || ''}`, PAGE_WIDTH - MARGIN - 150, y);
   y += 16;
   if (studentData?.grade?.trim()) {
-    doc.text(`Valutazione: ${studentData.grade}`, MARGIN, y);
+    doc.text(`Valutazione: ${sanitizeForPdf(studentData.grade)}`, MARGIN, y);
     y += 16;
   }
   y += 12;
@@ -91,7 +144,7 @@ export function generateWorksheetPdf({ studentData, gradeLabel, selectedTopicIds
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(13);
     doc.setTextColor(...PRIMARY_COLOR);
-    doc.text(topic?.name || topicId, MARGIN, y);
+    doc.text(sanitizeForPdf(topic?.name) || topicId, MARGIN, y);
     y += 10;
     doc.setDrawColor(...PRIMARY_COLOR);
     doc.line(MARGIN, y, PAGE_WIDTH - MARGIN, y);
@@ -122,7 +175,7 @@ export function generateWorksheetPdf({ studentData, gradeLabel, selectedTopicIds
         doc.setTextColor(60, 60, 60);
         exercise.options.forEach((opt, optIndex) => {
           const letter = String.fromCharCode(65 + optIndex);
-          doc.text(`${letter}) ${opt.label}`, MARGIN + 24, y);
+          doc.text(sanitizeForPdf(`${letter}) ${opt.label}`), MARGIN + 24, y);
           y += 13;
         });
         y += 8;
@@ -133,7 +186,7 @@ export function generateWorksheetPdf({ studentData, gradeLabel, selectedTopicIds
         doc.text('Risposta:', MARGIN + 12, y);
         if (userAnswer && userAnswer.trim()) {
           doc.setTextColor(...PRIMARY_COLOR);
-          doc.text(userAnswer, MARGIN + 70, y);
+          doc.text(sanitizeForPdf(userAnswer), MARGIN + 70, y);
         } else {
           doc.setDrawColor(150, 150, 150);
           doc.line(MARGIN + 70, y + 2, PAGE_WIDTH - MARGIN, y + 2);

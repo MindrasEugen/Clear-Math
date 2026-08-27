@@ -39,6 +39,11 @@ function randomNonZero(min, max) {
   return n;
 }
 
+// Formatta un termine additivo evitando notazioni scorrette come "+ -4"
+function signedTerm(value) {
+  return value < 0 ? `- ${Math.abs(value)}` : `+ ${value}`;
+}
+
 // Terne (Δx, Δy, distanza) usate per generare distanze esatte nel piano cartesiano
 const PYTHAGOREAN_TRIPLES = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]];
 
@@ -74,7 +79,7 @@ export function generateEquazioniPrincipiExercises(topicId, difficulty = DIFFICU
       const x = randomInt(-10, 10);
       const b = randomInt(-15, 15);
       const d = (a - c) * x + b;
-      question = `Risolvi l'equazione: ${a}x + ${b} = ${c}x + ${d}`;
+      question = `Risolvi l'equazione: ${a}x ${signedTerm(b)} = ${c}x ${signedTerm(d)}`;
       answer = `${x}`;
       hints = ['Porta tutti i termini con x al primo membro e i numeri al secondo, poi dividi per il coefficiente di x'];
     }
@@ -140,7 +145,7 @@ export function generateGeometriaAnaliticaExercises(topicId, difficulty = DIFFIC
       const m = randomNonZero(-5, 5);
       const q = randomInt(-10, 10);
       const x = randomInt(-10, 10);
-      question = `Data la retta y = ${m}x + ${q}, calcola y quando x = ${x}`;
+      question = `Data la retta y = ${m}x ${signedTerm(q)}, calcola y quando x = ${x}`;
       answer = `${m * x + q}`;
       hints = ['Sostituisci il valore di x nell\'equazione della retta'];
 
