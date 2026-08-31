@@ -27,7 +27,7 @@ function normalize(value) {
  * @returns {boolean}
  */
 export function isAnswerCorrect(userAnswer, exercise) {
-  if (!userAnswer || !userAnswer.trim()) return false;
+  if (!userAnswer || !String(userAnswer).trim()) return false;
   if (!exercise || !exercise.answer || exercise.answer.value === null || exercise.answer.value === undefined) {
     return false;
   }
