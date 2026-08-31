@@ -88,8 +88,6 @@ clear-math/
     │
     ├── /data/              # Dati statici
     │   ├── constants.js     # Costanti (difficoltà, colori, ecc.)
-    │   ├── topics.js        # Argomenti di matematica (legacy)
-    │   ├── schemas.js       # Schemi TypeScript
     │   └── /curriculum/     # Programma scolastico, Gradi 1-5 (dati completi)
     │       ├── /grade1/ ... /grade5/
     │       │   ├── numeri.js
@@ -113,8 +111,7 @@ clear-math/
     │   │   ├── Card.jsx
     │   │   └── Modal.jsx
     │   ├── /exercise/       # Componenti esercizi
-    │   │   ├── ExerciseCard.jsx
-    │   │   └── ExerciseGeneratorDemo.jsx
+    │   │   └── ExerciseCard.jsx
     │   └── /navigation/     # Componenti navigazione
     │       └── Breadcrumb.jsx
     │
@@ -132,7 +129,6 @@ clear-math/
     ├── /utils/             # Utility functions
     │   ├── random.js         # Generatore random (LCG)
     │   ├── answerValidator.js # Confronto risposta studente / risposta attesa
-    │   ├── exerciseGenerators.js # legacy
     │   └── /exerciseGenerators/
     │       ├── index.js      # Entry point unificato (generateExercises(grade, ...))
     │       ├── /grade1/ ... /grade5/  # Generatori completi per tutti i nuclei
@@ -166,9 +162,7 @@ clear-math/
 - **Layout**: Struttura responsiva con Sidebar e Header
 
 ### 📊 Dati & Curriculum
-- **topics.js**: argomenti legacy (pre multi-grado)
 - **constants.js**: Costanti, livelli di difficoltà, colori, font
-- **schemas.js**: Definizioni TypeScript per tipizzazione dati
 - **/curriculum/**: Programma scolastico organizzato per grado e nucleo tematico
   - `grade1/` ... `grade5/`: Scuola Primaria completa, ognuno con i 4 nuclei fondanti
   - `getGradeTopics(grade)`, `getAnyTopicById(id)`: lookup grado-agnostici
@@ -183,7 +177,7 @@ clear-math/
 - **Layout**: Struttura principale con Header, Sidebar, Footer
 - **Navigation**: Breadcrumb per navigazione gerarchica
 - **Common**: Button, Card, Modal (componenti riutilizzabili)
-- **Exercise**: ExerciseCard, ExerciseGeneratorDemo
+- **Exercise**: ExerciseCard
 - **Selection**: DifficultySelector, TopicDifficultySelector, TopicCard
 
 ## 🎨 Design & Accessibilità
