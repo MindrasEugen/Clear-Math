@@ -1,6 +1,6 @@
 /**
  * Curriculum Completo - Clear-Math
- * Esportazione unificata di tutti i curriculum per i gradi 1-9 (Scuola Primaria, Secondaria di Primo Grado e inizio Secondaria di Secondo Grado)
+ * Esportazione unificata di tutti i curriculum per i gradi 1-9 (Scuola Primaria, Secondaria di Primo e Secondo Grado)
  * Basato sulle Indicazioni Nazionali MIM e Quadri INVALSI
  */
 
@@ -13,6 +13,7 @@ import * as grade5Exports from './grade5/index.js';
 import * as grade6Exports from './grade6/index.js';
 import * as grade7Exports from './grade7/index.js';
 import * as grade8Exports from './grade8/index.js';
+import * as grade10Exports from './grade10/index.js';
 import * as grade9Exports from './grade9/index.js';
 
 // Re-export di tutto per retrocompatibilità
@@ -80,6 +81,11 @@ const grade9Topics = grade9Exports.grade9Topics;
 const grade9Curriculum = grade9Exports.grade9Curriculum;
 const grade9Stats = grade9Exports.grade9Stats;
 const grade9TopicMap = grade9Exports.grade9TopicMap;
+const grade10Info = grade10Exports.grade10Info;
+const grade10Topics = grade10Exports.grade10Topics;
+const grade10Curriculum = grade10Exports.grade10Curriculum;
+const grade10Stats = grade10Exports.grade10Stats;
+const grade10TopicMap = grade10Exports.grade10TopicMap;
 
 /**
  * Mappa di tutti i gradi disponibili
@@ -147,6 +153,13 @@ export const allGrades = {
     curriculum: grade9Curriculum,
     stats: grade9Stats,
     topicMap: grade9TopicMap
+  },
+  10: {
+    info: grade10Info,
+    topics: grade10Topics,
+    curriculum: grade10Curriculum,
+    stats: grade10Stats,
+    topicMap: grade10TopicMap
   }
 };
 
@@ -158,7 +171,7 @@ export const allGrades = {
 export const getGradeInfo = (gradeNumber) => {
   const grade = allGrades[gradeNumber];
   if (!grade) {
-    console.warn(`Grado ${gradeNumber} non trovato. Gradi disponibili: 1-9`);
+    console.warn(`Grado ${gradeNumber} non trovato. Gradi disponibili: 1-10`);
     return null;
   }
   return grade;
