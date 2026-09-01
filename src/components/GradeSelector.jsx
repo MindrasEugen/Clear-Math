@@ -21,12 +21,13 @@ export default function GradeSelector({ selectedGrade, onGradeChange, disabled =
     7: 'Classe Seconda Media',
     8: 'Classe Terza Media',
     9: 'Classe Prima Superiore',
-    10: 'Classe Seconda Superiore'
+    10: 'Classe Seconda Superiore',
+    11: 'Classe Terza Superiore'
   };
 
   const handleGradeChange = (event) => {
     const grade = parseInt(event.target.value, 10);
-    if (!isNaN(grade) && grade >= 1 && grade <= 10) {
+    if (!isNaN(grade) && grade >= 1 && grade <= 11) {
       onGradeChange(grade);
     }
   };
