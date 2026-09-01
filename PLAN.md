@@ -120,7 +120,7 @@ Clear-math/
 │           └── grade1/
 ```
 
-**Nota**: i dati di curriculum (`src/data/curriculum/`) e i generatori di esercizi (`src/utils/exerciseGenerators/`) sono completi per i gradi 1-12: **tutta la Scuola Primaria (1-5), tutta la Secondaria di Primo Grado (6-8) e i primi quattro anni della Secondaria di Secondo Grado (9-12)**. Il Grado 13 e ancora da iniziare (vedi programma dettagliato in appendice).
+**Nota**: i dati di curriculum (`src/data/curriculum/`) e i generatori di esercizi (`src/utils/exerciseGenerators/`) sono ora completi per **tutti i gradi 1-13**: l'intera Scuola Primaria (1-5), l'intera Secondaria di Primo Grado (6-8) e l'intera Secondaria di Secondo Grado (9-13, incluso il Grado 13 dedicato all'Analisi Matematica nel solo nucleo Relazioni e Funzioni). Il curriculum ministeriale (vedi programma dettagliato in appendice) e interamente coperto da generatori di esercizi funzionanti.
 
 ### Struttura Proposta
 

@@ -27,6 +27,8 @@ import { generateGrade10Exercises } from './grade10/index.js';
 import { generateGrade11Exercises } from './grade11/index.js';
 // Generatori Grado 12
 import { generateGrade12Exercises } from './grade12/index.js';
+// Generatori Grado 13
+import { generateGrade13Exercises } from './grade13/index.js';
 
 /**
  * Genera esercizi per qualsiasi grado e argomento
@@ -64,8 +66,10 @@ export function generateExercises(grade, topicId, difficulty = 'low', count = 10
       return generateGrade11Exercises(topicId, difficulty, count);
     case 12:
       return generateGrade12Exercises(topicId, difficulty, count);
+    case 13:
+      return generateGrade13Exercises(topicId, difficulty, count);
     default:
-      throw new Error(`Grado ${grade} non supportato. Gradi disponibili: 1-12`);
+      throw new Error(`Grado ${grade} non supportato. Gradi disponibili: 1-13`);
   }
 }
 
@@ -97,7 +101,8 @@ export function getGeneratorsStatus() {
     9: { implemented: true, message: 'Generatori completi per tutti i nuclei' },
     10: { implemented: true, message: 'Generatori completi per tutti i nuclei' },
     11: { implemented: true, message: 'Generatori completi per tutti i nuclei' },
-    12: { implemented: true, message: 'Generatori completi per tutti i nuclei' }
+    12: { implemented: true, message: 'Generatori completi per tutti i nuclei' },
+    13: { implemented: true, message: 'Generatori completi per tutti i nuclei' }
   };
 }
 
