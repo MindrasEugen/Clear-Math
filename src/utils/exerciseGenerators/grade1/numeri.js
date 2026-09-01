@@ -30,7 +30,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let exerciseType, question, answer, options, hints, solution;
+    let exerciseType, question, answer, options, hints;
     
     // Livello LOW: Conteggio base 1-10
     if (difficulty === DIFFICULTY.LOW) {
@@ -184,7 +184,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
       points: difficulty === DIFFICULTY.LOW ? 1 : difficulty === DIFFICULTY.MID ? 2 : 3,
       estimatedTime: 2,
       hints: hints || [],
-      solution: solution || `La risposta corretta è: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -209,8 +209,8 @@ export function generateQuantitaExercises(topicId, difficulty = DIFFICULTY.LOW, 
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, solution;
-    
+    let question, answer, hints;
+
     if (difficulty === DIFFICULTY.LOW) {
       const num1 = randomInt(1, 5);
       const num2 = randomInt(1, 5);
@@ -267,7 +267,7 @@ export function generateQuantitaExercises(topicId, difficulty = DIFFICULTY.LOW, 
       points: difficulty === DIFFICULTY.LOW ? 1 : difficulty === DIFFICULTY.MID ? 2 : 3,
       estimatedTime: 2,
       hints: hints || [],
-      solution: solution || `La risposta corretta è: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -308,39 +308,44 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
           { id: 'lt', label: '<', correct: num1 < num2 },
           { id: 'eq', label: '=', correct: num1 === num2 }
         ];
+        hints = [`Confronta ${num1} e ${num2}: quale è più grande?`];
       } else {
         // Ordinamento crescente
         const nums = [randomInt(1, 10), randomInt(1, 10), randomInt(1, 10)];
         question = `Ordina questi numeri dal più piccolo al più grande: ${nums.join(', ')}`;
         const sorted = [...nums].sort((a, b) => a - b);
         answer = sorted.join(', ');
+        hints = [`Confronta i numeri a coppie per stabilire l'ordine`];
       }
-      
+
     } else if (difficulty === DIFFICULTY.MID) {
       const num1 = randomInt(5, 15);
       const num2 = randomInt(5, 15);
       const num3 = randomInt(5, 15);
-      
+
       if (randomInt(0, 2) === 0) {
         // Confronto multiplo
         question = `Quale numero è il più grande? ${num1}, ${num2}, ${num3}`;
         answer = Math.max(num1, num2, num3).toString();
+        hints = [`Confronta i tre numeri tra loro, uno alla volta`];
       } else if (randomInt(0, 2) === 1) {
         // Confronto con domande
         question = `È vero che ${num1} è maggiore di ${num2}?`;
         answer = (num1 > num2).toString();
+        hints = [`Confronta ${num1} e ${num2}`];
       } else {
         // Ordinamento decrescente
         const nums = [num1, num2, num3];
         question = `Ordina questi numeri dal più grande al più piccolo: ${nums.join(', ')}`;
         const sorted = [...nums].sort((a, b) => b - a);
         answer = sorted.join(', ');
+        hints = [`Confronta i numeri a coppie, partendo dal più grande`];
       }
-      
+
     } else {
       const num1 = randomInt(10, 20);
       const num2 = randomInt(10, 20);
-      
+
       // Confronto con numeri più grandi
       question = `Inserisci il simbolo corretto: ${num1} ⬜ ${num2}`;
       answer = num1 > num2 ? '>' : num1 < num2 ? '<' : '=';
@@ -349,6 +354,7 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
         { id: 'lt', label: '<', correct: num1 < num2 },
         { id: 'eq', label: '=', correct: num1 === num2 }
       ];
+      hints = [`Confronta prima le decine, poi le unità`];
     }
     
     const exercise = {

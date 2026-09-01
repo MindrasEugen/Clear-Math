@@ -382,7 +382,7 @@ export function generateSimmetriaExercises(topicId, difficulty = DIFFICULTY.LOW,
   const oggettiNonSimmetrici = ['un numero 7', 'una scarpa sinistra da sola', 'una nuvola qualsiasi', 'un fulmine', 'una lettera F'];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
       const exerciseType = randomChoice(['e_simmetrico', 'definizione']);
@@ -446,9 +446,9 @@ export function generateSimmetriaExercises(topicId, difficulty = DIFFICULTY.LOW,
     const exercise = {
       id: `exercise_${topicId}_${i}_${Date.now()}`,
       topicId: topicId,
-      type: options ? 'multipla' : 'aperta',
+      type: 'aperta',
       question: question,
-      answer: { type: options ? 'multiple_choice' : 'string', value: answer },
+      answer: { type: 'string', value: answer },
       difficulty: difficulty,
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
@@ -462,10 +462,6 @@ export function generateSimmetriaExercises(topicId, difficulty = DIFFICULTY.LOW,
         seed: randomInt(1000, 9999)
       }
     };
-
-    if (options) {
-      exercise.options = options;
-    }
 
     exercises.push(exercise);
   }

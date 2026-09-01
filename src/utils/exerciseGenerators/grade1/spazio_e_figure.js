@@ -36,8 +36,8 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
   const objects = ['palla', 'libro', 'matita', 'scatola', 'bambino', 'cane', 'sedia', 'tavolo'];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, solution;
-    
+    let question, answer, hints;
+
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Identificazione singola
       const rel = randomChoice(relations);
@@ -84,7 +84,7 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
       points: difficulty === DIFFICULTY.LOW ? 1 : difficulty === DIFFICULTY.MID ? 2 : 3,
       estimatedTime: 2,
       hints: hints || [],
-      solution: solution || `La risposta corretta è: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -109,8 +109,8 @@ export function generatePosizioniExercises(topicId, difficulty = DIFFICULTY.LOW,
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, solution;
-    
+    let question, answer, hints;
+
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Posizione singola su griglia
       const rows = randomInt(3, 5);
@@ -162,7 +162,7 @@ export function generatePosizioniExercises(topicId, difficulty = DIFFICULTY.LOW,
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
       hints: hints || [],
-      solution: solution || `La risposta corretta è: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
