@@ -12,7 +12,7 @@ import { generateExercises } from '../index.js';
 import { getGradeTopics } from '../../../data/curriculum/index.js';
 
 describe('generateExercises(grade, topicId, difficulty, count) - dispatcher', () => {
-  for (let grade = 1; grade <= 11; grade++) {
+  for (let grade = 1; grade <= 12; grade++) {
     describe(`Grado ${grade}`, () => {
       const topics = getGradeTopics(grade);
 

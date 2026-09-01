@@ -16,6 +16,7 @@ import * as grade8Exports from './grade8/index.js';
 import * as grade10Exports from './grade10/index.js';
 import * as grade9Exports from './grade9/index.js';
 import * as grade11Exports from './grade11/index.js';
+import * as grade12Exports from './grade12/index.js';
 
 // Re-export di tutto per retrocompatibilità
 export * from './grade1/index.js';
@@ -28,6 +29,7 @@ export * from './grade7/index.js';
 export * from './grade8/index.js';
 export * from './grade9/index.js';
 export * from './grade11/index.js';
+export * from './grade12/index.js';
 
 // Estrai i nomi necessari per allGrades
 const grade1Info = grade1Exports.grade1Info;
@@ -94,6 +96,12 @@ const grade11Topics = grade11Exports.grade11Topics;
 const grade11Curriculum = grade11Exports.grade11Curriculum;
 const grade11Stats = grade11Exports.grade11Stats;
 const grade11TopicMap = grade11Exports.grade11TopicMap;
+
+const grade12Info = grade12Exports.grade12Info;
+const grade12Topics = grade12Exports.grade12Topics;
+const grade12Curriculum = grade12Exports.grade12Curriculum;
+const grade12Stats = grade12Exports.grade12Stats;
+const grade12TopicMap = grade12Exports.grade12TopicMap;
 
 /**
  * Mappa di tutti i gradi disponibili
@@ -175,6 +183,13 @@ export const allGrades = {
     curriculum: grade11Curriculum,
     stats: grade11Stats,
     topicMap: grade11TopicMap
+  },
+  12: {
+    info: grade12Info,
+    topics: grade12Topics,
+    curriculum: grade12Curriculum,
+    stats: grade12Stats,
+    topicMap: grade12TopicMap
   }
 };
 
@@ -186,7 +201,7 @@ export const allGrades = {
 export const getGradeInfo = (gradeNumber) => {
   const grade = allGrades[gradeNumber];
   if (!grade) {
-    console.warn(`Grado ${gradeNumber} non trovato. Gradi disponibili: 1-11`);
+    console.warn(`Grado ${gradeNumber} non trovato. Gradi disponibili: 1-12`);
     return null;
   }
   return grade;
