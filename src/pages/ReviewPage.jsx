@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Button, Card, Row, Col, Badge, Form, ListGroup } from 'react-bootstrap';
+import React, { useState } from 'react';
+import { Button, Card, Row, Col, Form, ListGroup } from 'react-bootstrap';
 import { useAppContext } from '../context/AppContext';
 import { COLORS, FONTS } from '../data/constants';
 import { randomInt, randomChoice } from '../utils/random';
@@ -13,18 +13,8 @@ export default function ReviewPage() {
   const { selectedCount, totalExercises, progressStats, recordAnswerResults, selectedGrade } = useAppContext();
   const gradeLabel = getGradeInfo(selectedGrade)?.info?.className || '';
 
-  // Stato locale per la sfida
-  const [challenge, setChallenge] = useState({
-    question: '24 × 5 = ?',
-    answer: '120',
-    id: 'sfida-iniziale'
-  });
-  const [userAnswer, setUserAnswer] = useState('');
-  const [feedback, setFeedback] = useState(null);
-  const [isCorrect, setIsCorrect] = useState(null);
-
-  // Genera nuova sfida
-  const generateNewChallenge = () => {
+  // Genera i dati di una sfida casuale (funzione pura, nessuno stato coinvolto)
+  const createRandomChallenge = () => {
     const operations = ['+', '-', '×', '÷'];
     const op = randomChoice(operations);
     let question, answer;
@@ -53,7 +43,19 @@ export default function ReviewPage() {
       answer = String(b);
     }
 
-    setChallenge({ question, answer, id: `sfida-${Date.now()}-${Math.random().toString(36).slice(2, 8)}` });
+    return { question, answer, id: `sfida-${Date.now()}-${Math.random().toString(36).slice(2, 8)}` };
+  };
+
+  // Stato locale per la sfida: inizializzato pigramente con una sfida casuale
+  // (evita un effetto al mount solo per rimpiazzare un valore fittizio iniziale)
+  const [challenge, setChallenge] = useState(createRandomChallenge);
+  const [userAnswer, setUserAnswer] = useState('');
+  const [feedback, setFeedback] = useState(null);
+  const [isCorrect, setIsCorrect] = useState(null);
+
+  // Genera nuova sfida e resetta lo stato della risposta (usato dal pulsante "Nuova sfida")
+  const generateNewChallenge = () => {
+    setChallenge(createRandomChallenge());
     setUserAnswer('');
     setFeedback(null);
     setIsCorrect(null);
@@ -81,11 +83,6 @@ export default function ReviewPage() {
       checkAnswer();
     }
   };
-
-  // Genera sfida iniziale
-  useEffect(() => {
-    generateNewChallenge();
-  }, []);
 
   // Statistiche
   const stats = {
@@ -203,8 +200,8 @@ export default function ReviewPage() {
                   fontSize: '14px'
                 }}
               >
-                Metti alla prova le tue abilità aritmetiche inserendo la risposta corretta. 
-                Clicca su "Verifica" per controllare.
+                Metti alla prova le tue abilità aritmetiche inserendo la risposta corretta.
+                Clicca su &quot;Verifica&quot; per controllare.
               </p>
 
               {/* Challenge Box */}
