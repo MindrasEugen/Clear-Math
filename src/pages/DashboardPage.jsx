@@ -46,7 +46,10 @@ export default function DashboardPage() {
   // Genera scheda
   const handleGenerateWorksheet = () => {
     if (selectedCount === 0) return;
-    
+
+    // Pulisce esercizi precedenti
+    clearExercises();
+
     // Genera esercizi reali usando il generatore unificato
     const topicIds = Array.from(selectedTopics);
     const counts = computeExerciseCounts(topicIds, topicDiffs, globalDiff, selectedGrade);

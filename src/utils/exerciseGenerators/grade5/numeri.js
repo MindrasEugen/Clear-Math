@@ -73,9 +73,9 @@ export function generateNumerazioneMilioneExercises(topicId, difficulty = DIFFIC
     } else {
       const miliardi = randomInt(1, 9);
       const milioni = randomInt(0, 999);
-      question = `Quanti milioni ci sono in ${miliardi} miliardi?`;
-      answer = (miliardi * 1000).toString() + ' milioni';
-      hints = ['1 miliardo = 1000 milioni'];
+      question = `Quanti milioni ci sono in ${miliardi} miliardi e ${milioni} milioni?`;
+      answer = (miliardi * 1000 + milioni).toString() + ' milioni';
+      hints = ['1 miliardo = 1000 milioni, poi aggiungi i milioni in piu'];
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateNumerazioneMilioneExercises' }));
