@@ -27,7 +27,7 @@ export const nucleoSpazioEFigure = {
       grade: 4,
       description: 'Comprendere il concetto di superficie ed estensione piana.',
       difficulty: 'low',
-      icon: 'flat',
+      icon: 'crop_square',
       keywords: ['superficie', 'estensione', 'piana'],
       prerequisites: ['grado4_spazio_quadrilateri'],
       learningObjectives: ['Comprendere superficie', 'Misurare estensione piana']

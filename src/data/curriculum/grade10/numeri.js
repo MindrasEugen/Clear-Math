@@ -16,7 +16,7 @@ export const nucleoNumeri = {
       grade: 10,
       description: 'Sistemi di due equazioni lineari in due incognite: metodi di risoluzione (sostituzione, confronto, riduzione).',
       difficulty: 'mid',
-      icon: 'calculate',
+      icon: 'linear_scale',
       keywords: ['sistemi', 'equazioni lineari', 'sostituzione', 'confronto', 'riduzione', 'incognite'],
       prerequisites: ['grado9_relazioni_equazioni_classificazione'],
       learningObjectives: ['Risolvere sistemi di due equazioni lineari in due incognite', 'Scegliere il metodo piu efficiente', 'Interpretare la soluzione nel piano cartesiano']

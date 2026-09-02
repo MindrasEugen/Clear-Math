@@ -16,7 +16,7 @@ export const nucleoNumeri = {
       grade: 11,
       description: 'Misura degli angoli in gradi sessagesimali e in radianti: conversione tra le due unita di misura.',
       difficulty: 'low',
-      icon: 'calculate',
+      icon: 'architecture',
       keywords: ['angoli', 'radianti', 'gradi sessagesimali', 'conversione', 'circonferenza goniometrica'],
       prerequisites: ['grado10_spazio_circonferenza'],
       learningObjectives: ['Convertire un angolo da gradi a radianti', 'Convertire un angolo da radianti a gradi', 'Riconoscere le misure notevoli espresse come frazioni di π']

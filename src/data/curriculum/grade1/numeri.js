@@ -47,7 +47,7 @@ export const nucleoNumeri = {
       description: 'Comprendere e rappresentare il concetto di quantità.',
       longDescription: 'L\'alunno sviluppa la capacità di quantificare oggetti, insieme e collezione, comprendendo che i numeri rappresentano quantità specifiche.',
       difficulty: 'low',
-      icon: 'filter_list',
+      icon: 'grid_view',
       keywords: ['quantità', 'conteggio', 'oggetti', 'insieme', 'collezione'],
       prerequisites: ['grado1_numeri_conteggio'],
       dependencies: [],

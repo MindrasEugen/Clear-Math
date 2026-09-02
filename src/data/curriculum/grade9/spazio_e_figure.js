@@ -52,7 +52,7 @@ export const nucleoSpazioEFigure = {
       grade: 9,
       description: 'Assiomi, teoremi, definizioni e il V postulato di Euclide.',
       difficulty: 'high',
-      icon: 'gavel',
+      icon: 'rule',
       keywords: ['assiomi', 'teoremi', 'postulati', 'Euclide', 'diagonali poligono'],
       prerequisites: ['grado9_spazio_quadrilateri'],
       learningObjectives: ['Distinguere assiomi, teoremi, ipotesi e tesi', 'Comprendere il V postulato di Euclide', 'Calcolare il numero di diagonali di un poligono']

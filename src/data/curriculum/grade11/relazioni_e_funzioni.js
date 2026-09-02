@@ -40,7 +40,7 @@ export const nucleoRelazioniEFunzioni = {
       grade: 11,
       description: 'Definizione di logaritmo ed equazioni logaritmiche elementari del tipo log_a(x) = n.',
       difficulty: 'high',
-      icon: 'calculate',
+      icon: 'insights',
       keywords: ['logaritmo', 'equazioni logaritmiche', 'funzione logaritmica', 'base del logaritmo'],
       prerequisites: ['grado11_relazioni_equazioni_esponenziali'],
       learningObjectives: ['Applicare la definizione di logaritmo per risolvere equazioni logaritmiche elementari', 'Risolvere equazioni logaritmiche con argomento lineare']

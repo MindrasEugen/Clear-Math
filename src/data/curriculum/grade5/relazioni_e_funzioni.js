@@ -16,7 +16,7 @@ export const nucleoRelazioniEFunzioni = {
       grade: 5,
       description: 'Equivalenze tra unita di misura di superficie e volume.',
       difficulty: 'low',
-      icon: 'square_meter',
+      icon: 'square_foot',
       keywords: ['equivalenze', 'superficie', 'volume', 'm2', 'm3'],
       prerequisites: ['grado4_relazioni_sistema_metrico'],
       learningObjectives: ['Eseguire equivalenze superficie', 'Eseguire equivalenze volume', 'Convertire tra unita']

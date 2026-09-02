@@ -213,7 +213,7 @@ export default function Sidebar() {
           onClick={handleGenerateWorksheet}
           disabled={selectedCount === 0}
         >
-          <span className="material-symbols-outlined">rule</span>
+          <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>rule</span>
           <span>Genera Scheda</span>
         </Button>
       </div>

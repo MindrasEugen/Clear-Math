@@ -27,7 +27,7 @@ export const nucleoRelazioniEFunzioni = {
       description: 'Utilizzare unità di misura convenzionali per lunghezza, peso e capacità.',
       longDescription: 'L\'alunno impara a utilizzare le unità di misura convenzionali: metro, centimetro e millimetro per la lunghezza; grammo e kilogrammo per il peso; litro e millilitro per la capacità. Sviluppa la capacità di convertire tra unità di misura della stessa grandezza.',
       difficulty: 'low',
-      icon: 'ruler',
+      icon: 'straighten',
       keywords: ['unita', 'misura', 'lunghezza', 'peso', 'capacita', 'metro', 'grammo', 'litro'],
       prerequisites: [],
       dependencies: [],

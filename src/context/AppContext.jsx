@@ -1,6 +1,12 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useContext, useEffect, useRef } from 'react';
 import { getGradeTopics } from '../data/curriculum/index.js';
 import { DIFFICULTY, VIEWS } from '../data/constants.js';
+import { useAuthContext } from './AuthContext.jsx';
+import { supabase, isSupabaseConfigured } from '../services/supabaseClient.js';
+import { toCloudRow, fromCloudRow } from '../utils/cloudProgressMapper.js';
+
+// Ritardo di debounce prima di salvare i progressi su Supabase dopo un cambiamento
+const CLOUD_SYNC_DEBOUNCE_MS = 1500;
 
 /**
  * Contesto principale dell'applicazione ClearMath
@@ -127,7 +133,117 @@ export function AppProvider({ children }) {
   useEffect(() => {
     localStorage.setItem('progressStats', JSON.stringify(progressStats));
   }, [progressStats]);
-  
+
+  // --- Sincronizzazione cloud opzionale (Supabase Auth) ---
+  // Il login e' opzionale: senza utente autenticato tutto continua a funzionare
+  // solo con gli useEffect di localStorage sopra, invariati.
+  const { user, authLoading } = useAuthContext();
+  const hydratingRef = useRef(false);
+  const hydratedUserIdRef = useRef(null);
+  const skipNextSaveRef = useRef(false);
+  const saveTimeoutRef = useRef(null);
+
+  // Al login: se esiste gia' una riga cloud per l'utente, sovrascrive lo stato
+  // locale con quella (il cloud vince); altrimenti crea la riga cloud a partire
+  // dallo stato locale corrente, per non perdere il lavoro fatto da anonimo.
+  useEffect(() => {
+    if (authLoading || !user || !isSupabaseConfigured) return;
+    if (hydratedUserIdRef.current === user.id) return;
+
+    let cancelled = false;
+    hydratingRef.current = true;
+
+    (async () => {
+      try {
+        const { data, error } = await supabase
+          .from('AAA1_user_progress')
+          .select('*')
+          .eq('user_id', user.id)
+          .maybeSingle();
+
+        if (cancelled) return;
+
+        if (error) {
+          console.error('Errore nel caricamento dei progressi cloud:', error);
+          return;
+        }
+
+        if (data) {
+          const cloudState = fromCloudRow(data);
+          const today = new Date().toLocaleDateString('it-IT');
+          const stats = cloudState.progressStats.lastActiveDate !== today
+            ? { ...cloudState.progressStats, completedToday: 0, correctToday: 0, lastActiveDate: today }
+            : cloudState.progressStats;
+
+          skipNextSaveRef.current = true;
+          setSelectedGradeState(cloudState.selectedGrade);
+          setSelectedTopics(cloudState.selectedTopics);
+          setGlobalDiff(cloudState.globalDiff);
+          setTopicDiffs(cloudState.topicDiffs);
+          setStudentAnswers(cloudState.studentAnswers);
+          setRecordedExerciseIds(cloudState.recordedExerciseIds);
+          setProgressStats(stats);
+        } else {
+          const { error: insertError } = await supabase.from('AAA1_user_progress').insert(toCloudRow({
+            userId: user.id,
+            selectedGrade,
+            selectedTopics,
+            globalDiff,
+            topicDiffs,
+            studentAnswers,
+            recordedExerciseIds,
+            progressStats
+          }));
+          if (insertError) console.error('Errore nella creazione dei progressi cloud:', insertError);
+        }
+      } catch (err) {
+        console.error('Errore nella sincronizzazione cloud:', err);
+      } finally {
+        if (!cancelled) {
+          hydratedUserIdRef.current = user.id;
+          hydratingRef.current = false;
+        }
+      }
+    })();
+
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, authLoading]);
+
+  // Al logout, permette una nuova idratazione a un successivo login
+  useEffect(() => {
+    if (!user) hydratedUserIdRef.current = null;
+  }, [user]);
+
+  // Salvataggio cloud debounced a ogni cambiamento rilevante dello stato,
+  // solo se un utente e' autenticato. "Ultimo salvataggio vince" tra dispositivi:
+  // nessun merge, scelta adeguata per un'app personale usata da un device alla volta.
+  useEffect(() => {
+    if (authLoading || !user || !isSupabaseConfigured) return;
+    if (skipNextSaveRef.current) {
+      skipNextSaveRef.current = false;
+      return;
+    }
+
+    if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
+    saveTimeoutRef.current = setTimeout(() => {
+      supabase.from('AAA1_user_progress').upsert(toCloudRow({
+        userId: user.id,
+        selectedGrade,
+        selectedTopics,
+        globalDiff,
+        topicDiffs,
+        studentAnswers,
+        recordedExerciseIds,
+        progressStats
+      })).then(({ error }) => {
+        if (error) console.error('Errore nel salvataggio dei progressi cloud:', error);
+      });
+    }, CLOUD_SYNC_DEBOUNCE_MS);
+
+    return () => clearTimeout(saveTimeoutRef.current);
+  }, [user, authLoading, selectedGrade, selectedTopics, globalDiff, topicDiffs, studentAnswers, recordedExerciseIds, progressStats]);
+
   // Numero totale di esercizi
   const totalExercises = Object.values(exercises).reduce(
     (sum, exList) => sum + exList.length, 0
@@ -207,7 +323,7 @@ export function AppProvider({ children }) {
   // Cambia grado (con reset stato correlato)
   const setSelectedGrade = (gradeNumber) => {
     const gradeNum = parseInt(gradeNumber, 10);
-    if (gradeNum < 1 || gradeNum > 10 || isNaN(gradeNum)) return;
+    if (gradeNum < 1 || gradeNum > 13 || isNaN(gradeNum)) return;
 
     // Reset esercizi
     setExercises({});

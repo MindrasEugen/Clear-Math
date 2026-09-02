@@ -16,7 +16,7 @@ export const nucleoNumeri = {
       grade: 12,
       description: 'Numeri complessi in forma algebrica a + bi: somma, differenza, prodotto, coniugato e modulo.',
       difficulty: 'mid',
-      icon: 'calculate',
+      icon: 'scatter_plot',
       keywords: ['numeri complessi', 'forma algebrica', 'coniugato', 'modulo', 'unita immaginaria'],
       prerequisites: ['grado11_relazioni_equazioni_logaritmiche'],
       learningObjectives: ['Sommare e sottrarre numeri complessi in forma algebrica', 'Moltiplicare numeri complessi in forma algebrica', 'Calcolare coniugato e modulo di un numero complesso']

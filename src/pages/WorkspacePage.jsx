@@ -93,7 +93,7 @@ export default function WorkspacePage() {
             className="d-inline-flex align-items-center gap-2"
             onClick={() => navigate('/dashboard')}
           >
-            <span className="material-symbols-outlined">explore</span>
+            <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>explore</span>
             <span>Scegli argomenti</span>
           </Button>
         </div>
@@ -415,7 +415,7 @@ export default function WorkspacePage() {
               className="d-inline-flex align-items-center gap-2 px-4 py-3"
               onClick={() => navigate('/dashboard')}
             >
-              <span className="material-symbols-outlined">add_circle</span>
+              <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>add_circle</span>
               <span>Aggiungi Capitoli</span>
             </Button>
           </div>

@@ -40,7 +40,7 @@ export const nucleoSpazioEFigure = {
       grade: 11,
       description: 'Equazione canonica dell\'ellisse x²/a² + y²/b² = 1: fuochi ed eccentricita.',
       difficulty: 'high',
-      icon: 'shapes',
+      icon: 'donut_small',
       keywords: ['ellisse', 'fuochi', 'eccentricita', 'coniche', 'geometria analitica'],
       prerequisites: ['grado11_spazio_circonferenza_analitica'],
       learningObjectives: ['Determinare le coordinate dei fuochi di un\'ellisse dalla sua equazione canonica', 'Calcolare l\'eccentricita di un\'ellisse']
@@ -52,7 +52,7 @@ export const nucleoSpazioEFigure = {
       grade: 11,
       description: 'Equazione canonica dell\'iperbole x²/a² - y²/b² = 1: asintoti.',
       difficulty: 'high',
-      icon: 'shapes',
+      icon: 'call_split',
       keywords: ['iperbole', 'asintoti', 'coniche', 'geometria analitica'],
       prerequisites: ['grado11_spazio_ellisse'],
       learningObjectives: ['Determinare le equazioni degli asintoti di un\'iperbole dalla sua equazione canonica']

@@ -40,7 +40,7 @@ export const nucleoSpazioEFigure = {
       grade: 8,
       description: 'Volume di cilindro, cono e sfera.',
       difficulty: 'mid',
-      icon: 'cylinder',
+      icon: '3d_rotation',
       keywords: ['cilindro', 'cono', 'sfera', 'volume', 'solidi di rotazione'],
       prerequisites: ['grado8_spazio_circonferenza_cerchio'],
       learningObjectives: ['Calcolare il volume di un cilindro', 'Calcolare il volume di un cono', 'Calcolare il volume di una sfera']

@@ -28,7 +28,7 @@ export const nucleoSpazioEFigure = {
       grade: 10,
       description: 'Teorema di Pitagora e Teoremi di Euclide nei triangoli rettangoli.',
       difficulty: 'mid',
-      icon: 'calculate',
+      icon: 'change_history',
       keywords: ['Pitagora', 'Euclide', 'triangolo rettangolo', 'altezza', 'proiezione', 'cateti', 'ipotenusa'],
       prerequisites: ['grado9_spazio_congruenza_triangoli'],
       learningObjectives: ['Applicare il Teorema di Pitagora', 'Applicare i Teoremi di Euclide (cateto e altezza)', 'Risolvere problemi su triangoli rettangoli']

@@ -68,7 +68,7 @@ export const nucleoRelazioniEFunzioni = {
       description: 'Utilizzare connettivi logici semplici.',
       longDescription: 'L\'alunno impara a utilizzare i connettivi logici "E" e "NON" per descrivere relazioni tra oggetti, proprietà e insiemi. Questo include la comprensione di frasi come "è rosso E è grande" o "NON è un quadrato".',
       difficulty: 'mid',
-      icon: 'and',
+      icon: 'join_inner',
       keywords: ['connettivi', 'logici', 'E', 'NON', 'relazioni', 'condizioni'],
       prerequisites: ['grado1_relazioni_classificazione'],
       dependencies: [],

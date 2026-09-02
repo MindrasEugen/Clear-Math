@@ -18,14 +18,9 @@ export default function Footer() {
         opacity: '0.6'
       }}
     >
-      <Container fluid className="px-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <Container fluid className="px-4 d-flex flex-column flex-md-row justify-content-center align-items-center gap-2">
         <div className="fw-semibold">
           ClearMath © {new Date().getFullYear()} · Apprendimento Efficace
-        </div>
-        <div className="text-center text-md-end small">
-          <strong>Tutti i diritti riservati.</strong> 
-          Proprietà esclusiva di Mindras Eugen Traian. 
-          Vietata la riproduzione non autorizzata.
         </div>
       </Container>
     </footer>

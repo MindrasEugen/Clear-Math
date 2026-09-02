@@ -28,7 +28,7 @@ export const nucleoNumeri = {
       grade: 8,
       description: 'Potenze con esponente intero relativo (positivo, nullo, negativo).',
       difficulty: 'mid',
-      icon: 'exponent',
+      icon: 'superscript',
       keywords: ['potenze', 'esponente relativo', 'esponente negativo', 'esponente zero'],
       prerequisites: ['grado8_numeri_relativi'],
       learningObjectives: ['Calcolare potenze con base negativa', 'Calcolare potenze con esponente zero e negativo', 'Applicare le proprieta delle potenze con esponenti relativi']

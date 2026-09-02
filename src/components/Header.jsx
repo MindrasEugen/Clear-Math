@@ -2,6 +2,7 @@ import React from 'react';
 import { Navbar, Nav, Button, Container } from 'react-bootstrap';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
+import { useAuthContext } from '../context/AuthContext.jsx';
 import { getGradeInfo } from '../data/curriculum/index.js';
 import { COLORS, HEADER_HEIGHT, FONTS } from '../data/constants';
 import { downloadWorksheetPdf } from '../services/pdfService.js';
@@ -22,6 +23,7 @@ export default function Header() {
     studentData,
     studentAnswers
   } = useAppContext();
+  const { user, authLoading, signOut } = useAuthContext();
 
   // Vista corrente derivata dal path effettivo, cosi l'evidenziazione del tab
   // resta corretta indipendentemente dallo stato del context
@@ -59,6 +61,11 @@ export default function Header() {
   const handleNewWorksheet = () => {
     clearExercises();
     navigate('/dashboard');
+  };
+
+  // Handler per logout
+  const handleSignOut = () => {
+    signOut();
   };
 
   return (
@@ -130,7 +137,7 @@ export default function Header() {
                 className="d-flex align-items-center gap-2 fw-bold"
                 onClick={handleDownloadPdf}
               >
-                <span className="material-symbols-outlined">download</span>
+                <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>download</span>
                 <span>Scarica PDF</span>
               </Button>
               <Button
@@ -138,7 +145,7 @@ export default function Header() {
                 className="d-flex align-items-center gap-1"
                 onClick={handleNewWorksheet}
               >
-                <span className="material-symbols-outlined">add_circle</span>
+                <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>add_circle</span>
                 <span>Nuova</span>
               </Button>
             </>
@@ -148,9 +155,30 @@ export default function Header() {
               className="d-flex align-items-center gap-2 fw-bold"
               disabled
             >
-              <span className="material-symbols-outlined">download</span>
+              <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>download</span>
               <span>Scarica PDF</span>
             </Button>
+          )}
+
+          {!authLoading && (
+            user ? (
+              <div className="d-none d-md-flex align-items-center gap-2 ms-2 ps-2 border-start">
+                <span className="text-secondary" style={{ fontSize: '13px' }} title={user.email}>
+                  {user.email}
+                </span>
+                <Button variant="outline-secondary" size="sm" onClick={handleSignOut}>
+                  Esci
+                </Button>
+              </div>
+            ) : (
+              <Button
+                variant="outline-primary"
+                className="ms-2"
+                onClick={() => navigate('/login')}
+              >
+                Accedi
+              </Button>
+            )
           )}
         </div>
       </Container>

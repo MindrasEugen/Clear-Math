@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Container, Row, Col, Button, Badge, Alert } from 'react-bootstrap';
+import React from 'react';
+import { Row, Col, Button, Badge } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { COLORS, FONTS } from '../data/constants';
@@ -36,23 +36,6 @@ export default function DashboardPage() {
     topicDiffs,
     setSelectedGrade
   } = useAppContext();
-
-  // Stato per il banner copyright (mostrato una volta per sessione)
-  const [showCopyrightAlert, setShowCopyrightAlert] = useState(() => {
-    const alreadyShown = sessionStorage.getItem('copyrightAlertShown');
-    return !alreadyShown;
-  });
-
-  // Nascondi il banner dopo 3 secondi e salva che e stato mostrato
-  useEffect(() => {
-    if (showCopyrightAlert) {
-      const timer = setTimeout(() => {
-        setShowCopyrightAlert(false);
-        sessionStorage.setItem('copyrightAlertShown', 'true');
-      }, 3000);
-      return () => clearTimeout(timer);
-    }
-  }, [showCopyrightAlert]);
 
   // Gestione click su TopicCard
   const handleTopicClick = (topicId) => {
@@ -115,28 +98,9 @@ export default function DashboardPage() {
             lineHeight: '1.6'
           }}
         >
-          Benvenuto nel generatore di schede di matematica. 
+          Benvenuto nel generatore di schede di matematica.
           Scegli gli argomenti che preferisci e personalizza la tua esercitazione.
         </p>
-        
-        {showCopyrightAlert && (
-          <Alert 
-            variant="warning" 
-            dismissible 
-            className="mt-3 mx-auto"
-            style={{ maxWidth: '600px' }}
-            onClose={() => {
-              setShowCopyrightAlert(false);
-              sessionStorage.setItem('copyrightAlertShown', 'true');
-            }}
-          >
-            <span className="material-symbols-outlined me-2" style={{ fontSize: '18px' }}>
-              copyright
-            </span>
-            <strong>Proprietà Intellettuale:</strong> Questo progetto è di esclusiva proprietà di Mindras Eugen Traian.
-            Tutti i diritti sono riservati. Vietata la riproduzione non autorizzata.
-          </Alert>
-        )}
       </section>
 
       {/* Grade Selector */}

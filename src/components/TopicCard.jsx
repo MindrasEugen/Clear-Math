@@ -34,7 +34,9 @@ export default function TopicCard({ topic, onClick, isSelected }) {
             className="material-symbols-outlined"
             style={{
               fontSize: '32px',
-              color: COLORS.PRIMARY
+              color: COLORS.PRIMARY,
+              overflow: 'hidden',
+              maxWidth: '100%'
             }}
           >
             {topic.icon || 'help_outline'}

@@ -16,7 +16,7 @@ export const nucleoSpazioEFigure = {
       grade: 12,
       description: 'Calcolo dei cateti di un triangolo rettangolo a partire da ipotenusa e angolo acuto, usando seno e coseno.',
       difficulty: 'mid',
-      icon: 'trending_up',
+      icon: 'change_history',
       keywords: ['triangolo rettangolo', 'cateto', 'ipotenusa', 'seno', 'coseno', 'trigonometria'],
       prerequisites: ['grado11_numeri_valori_notevoli', 'grado10_spazio_pitagora_euclide'],
       learningObjectives: ['Calcolare il cateto opposto a un angolo acuto noto ipotenusa e angolo', 'Calcolare il cateto adiacente a un angolo acuto noto ipotenusa e angolo']
@@ -28,7 +28,7 @@ export const nucleoSpazioEFigure = {
       grade: 12,
       description: 'Teorema dei seni (relazione tra lati, angoli e circonferenza circoscritta) e Teorema del coseno (Carnot) per triangoli qualsiasi.',
       difficulty: 'high',
-      icon: 'trending_up',
+      icon: 'functions',
       keywords: ['teorema dei seni', 'teorema del coseno', 'Carnot', 'triangolo qualsiasi', 'circonferenza circoscritta'],
       prerequisites: ['grado12_spazio_triangoli_rettangoli'],
       learningObjectives: ['Applicare il teorema dei seni per calcolare il diametro della circonferenza circoscritta', 'Applicare il teorema del coseno per calcolare un lato di un triangolo qualsiasi']
@@ -40,7 +40,7 @@ export const nucleoSpazioEFigure = {
       grade: 12,
       description: 'Parallelismo e perpendicolarita tra rette nello spazio tramite i vettori direttori.',
       difficulty: 'high',
-      icon: 'shapes',
+      icon: 'linear_scale',
       keywords: ['rette nello spazio', 'vettori direttori', 'parallelismo', 'perpendicolarita', 'prodotto scalare'],
       prerequisites: ['grado11_spazio_iperbole'],
       learningObjectives: ['Stabilire se due rette nello spazio sono parallele confrontando i vettori direttori', 'Stabilire se due rette nello spazio sono perpendicolari usando il prodotto scalare']
@@ -52,7 +52,7 @@ export const nucleoSpazioEFigure = {
       grade: 12,
       description: 'Superfici e volumi dei solidi di rotazione: cilindro, cono, sfera.',
       difficulty: 'mid',
-      icon: 'shapes',
+      icon: '3d_rotation',
       keywords: ['cilindro', 'cono', 'sfera', 'solidi di rotazione', 'volume', 'superficie'],
       prerequisites: ['grado10_spazio_pitagora_euclide'],
       learningObjectives: ['Calcolare volume e superficie totale di un cilindro', 'Calcolare la superficie laterale di un cono', 'Calcolare volume e superficie di una sfera']

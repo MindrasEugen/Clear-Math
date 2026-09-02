@@ -47,7 +47,7 @@ export const nucleoNumeri = {
       description: 'Contare in senso progressivo e regressivo fino a 100.',
       longDescription: 'L\'alunno impara a contare fino a 100 sia in avanti che all\'indietro, con passi di 1, 2, 5 e 10. Sviluppa la capacità di contare a partire da qualsiasi numero entro il 100.',
       difficulty: 'low',
-      icon: 'plus',
+      icon: 'linear_scale',
       keywords: ['conteggio', '100', 'progressivo', 'regressivo', 'passi'],
       prerequisites: ['grado2_numeri_sistema_decimale'],
       dependencies: [],

@@ -40,7 +40,7 @@ export const nucleoRelazioniEFunzioni = {
       grade: 12,
       description: 'Risoluzione grafica di disequazioni goniometriche elementari con seno e coseno nell\'intervallo [0°, 360°).',
       difficulty: 'high',
-      icon: 'calculate',
+      icon: 'call_split',
       keywords: ['disequazioni goniometriche', 'seno', 'coseno', 'circonferenza goniometrica'],
       prerequisites: ['grado12_relazioni_equazioni_goniometriche'],
       learningObjectives: ['Risolvere disequazioni goniometriche elementari con seno e coseno', 'Rappresentare la soluzione come intervallo o unione di intervalli in [0°, 360°)']

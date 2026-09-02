@@ -28,7 +28,7 @@ export const nucleoRelazioniEFunzioni = {
       grade: 10,
       description: 'Calcolo della somma e prodotto delle radici di un\'equazione di secondo grado senza risolverla.',
       difficulty: 'high',
-      icon: 'calculate',
+      icon: 'compare_arrows',
       keywords: ['radici', 'coefficienti', 'somma radici', 'prodotto radici', 'Vieta', 'formule'],
       prerequisites: ['grado10_relazioni_equazioni_secondo_grado'],
       learningObjectives: ['Calcolare x1 + x2 usando -b/a', 'Calcolare x1 * x2 usando c/a', 'Applicare le formule di Vieta senza risolvere l\'equazione']
@@ -52,7 +52,7 @@ export const nucleoRelazioniEFunzioni = {
       grade: 10,
       description: 'Risoluzione di equazioni biquadratiche ax⁴ + bx² + c = 0 mediante sostituzione t = x².',
       difficulty: 'high',
-      icon: 'calculate',
+      icon: 'swap_vert',
       keywords: ['equazioni biquadratiche', 'sostituzione', 'quarto grado', 'incognita ausiliaria', 't = x²'],
       prerequisites: ['grado10_relazioni_equazioni_secondo_grado'],
       learningObjectives: ['Riconoscere un\'equazione biquadratica', 'Risolvere usando la sostituzione t = x²', 'Calcolare tutte le radici reali']

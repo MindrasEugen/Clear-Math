@@ -64,7 +64,7 @@ export const nucleoNumeri = {
       grade: 5,
       description: 'Calcolare potenze di un numero e potenze di 10.',
       difficulty: 'high',
-      icon: 'exponent',
+      icon: 'superscript',
       keywords: ['potenze', 'base', 'esponente', 'potenze di 10'],
       prerequisites: ['grado5_numeri_numerazione_milione'],
       learningObjectives: ['Calcolare potenze', 'Comprendere potenze di 10', 'Notazione esponenziale']

@@ -52,7 +52,7 @@ export const nucleoSpazioEFigure = {
       grade: 5,
       description: 'Cubi, parallelepipedi, piramidi, cilindri.',
       difficulty: 'high',
-      icon: 'cube',
+      icon: 'view_in_ar',
       keywords: ['geometria solida', 'cubo', 'parallelepipedo', 'piramide', 'cilindro'],
       prerequisites: ['grado5_spazio_poligoni_regolari'],
       learningObjectives: ['Riconoscere solidi', 'Descrivere elementi solidi', 'Comprendere sviluppo piani']

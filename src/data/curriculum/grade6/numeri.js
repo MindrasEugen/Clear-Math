@@ -64,7 +64,7 @@ export const nucleoNumeri = {
       grade: 6,
       description: 'Proprieta delle potenze con base ed esponente naturale.',
       difficulty: 'high',
-      icon: 'exponent',
+      icon: 'superscript',
       keywords: ['potenze', 'proprieta delle potenze', 'esponente'],
       prerequisites: ['grado6_numeri_espressioni'],
       learningObjectives: ['Calcolare potenze', 'Applicare il prodotto e il quoziente di potenze con la stessa base', 'Applicare la potenza di potenza']

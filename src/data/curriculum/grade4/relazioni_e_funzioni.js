@@ -27,7 +27,7 @@ export const nucleoRelazioniEFunzioni = {
       grade: 4,
       description: 'Equivalenze tra unita di misura di lunghezza, massa, capacita.',
       difficulty: 'mid',
-      icon: 'ruler',
+      icon: 'straighten',
       keywords: ['metrico', 'decimale', 'equivalenze', 'lunghezza', 'massa', 'capacita'],
       prerequisites: ['grado4_relazioni_euro'],
       learningObjectives: ['Eseguire equivalenze lunghezza', 'Eseguire equivalenze massa', 'Eseguire equivalenze capacita']

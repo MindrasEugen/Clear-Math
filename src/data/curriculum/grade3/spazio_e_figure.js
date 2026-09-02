@@ -47,7 +47,7 @@ export const nucleoSpazioEFigure = {
       description: 'Riconoscere e classificare angoli (retto, acuto, ottuso, piatto, giro).',
       longDescription: 'L\'alunno impara a riconoscere e classificare diversi tipi di angoli: retto (90°), acuto (minore di 90°), ottuso (maggiore di 90°), piatto (180°) e giro (360°). Sviluppa la capacità di misurare angoli con il goniometro e di costruire angoli dati.',
       difficulty: 'low',
-      icon: 'angle',
+      icon: 'architecture',
       keywords: ['angoli', 'retto', 'acuto', 'ottuso', 'piatto', 'giro'],
       prerequisites: ['grado3_spazio_rette'],
       dependencies: [],
