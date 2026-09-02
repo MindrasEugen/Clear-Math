@@ -183,11 +183,26 @@ export function generateProprietaOperazioniExercises(topicId, difficulty = DIFFI
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
+      const variant = randomChoice(['diretto', 'vero_falso']);
       const a = randomInt(10, 90);
       const b = randomInt(10, 90);
-      question = `Se ${a} + ${b} = ${a + b}, quanto fa ${b} + ${a}? (proprieta commutativa)`;
-      answer = (a + b).toString();
-      hints = ['La proprieta commutativa dice che l\'ordine degli addendi non cambia il risultato'];
+
+      switch (variant) {
+        case 'diretto': {
+          question = `Se ${a} + ${b} = ${a + b}, quanto fa ${b} + ${a}? (proprieta commutativa)`;
+          answer = (a + b).toString();
+          hints = ['La proprieta commutativa dice che l\'ordine degli addendi non cambia il risultato'];
+          break;
+        }
+        case 'vero_falso': {
+          const isTrue = randomInt(0, 1) === 0;
+          const claimedSum = isTrue ? (a + b) : (a + b) + randomChoice([-2, -1, 1, 2]);
+          question = `E vero che ${a} + ${b} = ${b} + ${a} = ${claimedSum}?`;
+          answer = isTrue ? 'vero' : 'falso';
+          hints = ['Calcola entrambe le somme e confrontale con il valore proposto'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
       const exerciseType = randomChoice(['associativa', 'commutativa_moltiplicazione']);
@@ -207,12 +222,28 @@ export function generateProprietaOperazioniExercises(topicId, difficulty = DIFFI
       }
 
     } else {
+      const variant = randomChoice(['distributiva', 'verifica_distributiva']);
       const a = randomInt(2, 9);
       const b = randomInt(10, 30);
       const c = randomInt(10, 30);
-      question = `Usa la proprieta distributiva per calcolare: ${a} x (${b} + ${c})`;
-      answer = `${a * (b + c)} (= ${a}x${b} + ${a}x${c} = ${a * b} + ${a * c})`;
-      hints = [`a x (b + c) = a x b + a x c`];
+
+      switch (variant) {
+        case 'distributiva': {
+          question = `Usa la proprieta distributiva per calcolare: ${a} x (${b} + ${c})`;
+          answer = `${a * (b + c)} (= ${a}x${b} + ${a}x${c} = ${a * b} + ${a * c})`;
+          hints = [`a x (b + c) = a x b + a x c`];
+          break;
+        }
+        case 'verifica_distributiva': {
+          const correctResult = a * (b + c);
+          const isTrue = randomInt(0, 1) === 0;
+          const claimedResult = isTrue ? correctResult : correctResult + randomChoice([-a, a, -b, b]);
+          question = `E vero che ${a} x (${b} + ${c}) = ${a}x${b} + ${a}x${c} = ${claimedResult}?`;
+          answer = isTrue ? 'vero' : 'falso';
+          hints = [`Calcola ${a}x${b} + ${a}x${c} e confronta con ${claimedResult}`];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateProprietaOperazioniExercises' }));
@@ -232,11 +263,24 @@ export function generateFrazioniIntroduzioneExercises(topicId, difficulty = DIFF
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
+      const variant = randomChoice(['mangiata', 'restante']);
       const den = randomInt(2, 8);
       const num = randomInt(1, den - 1);
-      question = `Una pizza e divisa in ${den} fette uguali. Se ne mangi ${num}, quale frazione della pizza hai mangiato?`;
-      answer = `${num}/${den}`;
-      hints = ['Il numeratore e le parti prese, il denominatore le parti totali'];
+
+      switch (variant) {
+        case 'mangiata': {
+          question = `Una pizza e divisa in ${den} fette uguali. Se ne mangi ${num}, quale frazione della pizza hai mangiato?`;
+          answer = `${num}/${den}`;
+          hints = ['Il numeratore e le parti prese, il denominatore le parti totali'];
+          break;
+        }
+        case 'restante': {
+          question = `Una pizza e divisa in ${den} fette uguali. Se ne mangi ${num}, quale frazione della pizza NON hai ancora mangiato?`;
+          answer = `${den - num}/${den}`;
+          hints = [`Le fette rimaste sono ${den} - ${num} = ${den - num}`];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
       const exerciseType = randomChoice(['leggi_frazione', 'numeratore_denominatore']);
@@ -255,12 +299,28 @@ export function generateFrazioniIntroduzioneExercises(topicId, difficulty = DIFF
       }
 
     } else {
+      const variant = randomChoice(['calcola_frazione', 'trova_intero']);
       const den = randomInt(4, 10);
       const num = randomInt(1, den - 1);
-      const totale = randomInt(2, 5) * den;
-      question = `Calcola ${num}/${den} di ${totale}`;
-      answer = ((totale / den) * num).toString();
-      hints = [`Dividi ${totale} per ${den}, poi moltiplica per ${num}`];
+
+      switch (variant) {
+        case 'calcola_frazione': {
+          const totale = randomInt(2, 5) * den;
+          question = `Calcola ${num}/${den} di ${totale}`;
+          answer = ((totale / den) * num).toString();
+          hints = [`Dividi ${totale} per ${den}, poi moltiplica per ${num}`];
+          break;
+        }
+        case 'trova_intero': {
+          const unitValue = randomInt(2, 5);
+          const totale = unitValue * den;
+          const risultato = unitValue * num;
+          question = `${num}/${den} di un numero fa ${risultato}. Qual e il numero?`;
+          answer = totale.toString();
+          hints = [`Dividi ${risultato} per ${num} per trovare il valore di una parte, poi moltiplica per ${den}`];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateFrazioniIntroduzioneExercises' }));
@@ -280,6 +340,7 @@ export function generateFrazioniTipiExercises(topicId, difficulty = DIFFICULTY.L
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
+      const variant = randomChoice(['aperta', 'vero_falso']);
       const tipo = randomChoice(['propria', 'impropria', 'apparente']);
       let num, den;
       if (tipo === 'propria') {
@@ -287,35 +348,85 @@ export function generateFrazioniTipiExercises(topicId, difficulty = DIFFICULTY.L
         num = randomInt(1, den - 1);
       } else if (tipo === 'impropria') {
         den = randomInt(2, 8);
-        num = randomInt(den + 1, den * 2);
-        if (num === den) num++;
+        num = randomInt(den + 1, den * 2 - 1);
       } else {
         den = randomInt(2, 8);
         num = den * randomInt(1, 3);
       }
-      question = `La frazione ${num}/${den} e propria, impropria o apparente?`;
-      answer = tipo;
-      hints = ['Propria: numeratore < denominatore. Impropria: numeratore > denominatore (ma non multiplo). Apparente: numeratore multiplo del denominatore'];
+
+      switch (variant) {
+        case 'aperta': {
+          question = `La frazione ${num}/${den} e propria, impropria o apparente?`;
+          answer = tipo;
+          hints = ['Propria: numeratore < denominatore. Impropria: numeratore > denominatore (ma non multiplo). Apparente: numeratore multiplo del denominatore'];
+          break;
+        }
+        case 'vero_falso': {
+          const isTrue = randomInt(0, 1) === 0;
+          const otherTypes = ['propria', 'impropria', 'apparente'].filter(t => t !== tipo);
+          const claimedTipo = isTrue ? tipo : randomChoice(otherTypes);
+          question = `La frazione ${num}/${den} e di tipo "${claimedTipo}". E corretto?`;
+          answer = isTrue ? 'vero' : 'falso';
+          hints = ['Propria: numeratore < denominatore. Impropria: numeratore > denominatore (ma non multiplo). Apparente: numeratore multiplo del denominatore'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      const den = randomInt(2, 6);
-      const num1 = randomInt(1, den - 1);
-      const num2 = randomInt(1, den - 1);
-      question = `Confronta le frazioni ${num1}/${den} e ${num2}/${den} (stesso denominatore). Quale e maggiore?`;
-      answer = num1 > num2 ? `${num1}/${den}` : num1 < num2 ? `${num2}/${den}` : 'sono uguali';
-      hints = ['Con lo stesso denominatore, e maggiore la frazione con il numeratore piu grande'];
+      const variant = randomChoice(['confronta_stesso_denominatore', 'equivalenti']);
+
+      switch (variant) {
+        case 'confronta_stesso_denominatore': {
+          const den = randomInt(2, 6);
+          const num1 = randomInt(1, den - 1);
+          const num2 = randomInt(1, den - 1);
+          question = `Confronta le frazioni ${num1}/${den} e ${num2}/${den} (stesso denominatore). Quale e maggiore?`;
+          answer = num1 > num2 ? `${num1}/${den}` : num1 < num2 ? `${num2}/${den}` : 'sono uguali';
+          hints = ['Con lo stesso denominatore, e maggiore la frazione con il numeratore piu grande'];
+          break;
+        }
+        case 'equivalenti': {
+          const num1 = randomInt(1, 5);
+          const den1 = randomInt(num1 + 1, num1 + 5);
+          const fattore = randomInt(2, 4);
+          const num2 = num1 * fattore;
+          const den2 = den1 * fattore;
+          question = `Le frazioni ${num1}/${den1} e ${num2}/${den2} sono equivalenti?`;
+          answer = 'si, sono equivalenti';
+          hints = [`Moltiplica numeratore e denominatore di ${num1}/${den1} per ${fattore} e confronta`];
+          break;
+        }
+      }
 
     } else {
-      const num = randomInt(2, 8);
-      const den1 = randomInt(2, 6);
-      const den2 = randomInt(2, 6);
-      if (den1 === den2) {
-        exercises.push(makeExercise(topicId, i, { question: `Confronta ${num}/${den1} e ${num}/${den1}: sono uguali?`, answer: 'si, sono uguali', difficulty, hints: ['Stesso numeratore e denominatore'], generator: 'generateFrazioniTipiExercises' }));
-        continue;
+      const variant = randomChoice(['stesso_numeratore', 'confronto_generale']);
+
+      switch (variant) {
+        case 'stesso_numeratore': {
+          const num = randomInt(2, 8);
+          const den1 = randomInt(2, 6);
+          let den2 = randomInt(2, 6);
+          while (den2 === den1) den2 = randomInt(2, 6);
+          question = `Confronta le frazioni ${num}/${den1} e ${num}/${den2} (stesso numeratore). Quale e maggiore?`;
+          answer = den1 < den2 ? `${num}/${den1}` : `${num}/${den2}`;
+          hints = ['Con lo stesso numeratore, e maggiore la frazione con il denominatore piu piccolo (le parti sono piu grandi)'];
+          break;
+        }
+        case 'confronto_generale': {
+          const num1 = randomInt(1, 8);
+          const den1 = randomInt(num1 + 1, num1 + 6);
+          let num2 = randomInt(1, 8);
+          let den2 = randomInt(num2 + 1, num2 + 6);
+          while ((num1 * den2) === (num2 * den1)) {
+            num2 = randomInt(1, 8);
+            den2 = randomInt(num2 + 1, num2 + 6);
+          }
+          question = `Confronta le frazioni ${num1}/${den1} e ${num2}/${den2} (numeratori e denominatori diversi). Quale e maggiore?`;
+          answer = (num1 * den2) > (num2 * den1) ? `${num1}/${den1}` : `${num2}/${den2}`;
+          hints = [`Moltiplica in croce: ${num1}x${den2} contro ${num2}x${den1}`];
+          break;
+        }
       }
-      question = `Confronta le frazioni ${num}/${den1} e ${num}/${den2} (stesso numeratore). Quale e maggiore?`;
-      answer = den1 < den2 ? `${num}/${den1}` : `${num}/${den2}`;
-      hints = ['Con lo stesso numeratore, e maggiore la frazione con il denominatore piu piccolo (le parti sono piu grandi)'];
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateFrazioniTipiExercises' }));
