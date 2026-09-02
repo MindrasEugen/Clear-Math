@@ -130,4 +130,11 @@ Verificato con suite completa (229 test), lint pulito, e generazioni indipendent
 ### Varietà quesiti Grado 2 — completato
 A differenza del Grado 1, la maggior parte dei generatori del Grado 2 (14 su 18) era già scritta con più varianti per livello — solo `generateTabelleDoppiaEntrataExercises` (relazioni_e_funzioni.js) e i 3 generatori di `dati_e_previsioni.js` (tabelle di frequenza, istogrammi, probabilità semplice) avevano ancora un template fisso. Delegati a Vibe con una spec che forniva il codice JavaScript letterale da inserire (non una descrizione da cui scrivere), per ridurre il rischio di errori di sintassi visto nel Grado 1. Il risultato è stato corretto e corrisponde esattamente alla spec (nessun bug trovato in verifica su 4800 esercizi generati indipendentemente); l'unico problema erano 4 file di script temporanei (usati da Vibe per applicare le modifiche) committati per errore insieme al lavoro vero, rimossi con un commit separato.
 
-Prossimo: Grado 3.
+### Varietà quesiti Grado 3 — completato
+14 generatori su 16 (solo 2 di `numeri.js` erano già diversificati) hanno ricevuto una seconda variante per livello. Le due deleghe a Vibe (stesso stile a codice letterale del Grado 2, spezzate in 2 file ciascuna per contenere lo scope) sono fallite entrambe per un problema ambientale, non di qualità della spec: lo strumento interno usato da Vibe per applicare le modifiche dipendeva da `python3`, che su questo sistema risolve solo allo stub del Microsoft Store di Windows — nessun interprete reale, con conseguente apertura ripetuta di pagine del browser (osservata direttamente dall'utente). Il task non richiedeva Python in nessun modo (è puro JavaScript); entrambe le deleghe interrotte e il codice già progettato applicato direttamente.
+
+Nella verifica indipendente (12600+ esercizi generati e controllati) trovati e corretti 2 bug matematici reali pre-esistenti nel codice originale (non introdotti in questa sessione, resi visibili dalle nuove verifiche incrociate aggiunte insieme alle varianti):
+- `generateFrazioniTipiExercises`: il ramo che genera frazioni "improprie" poteva produrre numeratore = denominatore x 2 esatto (es. 14/7), che e matematicamente una frazione apparente, non impropria.
+- `generateAngoliExercises` (MID): il grado casuale dell'angolo arrivava fino a 359°, ma le opzioni a scelta multipla coprono solo acuto/retto/ottuso/piatto (fino a 180°) — per angoli riflessi (~50% dei casi) non c'era alcuna opzione corretta tra cui scegliere.
+
+Prossimo: Grado 4.
