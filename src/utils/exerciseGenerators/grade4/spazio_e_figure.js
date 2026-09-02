@@ -53,23 +53,66 @@ export function generateQuadrilateriExercises(topicId, difficulty = DIFFICULTY.L
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
+      const variant = randomChoice(['definizione', 'vero_falso']);
       const nome = randomChoice(nomi);
-      question = `Quale quadrilatero ha ${quadrilateri[nome]}?`;
-      answer = nome;
-      hints = ['Pensa a lati e angoli caratteristici'];
+
+      switch (variant) {
+        case 'definizione': {
+          question = `Quale quadrilatero ha ${quadrilateri[nome]}?`;
+          answer = nome;
+          hints = ['Pensa a lati e angoli caratteristici'];
+          break;
+        }
+        case 'vero_falso': {
+          const isTrue = randomInt(0, 1) === 0;
+          const altriNomi = nomi.filter(n => n !== nome);
+          const claimedNome = isTrue ? nome : randomChoice(altriNomi);
+          question = `Un quadrilatero con ${quadrilateri[nome]} si chiama ${claimedNome}. E corretto?`;
+          answer = isTrue ? 'vero' : 'falso';
+          hints = ['Pensa a lati e angoli caratteristici'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      const n1 = randomChoice(nomi);
-      let n2 = randomChoice(nomi);
-      while (n2 === n1) n2 = randomChoice(nomi);
-      question = `Qual e la differenza tra ${n1} e ${n2}?`;
-      answer = `${n1}: ${quadrilateri[n1]}; ${n2}: ${quadrilateri[n2]}`;
-      hints = ['Confronta lati e angoli delle due figure'];
+      const variant = randomChoice(['differenza', 'proprieta']);
+
+      switch (variant) {
+        case 'differenza': {
+          const n1 = randomChoice(nomi);
+          let n2 = randomChoice(nomi);
+          while (n2 === n1) n2 = randomChoice(nomi);
+          question = `Qual e la differenza tra ${n1} e ${n2}?`;
+          answer = `${n1}: ${quadrilateri[n1]}; ${n2}: ${quadrilateri[n2]}`;
+          hints = ['Confronta lati e angoli delle due figure'];
+          break;
+        }
+        case 'proprieta': {
+          const nome = randomChoice(nomi);
+          question = `Descrivi le proprieta principali (lati e angoli) di un ${nome}.`;
+          answer = quadrilateri[nome];
+          hints = ['Pensa se i lati sono uguali, se sono paralleli, e se gli angoli sono retti'];
+          break;
+        }
+      }
 
     } else {
-      question = 'Il quadrato e un caso particolare di quale altro quadrilatero (in realta di due)?';
-      answer = 'rettangolo (ha angoli retti) e rombo (ha lati uguali)';
-      hints = ['Il quadrato eredita proprieta sia dal rettangolo che dal rombo'];
+      const variant = randomChoice(['quadrato_speciale', 'rettangolo_parallelogramma']);
+
+      switch (variant) {
+        case 'quadrato_speciale': {
+          question = 'Il quadrato e un caso particolare di quale altro quadrilatero (in realta di due)?';
+          answer = 'rettangolo (ha angoli retti) e rombo (ha lati uguali)';
+          hints = ['Il quadrato eredita proprieta sia dal rettangolo che dal rombo'];
+          break;
+        }
+        case 'rettangolo_parallelogramma': {
+          question = 'E vero che ogni rettangolo e anche un parallelogramma? Spiega perche.';
+          answer = 'si, perche il rettangolo ha lati opposti paralleli e uguali, che e proprio la definizione di parallelogramma';
+          hints = ['Controlla se il rettangolo soddisfa la definizione di parallelogramma'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateQuadrilateriExercises' }));
@@ -89,22 +132,69 @@ export function generateSuperficieExercises(topicId, difficulty = DIFFICULTY.LOW
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
-      const lato = randomInt(2, 8);
-      question = `Un quadratino ha il lato di 1 cm. Se copri una superficie con ${lato * lato} quadratini disposti in una griglia ${lato}x${lato}, quanti cm² misura la superficie?`;
-      answer = (lato * lato).toString() + ' cm2';
-      hints = ['Ogni quadratino da 1 cm di lato copre 1 cm2 di superficie'];
+      const variant = randomChoice(['griglia', 'quadratini_necessari']);
+
+      switch (variant) {
+        case 'griglia': {
+          const lato = randomInt(2, 8);
+          question = `Un quadratino ha il lato di 1 cm. Se copri una superficie con ${lato * lato} quadratini disposti in una griglia ${lato}x${lato}, quanti cm² misura la superficie?`;
+          answer = (lato * lato).toString() + ' cm2';
+          hints = ['Ogni quadratino da 1 cm di lato copre 1 cm2 di superficie'];
+          break;
+        }
+        case 'quadratini_necessari': {
+          const righe = randomInt(2, 8);
+          const colonne = randomInt(2, 8);
+          question = `Vuoi coprire una superficie rettangolare con quadratini da 1 cm2 disposti in ${righe} righe e ${colonne} colonne. Quanti quadratini ti servono?`;
+          answer = (righe * colonne).toString();
+          hints = [`Moltiplica righe x colonne: ${righe} x ${colonne}`];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      const righe = randomInt(3, 10);
-      const colonne = randomInt(3, 10);
-      question = `Una superficie e coperta da una griglia di ${righe} righe e ${colonne} colonne di quadratini da 1 cm2. Qual e l'estensione totale?`;
-      answer = (righe * colonne).toString() + ' cm2';
-      hints = [`Moltiplica righe x colonne: ${righe} x ${colonne}`];
+      const variant = randomChoice(['griglia', 'confronto']);
+
+      switch (variant) {
+        case 'griglia': {
+          const righe = randomInt(3, 10);
+          const colonne = randomInt(3, 10);
+          question = `Una superficie e coperta da una griglia di ${righe} righe e ${colonne} colonne di quadratini da 1 cm2. Qual e l'estensione totale?`;
+          answer = (righe * colonne).toString() + ' cm2';
+          hints = [`Moltiplica righe x colonne: ${righe} x ${colonne}`];
+          break;
+        }
+        case 'confronto': {
+          const r1 = randomInt(3, 10);
+          const c1 = randomInt(3, 10);
+          const r2 = randomInt(3, 10);
+          const c2 = randomInt(3, 10);
+          const sup1 = r1 * c1;
+          const sup2 = r2 * c2;
+          question = `Una prima superficie e coperta da una griglia ${r1}x${c1}, una seconda da una griglia ${r2}x${c2} (quadratini da 1 cm2). Quale superficie e maggiore?`;
+          answer = sup1 > sup2 ? 'la prima' : sup1 < sup2 ? 'la seconda' : 'sono uguali';
+          hints = [`Calcola entrambe le estensioni: prima = ${sup1} cm2, seconda = ${sup2} cm2`];
+          break;
+        }
+      }
 
     } else {
-      question = 'Spiega la differenza tra perimetro e superficie (area) di una figura piana.';
-      answer = 'Il perimetro misura il contorno (in cm o m), la superficie misura l\'estensione interna (in cm2 o m2)';
-      hints = ['Il perimetro e una lunghezza, la superficie e un\'area'];
+      const variant = randomChoice(['perimetro_vs_superficie', 'unita_misura']);
+
+      switch (variant) {
+        case 'perimetro_vs_superficie': {
+          question = 'Spiega la differenza tra perimetro e superficie (area) di una figura piana.';
+          answer = 'Il perimetro misura il contorno (in cm o m), la superficie misura l\'estensione interna (in cm2 o m2)';
+          hints = ['Il perimetro e una lunghezza, la superficie e un\'area'];
+          break;
+        }
+        case 'unita_misura': {
+          question = 'Perche le unita di misura della superficie (cm2, m2) hanno un esponente "2", a differenza di quelle del perimetro (cm, m)?';
+          answer = 'Perche la superficie e una misura bidimensionale (lunghezza x larghezza), mentre il perimetro e una misura di una sola dimensione (una lunghezza)';
+          hints = ['Pensa a quante dimensioni misuri: una sola per il perimetro, due per la superficie'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateSuperficieExercises' }));
@@ -124,24 +214,70 @@ export function generateAreaExercises(topicId, difficulty = DIFFICULTY.LOW, coun
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
-      const lato = randomInt(3, 15);
-      question = `Un quadrato ha il lato di ${lato} cm. Qual e la sua area?`;
-      answer = (lato * lato).toString() + ' cm2';
-      hints = ['Area del quadrato = lato x lato'];
+      const variant = randomChoice(['calcola_area', 'trova_lato']);
+
+      switch (variant) {
+        case 'calcola_area': {
+          const lato = randomInt(3, 15);
+          question = `Un quadrato ha il lato di ${lato} cm. Qual e la sua area?`;
+          answer = (lato * lato).toString() + ' cm2';
+          hints = ['Area del quadrato = lato x lato'];
+          break;
+        }
+        case 'trova_lato': {
+          const lato = randomChoice([3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+          const area = lato * lato;
+          question = `Un quadrato ha un'area di ${area} cm2. Quanto misura il lato?`;
+          answer = lato.toString() + ' cm';
+          hints = [`Trova un numero che moltiplicato per se stesso da ${area}`];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      const base = randomInt(4, 20);
-      const altezza = randomInt(3, 15);
-      question = `Un rettangolo ha base ${base} cm e altezza ${altezza} cm. Qual e la sua area?`;
-      answer = (base * altezza).toString() + ' cm2';
-      hints = ['Area del rettangolo = base x altezza'];
+      const variant = randomChoice(['calcola_area', 'trova_altezza']);
+
+      switch (variant) {
+        case 'calcola_area': {
+          const base = randomInt(4, 20);
+          const altezza = randomInt(3, 15);
+          question = `Un rettangolo ha base ${base} cm e altezza ${altezza} cm. Qual e la sua area?`;
+          answer = (base * altezza).toString() + ' cm2';
+          hints = ['Area del rettangolo = base x altezza'];
+          break;
+        }
+        case 'trova_altezza': {
+          const base = randomInt(4, 20);
+          const altezza = randomInt(3, 15);
+          const area = base * altezza;
+          question = `Un rettangolo ha base ${base} cm e un'area di ${area} cm2. Quanto misura l'altezza?`;
+          answer = altezza.toString() + ' cm';
+          hints = [`Dividi l'area per la base: ${area} : ${base}`];
+          break;
+        }
+      }
 
     } else {
-      const base = randomInt(5, 20);
-      const altezza = randomInt(3, 15);
-      question = `Un parallelogramma ha base ${base} cm e altezza (relativa alla base) ${altezza} cm. Qual e la sua area?`;
-      answer = (base * altezza).toString() + ' cm2';
-      hints = ['Area del parallelogramma = base x altezza (come il rettangolo)'];
+      const variant = randomChoice(['calcola_area', 'confronto_rettangolo']);
+
+      switch (variant) {
+        case 'calcola_area': {
+          const base = randomInt(5, 20);
+          const altezza = randomInt(3, 15);
+          question = `Un parallelogramma ha base ${base} cm e altezza (relativa alla base) ${altezza} cm. Qual e la sua area?`;
+          answer = (base * altezza).toString() + ' cm2';
+          hints = ['Area del parallelogramma = base x altezza (come il rettangolo)'];
+          break;
+        }
+        case 'confronto_rettangolo': {
+          const base = randomInt(5, 20);
+          const altezza = randomInt(3, 15);
+          question = `Un rettangolo e un parallelogramma hanno entrambi base ${base} cm e altezza ${altezza} cm. Quale dei due ha l'area maggiore?`;
+          answer = 'hanno la stessa area';
+          hints = ['La formula area = base x altezza vale sia per il rettangolo che per il parallelogramma'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, type: 'calcolo', generator: 'generateAreaExercises' }));
@@ -161,30 +297,77 @@ export function generateTrasformazioniExercises(topicId, difficulty = DIFFICULTY
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
+      const variant = randomChoice(['definizione', 'vero_falso']);
       const tipo = randomChoice(['traslazione', 'rotazione', 'riflessione']);
       const definizioni = {
         traslazione: 'una figura viene spostata senza ruotare ne cambiare forma',
         rotazione: 'una figura viene fatta ruotare attorno a un punto fisso',
         riflessione: 'una figura viene "ribaltata" come in uno specchio'
       };
-      question = `Come si chiama la trasformazione in cui ${definizioni[tipo]}?`;
-      answer = tipo;
-      hints = ['Pensa a come si muove la figura'];
+
+      switch (variant) {
+        case 'definizione': {
+          question = `Come si chiama la trasformazione in cui ${definizioni[tipo]}?`;
+          answer = tipo;
+          hints = ['Pensa a come si muove la figura'];
+          break;
+        }
+        case 'vero_falso': {
+          const isTrue = randomInt(0, 1) === 0;
+          const altriTipi = ['traslazione', 'rotazione', 'riflessione'].filter(t => t !== tipo);
+          const claimedTipo = isTrue ? tipo : randomChoice(altriTipi);
+          question = `La trasformazione in cui ${definizioni[tipo]} si chiama ${claimedTipo}. E corretto?`;
+          answer = isTrue ? 'vero' : 'falso';
+          hints = ['Pensa a come si muove la figura'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      question = 'Quali proprieta della figura originale restano invariate in tutte le trasformazioni isometriche (traslazione, rotazione, riflessione)?';
-      answer = 'forma e dimensioni (lunghezze dei lati e ampiezza degli angoli)';
-      hints = ['"Isometrico" significa che le misure non cambiano'];
+      const variant = randomChoice(['proprieta_invarianti', 'orientamento']);
+
+      switch (variant) {
+        case 'proprieta_invarianti': {
+          question = 'Quali proprieta della figura originale restano invariate in tutte le trasformazioni isometriche (traslazione, rotazione, riflessione)?';
+          answer = 'forma e dimensioni (lunghezze dei lati e ampiezza degli angoli)';
+          hints = ['"Isometrico" significa che le misure non cambiano'];
+          break;
+        }
+        case 'orientamento': {
+          question = 'Quale tra traslazione, rotazione e riflessione e l\'unica che puo invertire l\'orientamento di una figura (come nello specchio)?';
+          answer = 'riflessione';
+          hints = ['Pensa a quale trasformazione crea un\'immagine speculare'];
+          break;
+        }
+      }
 
     } else {
-      const oggetto = randomChoice(['una lancetta dell\'orologio', 'un\'immagine riflessa in uno specchio', 'un pezzo degli scacchi spostato in avanti']);
-      let tipo;
-      if (oggetto.includes('lancetta')) tipo = 'rotazione';
-      else if (oggetto.includes('specchio')) tipo = 'riflessione';
-      else tipo = 'traslazione';
-      question = `Che trasformazione descrive il movimento di ${oggetto}?`;
-      answer = tipo;
-      hints = ['Osserva se il movimento e uno spostamento, una rotazione o un ribaltamento'];
+      const variant = randomChoice(['esempio_reale', 'esempio_reale_2']);
+
+      switch (variant) {
+        case 'esempio_reale': {
+          const oggetto = randomChoice(['una lancetta dell\'orologio', 'un\'immagine riflessa in uno specchio', 'un pezzo degli scacchi spostato in avanti']);
+          let tipo;
+          if (oggetto.includes('lancetta')) tipo = 'rotazione';
+          else if (oggetto.includes('specchio')) tipo = 'riflessione';
+          else tipo = 'traslazione';
+          question = `Che trasformazione descrive il movimento di ${oggetto}?`;
+          answer = tipo;
+          hints = ['Osserva se il movimento e uno spostamento, una rotazione o un ribaltamento'];
+          break;
+        }
+        case 'esempio_reale_2': {
+          const oggetto = randomChoice(['una porta che si apre sui cardini', 'un ascensore che sale', 'la tua immagine in una vetrina']);
+          let tipo;
+          if (oggetto.includes('cardini')) tipo = 'rotazione';
+          else if (oggetto.includes('vetrina')) tipo = 'riflessione';
+          else tipo = 'traslazione';
+          question = `Che trasformazione descrive il movimento di ${oggetto}?`;
+          answer = tipo;
+          hints = ['Osserva se il movimento e uno spostamento, una rotazione o un ribaltamento'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateTrasformazioniExercises' }));
