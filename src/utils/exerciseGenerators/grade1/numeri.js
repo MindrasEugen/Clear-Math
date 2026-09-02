@@ -248,14 +248,30 @@ export function generateQuantitaExercises(topicId, difficulty = DIFFICULTY.LOW, 
       }
       
     } else {
+      const variant = randomChoice(['diretto', 'inverso', 'totale']);
       const num1 = randomInt(5, 15);
       const num2 = randomInt(5, 15);
       const object = randomChoice(['palle', 'cubi', 'bastoncini']);
       
-      question = `Se hai ${num1} ${object} e ne aggiungi ${num2}, quante ${object} hai ora?`;
-      answer = (num1 + num2).toString();
-      hints = [`Fai l'addizione: ${num1} + ${num2}`];
-    }
+      switch (variant) {
+        case 'diretto':
+          question = `Se hai ${num1} ${object} e ne aggiungi ${num2}, quante ${object} hai ora?`;
+          answer = (num1 + num2).toString();
+          hints = [`Fai l'addizione: ${num1} + ${num2}`];
+          break;
+        case 'inverso':
+          // Domanda inversa: "Hai X, se ne avevi Y quante ho aggiunto?"
+          question = `Hai ${num1 + num2} ${object}. Se ne avevi ${num1}, quante ${object} ho aggiunto?`;
+          answer = num2.toString();
+          hints = [`Sottrai il numero iniziale dal totale: ${num1 + num2} - ${num1} = ${num2}`];
+          break;
+        case 'totale':
+          // Confronto "X e Y, quanti in totale?"
+          question = `Hai ${num1} ${object} nel primo gruppo e ${num2} ${object} nel secondo gruppo. Quante ${object} ci sono in totale?`;
+          answer = (num1 + num2).toString();
+          hints = [`Aggiungi i due numeri: ${num1} + ${num2}`];
+          break;
+      }
     
     exercises.push({
       id: `exercise_${topicId}_${i}_${Date.now()}`,
@@ -343,18 +359,60 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
       }
 
     } else {
+      const variant = randomChoice(['simboli', 'testuale', 'vero_falso']);
       const num1 = randomInt(10, 20);
       const num2 = randomInt(10, 20);
 
-      // Confronto con numeri più grandi
-      question = `Inserisci il simbolo corretto: ${num1} ⬜ ${num2}`;
-      answer = num1 > num2 ? '>' : num1 < num2 ? '<' : '=';
-      options = [
-        { id: 'gt', label: '>', correct: num1 > num2 },
-        { id: 'lt', label: '<', correct: num1 < num2 },
-        { id: 'eq', label: '=', correct: num1 === num2 }
-      ];
-      hints = [`Confronta prima le decine, poi le unità`];
+      switch (variant) {
+        case 'simboli':
+          // Confronto con numeri più grandi
+          question = `Inserisci il simbolo corretto: ${num1} ⬜ ${num2}`;
+          answer = num1 > num2 ? '>' : num1 < num2 ? '<' : '=';
+          options = [
+            { id: 'gt', label: '>', correct: num1 > num2 },
+            { id: 'lt', label: '<', correct: num1 < num2 },
+            { id: 'eq', label: '=', correct: num1 === num2 }
+          ];
+          hints = [`Confronta prima le decine, poi le unità`];
+          break;
+        case 'testuale':
+          // Testuale "Chi è più grande?"
+          question = `Chi è più grande tra ${num1} e ${num2}?`;
+          answer = num1 > num2 ? num1.toString() : num1 < num2 ? num2.toString() : 'Sono uguali';
+          hints = [`Confronta i due numeri per vedere quale è maggiore`];
+          break;
+        case 'vero_falso':
+          // Vero/falso "È vero che X > Y?"
+          const makeTrue = randomInt(0, 1) === 0;
+          const comparison = randomChoice(['>', '<', '=']);
+          let otherNum;
+          
+          if (makeTrue) {
+            // Crea un'affermazione vera
+            switch (comparison) {
+              case '>': otherNum = num1 - randomInt(1, 5); break;
+              case '<': otherNum = num1 + randomInt(1, 5); break;
+              case '=': otherNum = num1; break;
+            }
+            answer = 'true';
+          } else {
+            // Crea un'affermazione falsa
+            switch (comparison) {
+              case '>': otherNum = num1 + randomInt(1, 5); break;
+              case '<': otherNum = num1 - randomInt(1, 5); break;
+              case '=': otherNum = num1 + randomInt(1, 5); break;
+            }
+            answer = 'false';
+          }
+          
+          question = `È vero che ${num1} ${comparison} ${otherNum}?`;
+          options = [
+            { id: 'vero', label: 'vero', correct: answer === 'true' },
+            { id: 'falso', label: 'falso', correct: answer === 'false' }
+          ];
+          hints = [`Verifica se la relazione ${num1} ${comparison} ${otherNum} è corretta`];
+          break;
+      }
     }
     
     const exercise = {
@@ -402,48 +460,168 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
     let isAddition = randomInt(0, 1) === 0;
     
     if (difficulty === DIFFICULTY.LOW) {
+      const variant = randomChoice(['diretto', 'problema', 'verifica']);
+      
       if (isAddition) {
         const num1 = randomInt(1, 5);
         const num2 = randomInt(1, 5);
-        question = `Quanto fa ${num1} + ${num2}?`;
-        answer = (num1 + num2).toString();
-        hints = [`Conta con le dita: parti da ${num1} e aggiungi ${num2}`];
+        
+        switch (variant) {
+          case 'diretto':
+            question = `Quanto fa ${num1} + ${num2}?`;
+            answer = (num1 + num2).toString();
+            hints = [`Conta con le dita: parti da ${num1} e aggiungi ${num2}`];
+            break;
+          case 'problema':
+            // Problema "Marco ha X, riceve Y, quanti ha?"
+            question = `Marco ha ${num1} mele. Se ne riceve ${num2} dalla mamma, quante mele ha ora?`;
+            answer = (num1 + num2).toString();
+            hints = [`Aggiungi le mele nuove a quelle che aveva: ${num1} + ${num2}`];
+            break;
+          case 'verifica':
+            // Verifica "Se X + Y = ___, qual è il numero?"
+            question = `Se ${num1} + ${num2} = ___ , qual è il numero mancante?`;
+            answer = (num1 + num2).toString();
+            hints = [`Calcola la somma: ${num1} + ${num2}`];
+            break;
+        }
       } else {
         const num1 = randomInt(5, 10);
         const num2 = randomInt(1, num1);
-        question = `Quanto fa ${num1} - ${num2}?`;
-        answer = (num1 - num2).toString();
-        hints = [`Togli ${num2} da ${num1}`];
+        
+        switch (variant) {
+          case 'diretto':
+            question = `Quanto fa ${num1} - ${num2}?`;
+            answer = (num1 - num2).toString();
+            hints = [`Togli ${num2} da ${num1}`];
+            break;
+          case 'problema':
+            // Problema "Marco ha X, perde Y, quanti ha?"
+            question = `Marco ha ${num1} caramelle. Se ne mangia ${num2}, quante caramelle gli rimangono?`;
+            answer = (num1 - num2).toString();
+            hints = [`Sottrai le caramelle mangiate: ${num1} - ${num2}`];
+            break;
+          case 'verifica':
+            // Verifica "Se X - Y = ___, qual è il numero?"
+            question = `Se ${num1} - ${num2} = ___ , qual è il numero mancante?`;
+            answer = (num1 - num2).toString();
+            hints = [`Calcola la differenza: ${num1} - ${num2}`];
+            break;
+        }
       }
       
     } else if (difficulty === DIFFICULTY.MID) {
+      const variant = randomChoice(['diretto', 'problema', 'verifica']);
+      
       if (isAddition) {
         const num1 = randomInt(2, 8);
         const num2 = randomInt(2, 8);
-        question = `${num1} + ${num2} = ___`;
-        answer = (num1 + num2).toString();
-        hints = [`Fai l'addizione passo passo`];
+        
+        switch (variant) {
+          case 'diretto':
+            question = `${num1} + ${num2} = ___`;
+            answer = (num1 + num2).toString();
+            hints = [`Fai l'addizione passo passo`];
+            break;
+          case 'problema':
+            // Problema "Marco ha X, riceve Y, quanti ha?"
+            question = `Marco ha ${num1} matite. Se il papà gliene compra ${num2}, quante matite ha ora?`;
+            answer = (num1 + num2).toString();
+            hints = [`Aggiungi le matite nuove: ${num1} + ${num2}`];
+            break;
+          case 'verifica':
+            // Vero/falso "È vero che X + Y = Z?"
+            const sum = num1 + num2;
+            const correctAnswer = randomInt(0, 1) === 0;
+            const z = correctAnswer ? sum : sum + randomInt(1, 3);
+            question = `È vero che ${num1} + ${num2} = ${z}?`;
+            answer = correctAnswer.toString();
+            hints = [`Calcola ${num1} + ${num2} e confronta con ${z}`];
+            break;
+        }
       } else {
         const num1 = randomInt(8, 15);
         const num2 = randomInt(2, num1 - 1);
-        question = `${num1} - ${num2} = ___`;
-        answer = (num1 - num2).toString();
-        hints = [`Pensa: ${num1} meno ${num2}`];
+        
+        switch (variant) {
+          case 'diretto':
+            question = `${num1} - ${num2} = ___`;
+            answer = (num1 - num2).toString();
+            hints = [`Pensa: ${num1} meno ${num2}`];
+            break;
+          case 'problema':
+            // Problema "Marco ha X, perde Y, quanti ha?"
+            question = `Marco ha ${num1} penne. Se ne perde ${num2}, quante penne gli rimangono?`;
+            answer = (num1 - num2).toString();
+            hints = [`Sottrai le penne perse: ${num1} - ${num2}`];
+            break;
+          case 'verifica':
+            // Vero/falso "È vero che X - Y = Z?"
+            const diff = num1 - num2;
+            const correctAnswer = randomInt(0, 1) === 0;
+            const z = correctAnswer ? diff : diff + randomInt(1, 3);
+            question = `È vero che ${num1} - ${num2} = ${z}?`;
+            answer = correctAnswer.toString();
+            hints = [`Calcola ${num1} - ${num2} e confronta con ${z}`];
+            break;
+        }
       }
       
     } else {
+      const variant = randomChoice(['diretto', 'problema', 'vero_falso']);
+      
       if (isAddition) {
         const num1 = randomInt(5, 12);
         const num2 = randomInt(5, 12);
-        question = `Calcola: ${num1} + ${num2}`;
-        answer = (num1 + num2).toString();
-        hints = [`Usa la strategia del 10: ${num1} + ${num2} = (${num1} + ${10 - num1}) + (${num2} + ${num1 - 10})`];
+        
+        switch (variant) {
+          case 'diretto':
+            question = `Calcola: ${num1} + ${num2}`;
+            answer = (num1 + num2).toString();
+            hints = [`Usa la strategia del 10: ${num1} + ${num2} = (${num1} + ${10 - num1}) + (${num2} + ${num1 - 10})`];
+            break;
+          case 'problema':
+            // Problema "Marco ha X, riceve Y, quanti ha?"
+            question = `Marco ha ${num1} libri. Se ne riceve ${num2} in regalo, quanti libri ha ora?`;
+            answer = (num1 + num2).toString();
+            hints = [`Aggiungi i libri nuovi: ${num1} + ${num2}`];
+            break;
+          case 'vero_falso':
+            // Vero/falso "È vero che X + Y = Z?"
+            const sum = num1 + num2;
+            const correctAnswer = randomInt(0, 1) === 0;
+            const z = correctAnswer ? sum : sum + randomInt(-3, 3);
+            question = `È vero che ${num1} + ${num2} = ${z}?`;
+            answer = correctAnswer.toString();
+            hints = [`Calcola ${num1} + ${num2} e confronta con ${z}`];
+            break;
+        }
       } else {
         const num1 = randomInt(12, 20);
         const num2 = randomInt(5, num1 - 3);
-        question = `Calcola: ${num1} - ${num2}`;
-        answer = (num1 - num2).toString();
-        hints = [`Scomponi: ${num1} - ${num2} = ${num1} - ${num1 - (num1 - num2)}`];
+        
+        switch (variant) {
+          case 'diretto':
+            question = `Calcola: ${num1} - ${num2}`;
+            answer = (num1 - num2).toString();
+            hints = [`Scomponi: ${num1} - ${num2} = ${num1} - ${num1 - (num1 - num2)}`];
+            break;
+          case 'problema':
+            // Problema "Marco ha X, perde Y, quanti ha?"
+            question = `Marco ha ${num1} biglie. Se ne perde ${num2} giocando, quante biglie gli rimangono?`;
+            answer = (num1 - num2).toString();
+            hints = [`Sottrai le biglie perse: ${num1} - ${num2}`];
+            break;
+          case 'vero_falso':
+            // Vero/falso "È vero che X - Y = Z?"
+            const diff = num1 - num2;
+            const correctAnswer = randomInt(0, 1) === 0;
+            const z = correctAnswer ? diff : diff + randomInt(-3, 3);
+            question = `È vero che ${num1} - ${num2} = ${z}?`;
+            answer = correctAnswer.toString();
+            hints = [`Calcola ${num1} - ${num2} e confronta con ${z}`];
+            break;
+        }
       }
     }
     
@@ -570,12 +748,25 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
     let question, answer, hints;
     
     if (difficulty === DIFFICULTY.LOW) {
-      const num = randomInt(2, 5);
-      const add = randomInt(1, 3);
+      const variant = randomChoice(['addizione', 'mancante_a_5']);
       
-      question = `Calcola mentalmente: ${num} + ${add}`;
-      answer = (num + add).toString();
-      hints = [`Usa le dita: parti da ${num} e aggiungi ${add}`];
+      switch (variant) {
+        case 'addizione':
+          const num = randomInt(2, 5);
+          const add = randomInt(1, 3);
+          
+          question = `Calcola mentalmente: ${num} + ${add}`;
+          answer = (num + add).toString();
+          hints = [`Usa le dita: parti da ${num} e aggiungi ${add}`];
+          break;
+        case 'mancante_a_5':
+          // "Quanto manca a X per arrivare a 5?"
+          const num = randomInt(1, 4);
+          question = `Quanto manca a ${num} per arrivare a 5?`;
+          answer = (5 - num).toString();
+          hints = [`Calcola 5 - ${num}`];
+          break;
+      }
       
     } else if (difficulty === DIFFICULTY.MID) {
       const strategy = randomChoice(['amici_10', 'doppio', 'quasi_doppio']);
@@ -604,12 +795,37 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
       }
       
     } else {
-      const num1 = randomInt(5, 10);
-      const num2 = randomInt(5, 10);
+      const variant = randomChoice(['addizione', 'strategia_amici_20']);
       
-      question = `Calcola rapidamente: ${num1} + ${num2}`;
-      answer = (num1 + num2).toString();
-      hints = [`Usa la strategia che preferisci: ${num1} + ${num2} = (${num1} + ${10 - num1}) + (${num2} - ${10 - num1}) = 10 + ${num2 - (10 - num1)} = ${num1 + num2}`];
+      switch (variant) {
+        case 'addizione':
+          const num1 = randomInt(5, 10);
+          const num2 = randomInt(5, 10);
+          
+          question = `Calcola rapidamente: ${num1} + ${num2}`;
+          answer = (num1 + num2).toString();
+          hints = [`Usa la strategia che preferisci: ${num1} + ${num2} = (${num1} + ${10 - num1}) + (${num2} - ${10 - num1}) = 10 + ${num2 - (10 - num1)} = ${num1 + num2}`];
+          break;
+        case 'strategia_amici_20':
+          // Strategie da MID adattate al range HIGH (10-20)
+          const subStrategy = randomChoice(['amici_20', 'doppio_high']);
+          
+          switch (subStrategy) {
+            case 'amici_20':
+              const numA = randomInt(10, 19);
+              question = `Quanto manca a ${numA} per arrivare a 20?`;
+              answer = (20 - numA).toString();
+              hints = [`20 - ${numA} = ${20 - numA}`];
+              break;
+            case 'doppio_high':
+              const numB = randomInt(5, 10);
+              question = `Qual è il doppio di ${numB}?`;
+              answer = (numB * 2).toString();
+              hints = [`${numB} + ${numB} = ${numB * 2}`];
+              break;
+          }
+          break;
+      }
     }
     
     exercises.push({
