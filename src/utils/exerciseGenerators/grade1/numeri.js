@@ -272,7 +272,8 @@ export function generateQuantitaExercises(topicId, difficulty = DIFFICULTY.LOW, 
           hints = [`Aggiungi i due numeri: ${num1} + ${num2}`];
           break;
       }
-    
+    }
+
     exercises.push({
       id: `exercise_${topicId}_${i}_${Date.now()}`,
       topicId: topicId,
@@ -456,7 +457,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, options;
     let isAddition = randomInt(0, 1) === 0;
     
     if (difficulty === DIFFICULTY.LOW) {
@@ -536,13 +537,17 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             const z = correctAnswer ? sum : sum + randomInt(1, 3);
             question = `È vero che ${num1} + ${num2} = ${z}?`;
             answer = correctAnswer.toString();
+            options = [
+              { id: 'vero', label: 'vero', correct: correctAnswer },
+              { id: 'falso', label: 'falso', correct: !correctAnswer }
+            ];
             hints = [`Calcola ${num1} + ${num2} e confronta con ${z}`];
             break;
         }
       } else {
         const num1 = randomInt(8, 15);
         const num2 = randomInt(2, num1 - 1);
-        
+
         switch (variant) {
           case 'diretto':
             question = `${num1} - ${num2} = ___`;
@@ -562,11 +567,15 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             const z = correctAnswer ? diff : diff + randomInt(1, 3);
             question = `È vero che ${num1} - ${num2} = ${z}?`;
             answer = correctAnswer.toString();
+            options = [
+              { id: 'vero', label: 'vero', correct: correctAnswer },
+              { id: 'falso', label: 'falso', correct: !correctAnswer }
+            ];
             hints = [`Calcola ${num1} - ${num2} e confronta con ${z}`];
             break;
         }
       }
-      
+
     } else {
       const variant = randomChoice(['diretto', 'problema', 'vero_falso']);
       
@@ -590,16 +599,20 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             // Vero/falso "È vero che X + Y = Z?"
             const sum = num1 + num2;
             const correctAnswer = randomInt(0, 1) === 0;
-            const z = correctAnswer ? sum : sum + randomInt(-3, 3);
+            const z = correctAnswer ? sum : sum + randomChoice([-3, -2, -1, 1, 2, 3]);
             question = `È vero che ${num1} + ${num2} = ${z}?`;
             answer = correctAnswer.toString();
+            options = [
+              { id: 'vero', label: 'vero', correct: correctAnswer },
+              { id: 'falso', label: 'falso', correct: !correctAnswer }
+            ];
             hints = [`Calcola ${num1} + ${num2} e confronta con ${z}`];
             break;
         }
       } else {
         const num1 = randomInt(12, 20);
         const num2 = randomInt(5, num1 - 3);
-        
+
         switch (variant) {
           case 'diretto':
             question = `Calcola: ${num1} - ${num2}`;
@@ -616,21 +629,25 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             // Vero/falso "È vero che X - Y = Z?"
             const diff = num1 - num2;
             const correctAnswer = randomInt(0, 1) === 0;
-            const z = correctAnswer ? diff : diff + randomInt(-3, 3);
+            const z = correctAnswer ? diff : diff + randomChoice([-3, -2, -1, 1, 2, 3]);
             question = `È vero che ${num1} - ${num2} = ${z}?`;
             answer = correctAnswer.toString();
+            options = [
+              { id: 'vero', label: 'vero', correct: correctAnswer },
+              { id: 'falso', label: 'falso', correct: !correctAnswer }
+            ];
             hints = [`Calcola ${num1} - ${num2} e confronta con ${z}`];
             break;
         }
       }
     }
-    
-    exercises.push({
+
+    const exercise = {
       id: `exercise_${topicId}_${i}_${Date.now()}`,
       topicId: topicId,
-      type: 'calcolo',
+      type: options ? 'multipla' : 'calcolo',
       question: question,
-      answer: { type: 'number', value: answer },
+      answer: { type: options ? 'multiple_choice' : 'number', value: answer },
       difficulty: difficulty,
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
@@ -643,9 +660,15 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
         generator: 'generateAddizioneSottrazioneExercises',
         seed: randomInt(1000, 9999)
       }
-    });
+    };
+
+    if (options) {
+      exercise.options = options;
+    }
+
+    exercises.push(exercise);
   }
-  
+
   return exercises;
 }
 
@@ -761,10 +784,10 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
           break;
         case 'mancante_a_5':
           // "Quanto manca a X per arrivare a 5?"
-          const num = randomInt(1, 4);
-          question = `Quanto manca a ${num} per arrivare a 5?`;
-          answer = (5 - num).toString();
-          hints = [`Calcola 5 - ${num}`];
+          const numToFive = randomInt(1, 4);
+          question = `Quanto manca a ${numToFive} per arrivare a 5?`;
+          answer = (5 - numToFive).toString();
+          hints = [`Calcola 5 - ${numToFive}`];
           break;
       }
       
