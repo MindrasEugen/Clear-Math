@@ -15,15 +15,32 @@ export const DIFF_LABELS = {
   [DIFFICULTY.HIGH]: 'Avanzato'
 };
 
-// Numero minimo totale di esercizi
-export const MIN_TOTAL_EXERCISES = 20;
-
 // Numero base di esercizi per difficulty
 export const BASE_EXERCISE_COUNT = {
   [DIFFICULTY.LOW]: 6,
   [DIFFICULTY.MID]: 5,
   [DIFFICULTY.HIGH]: 4
 };
+
+/**
+ * Ritorna il range di esercizi (min, max) in base alla fascia scolastica del grado
+ * @param {number} grade - Numero del grado (1-13)
+ * @returns {{min: number, max: number}} Range di esercizi
+ */
+export function getExerciseRangeForGrade(grade) {
+  if (grade >= 1 && grade <= 5) {
+    // Primaria
+    return { min: 10, max: 15 };
+  } else if (grade >= 6 && grade <= 8) {
+    // Secondaria I Grado
+    return { min: 15, max: 22 };
+  } else if (grade >= 9 && grade <= 13) {
+    // Secondaria II Grado
+    return { min: 20, max: 30 };
+  }
+  // Default (fallback, non dovrebbe succedere)
+  return { min: 20, max: 30 };
+}
 
 // Viste disponibili
 export const VIEWS = {

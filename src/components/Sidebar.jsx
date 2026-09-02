@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { DIFFICULTY, DIFF_LABELS, SIDEBAR_WIDTH, HEADER_HEIGHT, COLORS, FONTS } from '../data/constants';
 import { generateExercises } from '../utils/exerciseGenerators/index.js';
+import { computeExerciseCounts } from '../utils/worksheetPlanner.js';
 
 /**
  * Componente Sidebar
@@ -40,10 +41,11 @@ export default function Sidebar() {
     clearExercises();
     
     // Genera esercizi per tutti gli argomenti selezionati
-    selectedTopics.forEach(topicId => {
+    const topicIds = Array.from(selectedTopics);
+    const counts = computeExerciseCounts(topicIds, topicDiffs, globalDiff, selectedGrade);
+    topicIds.forEach(topicId => {
       const diff = topicDiffs[topicId] || globalDiff || DIFFICULTY.LOW;
-      const count = 6; // Numero fisso di esercizi per argomento
-      const exercises = generateExercises(selectedGrade, topicId, diff, count);
+      const exercises = generateExercises(selectedGrade, topicId, diff, counts[topicId]);
       setTopicExercises(topicId, exercises);
     });
     

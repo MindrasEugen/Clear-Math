@@ -8,6 +8,7 @@ import GradeSelector from '../components/GradeSelector';
 import TopicCard from '../components/TopicCard';
 import { generateExercises } from '../utils/exerciseGenerators/index.js';
 import { DIFFICULTY } from '../data/constants';
+import { computeExerciseCounts } from '../utils/worksheetPlanner.js';
 
 // Mappa dei label per i gradi
 const gradeLabels = {
@@ -47,10 +48,11 @@ export default function DashboardPage() {
     if (selectedCount === 0) return;
     
     // Genera esercizi reali usando il generatore unificato
-    selectedTopics.forEach(topicId => {
+    const topicIds = Array.from(selectedTopics);
+    const counts = computeExerciseCounts(topicIds, topicDiffs, globalDiff, selectedGrade);
+    topicIds.forEach(topicId => {
       const diff = topicDiffs[topicId] || globalDiff || DIFFICULTY.LOW;
-      const count = 6; // Numero fisso di esercizi per argomento
-      const exercises = generateExercises(selectedGrade, topicId, diff, count);
+      const exercises = generateExercises(selectedGrade, topicId, diff, counts[topicId]);
       setTopicExercises(topicId, exercises);
     });
     
