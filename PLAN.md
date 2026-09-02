@@ -71,9 +71,9 @@ Segnalato dall'utente il 2026-09-02: su più esercizi dello stesso argomento, il
 
 **Strategia di esecuzione**: un grado alla volta, partendo dal Grado 1 e risalendo in ordine verso i gradi più alti — mai più di un grado per iterazione, verificato (build/test + verifica indipendente di correttezza) prima di passare al successivo.
 
-**Stato**: **Grado 1 completato il 2026-09-02** (tutti e 4 i nuclei, 13 topic). Dettaglio in CHANGELOG.md. Prossimo: Grado 2.
+**Stato**: **Grado 1 e Grado 2 completati il 2026-09-02**. Grado 1: tutti e 4 i nuclei, 13 topic (lavoro fatto direttamente dall'orchestratore dopo incidenti di affidabilità con Vibe). Grado 2: solo 4 generatori su 18 avevano ancora bisogno di varianti (la maggior parte era già scritta bene) — delegati a Vibe con successo con una spec a codice letterale invece che descrittiva, verificati e corretti (rimossi solo 4 file di scratch committati per errore). Dettaglio in CHANGELOG.md. Prossimo: Grado 3.
 
-**Nota sulla delega**: nel corso del Grado 1 sono emersi più incidenti di affidabilità con Vibe su questo tipo di task (sintassi rotta committata senza aver davvero eseguito i test dichiarati, un bug matematico reale non rilevato, una rimozione di codice che ha ignorato lo scope). Il resto del Grado 1 è stato quindi completato direttamente dall'orchestratore. Da valutare, grado per grado, se ridare fiducia alla delega o continuare in autonomia — vedi `agents/mistral-worker.md` e `failures.md` (globale) per il dettaglio degli incidenti.
+**Nota sulla delega**: nel corso del Grado 1 sono emersi più incidenti di affidabilità con Vibe su questo tipo di task (sintassi rotta committata senza aver davvero eseguito i test dichiarati, un bug matematico reale non rilevato, una rimozione di codice che ha ignorato lo scope). La prova sul Grado 2, con una spec che forniva codice JavaScript letterale da inserire invece di una descrizione da cui scrivere, è andata bene sul contenuto (nessun bug, corrisponde esattamente alla spec) — l'unico problema è stato igienico (file di scratch committati per errore, rimossi). Continuare con questo stile di delega (codice letterale, non descrizione) per i prossimi gradi. Vedi `agents/mistral-worker.md` e `failures.md` (globale) per il dettaglio degli incidenti.
 
 ## 🗺️ Direzioni future (non ancora avviate)
 

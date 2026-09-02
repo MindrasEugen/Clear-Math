@@ -127,4 +127,7 @@ Tutti e 13 i topic del Grado 1 (4 nuclei) hanno ora 2-3 varianti di enunciato pe
 
 Verificato con suite completa (229 test), lint pulito, e generazioni indipendenti di controllo (7800 + 8100 esercizi) per correttezza matematica e coerenza delle opzioni a scelta multipla.
 
-Prossimo: Grado 2 (stessa strategia, un grado alla volta).
+### Varietà quesiti Grado 2 — completato
+A differenza del Grado 1, la maggior parte dei generatori del Grado 2 (14 su 18) era già scritta con più varianti per livello — solo `generateTabelleDoppiaEntrataExercises` (relazioni_e_funzioni.js) e i 3 generatori di `dati_e_previsioni.js` (tabelle di frequenza, istogrammi, probabilità semplice) avevano ancora un template fisso. Delegati a Vibe con una spec che forniva il codice JavaScript letterale da inserire (non una descrizione da cui scrivere), per ridurre il rischio di errori di sintassi visto nel Grado 1. Il risultato è stato corretto e corrisponde esattamente alla spec (nessun bug trovato in verifica su 4800 esercizi generati indipendentemente); l'unico problema erano 4 file di script temporanei (usati da Vibe per applicare le modifiche) committati per errore insieme al lavoro vero, rimossi con un commit separato.
+
+Prossimo: Grado 3.
