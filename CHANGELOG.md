@@ -111,3 +111,20 @@ Verificato end-to-end nel browser: signup con dominio email non valido correttam
 
 ### Rimozione banner e testo di copyright
 Su richiesta esplicita dell'utente, rimossi sia il testo di copyright/proprietà intellettuale nel footer (`Footer.jsx`) sia il banner equivalente mostrato una tantum in Dashboard (`DashboardPage.jsx`, incluso lo stato/effetto legato a `sessionStorage`).
+
+## Numero esercizi per scheda, cleanup ESLint, varietà quesiti Grado 1 (2 Settembre 2026)
+
+### Numero di esercizi per scheda (quick win)
+Risolto il bug dei 6 esercizi fissi per argomento (`Sidebar.jsx`/`DashboardPage.jsx` duplicavano `const count = 6`, ignorando `BASE_EXERCISE_COUNT` mai usato). Aggiunta `getExerciseRangeForGrade(grade)` in `constants.js` (range differenziato per fascia: Primaria 10-15, Secondaria I Grado 15-22, Secondaria II Grado 20-30) e `src/utils/worksheetPlanner.js` con `computeExerciseCounts()`: mantiene i conteggi naturali per difficoltà se già nel range, altrimenti scala proporzionalmente verso il limite più vicino garantendo almeno 1 esercizio per argomento. 7 nuovi test.
+
+### Cleanup ESLint completo (246 → 0 errori)
+Portati a 0 tutti gli errori delle regole `no-case-declarations` (205, quasi tutta la codebase dei generatori), `no-unused-vars` (38), `react/no-unescaped-entities` e `no-useless-escape` — cleanup tentato una prima volta l'1 settembre e mai completato per un blocco di permessi. I 205 `no-case-declarations` residui su `grade1/numeri.js` e `grade2/numeri.js` (switch annidati, falliti più tentativi manuali) sono stati risolti con un codemod basato su `@babel/parser` scritto ad-hoc, che inserisce solo le parentesi graffe necessarie senza toccare la logica. 7 warning `react-refresh/only-export-components` lasciati fuori scope.
+
+Nel processo, la revisione ha trovato e corretto 2 bug reali scoperti dietro variabili "non usate": `DashboardPage.jsx` non chiamava `clearExercises()` prima di generare (a differenza di `Sidebar.jsx`); `grade5/numeri.js` generava un valore `milioni` extra mai incorporato in domanda/risposta. Un bug è stato anche introdotto e corretto durante il cleanup stesso: in `Breadcrumb.jsx` una rimozione cieca di due dichiarazioni `const location = useLocation()` testualmente identiche ma in funzioni diverse (una morta, una necessaria) avrebbe fatto ricadere silenziosamente `AutoBreadcrumb` sulla `location` globale del browser invece che sullo stato di react-router.
+
+### Varietà quesiti Grado 1 — completato
+Tutti e 13 i topic del Grado 1 (4 nuclei) hanno ora 2-3 varianti di enunciato per livello di difficoltà invece di un template fisso, alternando forma aperta, scelta multipla e vero/falso. In `numeri.js` la prima delega ha introdotto 2 SyntaxError (parentesi mancante, `const` duplicata nello stesso blocco switch) mai rilevati perché i test dichiarati come eseguiti in realtà fallivano al parsing — corretti in revisione, insieme a un bug di tipo (`answer.type` errato su risposte vero/falso) e un bug matematico (uno scarto casuale poteva includere 0, rendendo vera un'affermazione dichiarata falsa in ~1 caso su 7). I restanti 3 file (`spazio_e_figure`, `relazioni_e_funzioni`, `dati_e_previsioni`) sono stati completati direttamente dall'orchestratore dato l'accumularsi di incidenti di affidabilità nella delega. In quel lavoro sono stati trovati e corretti 4 bug pre-esistenti reali (non introdotti in questa sessione): una risposta scelta a caso invece che calcolata nelle relazioni spaziali concatenate, una concatenazione di stringa senza separatore nei percorsi su griglia, un mismatch di genere che rendeva un filtro di dimensione sempre senza corrispondenza, e un controllo anti-duplicato su un pittogramma che confrontava sempre contro `undefined`.
+
+Verificato con suite completa (229 test), lint pulito, e generazioni indipendenti di controllo (7800 + 8100 esercizi) per correttezza matematica e coerenza delle opzioni a scelta multipla.
+
+Prossimo: Grado 2 (stessa strategia, un grado alla volta).

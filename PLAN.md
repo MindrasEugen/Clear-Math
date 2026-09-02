@@ -58,36 +58,22 @@ Implementato il 2026-09-02. Riepilogo:
 - Confronto risposte in `answerValidator.js` è normalizzato ma esatto: non gestisce equivalenze semantiche (es. "1/2" vs "0.5").
 - Icone dei topic riviste e corrette il 2026-09-02 (vedi CHANGELOG) — nessun problema noto residuo.
 
-## 📌 Prossimi passi (da fare in una sessione futura, non ancora avviati)
+## 📌 Prossimi passi
 
-### 1. Varietà degli esercizi generati (stesso quesito, cambiano solo i numeri)
+### 1. Varietà degli esercizi generati (stesso quesito, cambiano solo i numeri) — IN CORSO
 Segnalato dall'utente il 2026-09-02: su più esercizi dello stesso argomento, il testo del quesito è praticamente identico — cambiano solo i valori numerici, non la forma della domanda.
 
 **Causa**: i generatori procedurali (`src/utils/exerciseGenerators/gradeN/*.js`) hanno un solo template di enunciato per topic/difficoltà; la funzione sceglie valori casuali ma la struttura della domanda resta fissa.
 
-**Fix necessario**: per ogni topic, definire più varianti di enunciato/tipo di richiesta tra cui scegliere casualmente ad ogni generazione (non solo valori diversi nello stesso schema) — es. per un topic su equazioni di primo grado: a volte chiedere di risolvere, a volte di verificare se un valore dato è soluzione, a volte un problema contestualizzato che porta alla stessa equazione.
+**Fix**: per ogni topic, definire più varianti di enunciato/tipo di richiesta tra cui scegliere casualmente ad ogni generazione (non solo valori diversi nello stesso schema) — es. forma aperta, scelta multipla, vero/falso a seconda del generatore.
 
 **Scope**: tocca i generatori di tutti i 13 gradi × 4 nuclei — lavoro sostanzioso ma è un pattern già esistente da estendere (aggiungere varianti), non un nuovo pattern architetturale.
 
-**Strategia di esecuzione (decisa dall'utente, 2026-09-02)**: NON un blocco unico. Un grado alla volta, partendo dal Grado 1 e risalendo in ordine verso i gradi più alti — mai più di un grado per iterazione. Ogni grado va delegato a Vibe con una specifica precisa per topic e verificato (build/test + controllo qualità dei quesiti) prima di passare al successivo, così il pattern di varianti si affina progressivamente invece di essere applicato alla cieca su tutto. Per i gradi più alti/complessi (Secondaria II Grado, dove i topic sono meno numerosi ma più articolati, es. Analisi Matematica al Grado 13), prevedere un'ulteriore suddivisione per singolo argomento/nucleo all'interno dello stesso grado, invece di trattare l'intero grado come un'unica delega.
+**Strategia di esecuzione**: un grado alla volta, partendo dal Grado 1 e risalendo in ordine verso i gradi più alti — mai più di un grado per iterazione, verificato (build/test + verifica indipendente di correttezza) prima di passare al successivo.
 
-### 2. Numero di esercizi per scheda: range totale per fascia scolastica, indipendente dagli argomenti scelti — **PRIMO in lista, quick win**
-**Bug attuale verificato**: `src/components/Sidebar.jsx` e `src/pages/DashboardPage.jsx` duplicano una logica che genera **6 esercizi fissi per argomento** (`const count = 6`), ignorando del tutto `BASE_EXERCISE_COUNT`/`MIN_TOTAL_EXERCISES` già presenti in `src/data/constants.js` ma mai usati. Il totale cresce quindi linearmente con gli argomenti selezionati, senza alcun tetto.
+**Stato**: **Grado 1 completato il 2026-09-02** (tutti e 4 i nuclei, 13 topic). Dettaglio in CHANGELOG.md. Prossimo: Grado 2.
 
-**Decisione aggiornata (2026-09-02)**: il range 20-30 originariamente proposto va bene per la Secondaria di Secondo Grado, ma non ha senso applicarlo identico a un bambino di prima elementare. Range differenziato per fascia scolastica (numeri di partenza ragionevoli, da affinare in fase di implementazione/test con utenti reali, non valori definitivi):
-
-| Fascia | Gradi | Range totale esercizi |
-|---|---|---|
-| Primaria | 1-5 | 10-15 |
-| Secondaria I Grado | 6-8 | 15-22 |
-| Secondaria II Grado | 9-13 | 20-30 |
-
-**Fix progettato (algoritmo pronto, da adattare al range per fascia)**:
-- Sostituire la singola coppia `MIN_TOTAL_EXERCISES`/`MAX_TOTAL_EXERCISES` con una funzione (es. `getExerciseRangeForGrade(grade)` in `src/data/constants.js`) che ritorna `{ min, max }` in base alla fascia scolastica del grado (usare la stessa suddivisione 1-5/6-8/9-13 già presente nel curriculum).
-- Nuova utility `src/utils/worksheetPlanner.js` con `computeExerciseCounts(topicIds, topicDiffs, globalDiff, grade)`: calcola il conteggio "naturale" per argomento da `BASE_EXERCISE_COUNT` in base alla difficoltà, somma il totale; recupera `{min, max}` per il grado corrente; se il naturale rientra già nel range lo mantiene inalterato (preservando le proporzioni per difficoltà); altrimenti scala proporzionalmente al target più vicino (min o max) con un minimo di 1 esercizio per argomento, correggendo lo scarto di arrotondamento a scorrimento sugli argomenti.
-- Sostituire la logica duplicata in `Sidebar.jsx` e `DashboardPage.jsx` con una chiamata a questa utility (elimina anche la duplicazione).
-
-**Scope**: contenuto (3-4 file), applica pattern esistenti, nessuna nuova dipendenza — delegabile a Vibe con la spec sopra. Confermato dall'utente come primo task da affrontare nella prossima sessione.
+**Nota sulla delega**: nel corso del Grado 1 sono emersi più incidenti di affidabilità con Vibe su questo tipo di task (sintassi rotta committata senza aver davvero eseguito i test dichiarati, un bug matematico reale non rilevato, una rimozione di codice che ha ignorato lo scope). Il resto del Grado 1 è stato quindi completato direttamente dall'orchestratore. Da valutare, grado per grado, se ridare fiducia alla delega o continuare in autonomia — vedi `agents/mistral-worker.md` e `failures.md` (globale) per il dettaglio degli incidenti.
 
 ## 🗺️ Direzioni future (non ancora avviate)
 
