@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Card, Form, ProgressBar, ListGroup, Badge } from 'react-bootstrap';
+import { Button, Form, ProgressBar, ListGroup, Badge } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { getAnyTopicById, getGradeInfo } from '../data/curriculum/index.js';
@@ -85,7 +85,7 @@ export default function WorkspacePage() {
             }}
           >
             Seleziona gli argomenti nella barra laterale o nella dashboard principale 
-            e clicca su "Genera scheda" per iniziare.
+            e clicca su &quot;Genera scheda&quot; per iniziare.
           </p>
           
           <Button

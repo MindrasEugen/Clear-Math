@@ -1,8 +1,8 @@
 import React from 'react';
-import { Button, Badge, ListGroup, Form } from 'react-bootstrap';
+import { Button, ListGroup, Form } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
-import { DIFFICULTY, DIFF_LABELS, SIDEBAR_WIDTH, HEADER_HEIGHT, COLORS, FONTS } from '../data/constants';
+import { DIFFICULTY, SIDEBAR_WIDTH, HEADER_HEIGHT, COLORS, FONTS } from '../data/constants';
 import { generateExercises } from '../utils/exerciseGenerators/index.js';
 import { computeExerciseCounts } from '../utils/worksheetPlanner.js';
 

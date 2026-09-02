@@ -14,7 +14,6 @@ import { COLORS, FONTS } from '../../data/constants';
  */
 export default function Breadcrumb({ items = [], className = '', style = {} }) {
   const navigate = useNavigate();
-  const location = useLocation();
 
   // Stile base
   const baseStyle = {
@@ -39,10 +38,6 @@ export default function Breadcrumb({ items = [], className = '', style = {} }) {
   };
 
   // Stile separatore
-  const separatorStyle = {
-    color: COLORS.TEXT_SECONDARY,
-    opacity: '0.6'
-  };
 
   // Handler click su voce
   const handleItemClick = (path, e) => {
@@ -161,7 +156,7 @@ export function AutoBreadcrumb() {
   const pathParts = location.pathname.split('/').filter(part => part !== '');
 
   // Mappa percorsi -> label
-  const pathToLabel = (path, index) => {
+  const pathToLabel = (path) => {
     const gradeMatch = path.match(/^grade(\d+)$/);
     const nucleoMatch = path.match(/^(numeri|spazio_e_figure|relazioni_e_funzioni|dati_e_previsioni)$/);
 

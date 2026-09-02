@@ -1,6 +1,6 @@
 import React from 'react';
 import { Container } from 'react-bootstrap';
-import { SIDEBAR_WIDTH, HEADER_HEIGHT, COLORS, FONTS } from '../data/constants';
+import { SIDEBAR_WIDTH, COLORS, FONTS } from '../data/constants';
 
 /**
  * Componente Footer

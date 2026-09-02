@@ -29,10 +29,9 @@ export function generateClassificazioneExercises(topicId, difficulty = DIFFICULT
   const colors = ['rosso', 'blu', 'verde', 'giallo', 'arancione'];
   const shapes = ['cerchio', 'quadrato', 'triangolo', 'rettangolo'];
   const sizes = ['piccolo', 'medio', 'grande'];
-  const categories = ['frutta', 'animale', 'oggetto', 'colore'];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints;
     
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Classificazione per colore
@@ -116,7 +115,7 @@ export function generateOrdinamentoExercises(topicId, difficulty = DIFFICULTY.LO
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints;
     
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Ordinamento di 3 numeri
@@ -133,7 +132,7 @@ export function generateOrdinamentoExercises(topicId, difficulty = DIFFICULTY.LO
     } else if (difficulty === DIFFICULTY.MID) {
       // Livello MID: Ordinamento di oggetti per lunghezza
       const objects = ['matita', 'righello', 'penna', 'libro', 'quaderno'];
-      const lengths = objects.map(o => randomInt(5, 20));
+      const lengths = objects.map(() => randomInt(5, 20));
       
       const paired = objects.map((obj, idx) => ({ name: obj, length: lengths[idx] }));
       const sorted = [...paired].sort((a, b) => a.length - b.length);
@@ -194,7 +193,7 @@ export function generateConnettiviExercises(topicId, difficulty = DIFFICULTY.LOW
   const properties = ['grande', 'piccolo'];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints;
     
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Connettivo E

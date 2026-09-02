@@ -67,19 +67,18 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
       const exerciseType = randomChoice(['confronta_valore', 'completa_scomposizione', 'num_dalla_parola']);
 
       switch (exerciseType) {
-        case 'confronta_valore':
+        case 'confronta_valore': {
           const num1 = randomInt(24, 99);
           const tens1 = Math.floor(num1 / 10);
-          const units1 = num1 % 10;
           const num2 = randomInt(24, 99);
           const tens2 = Math.floor(num2 / 10);
-          const units2 = num2 % 10;
 
           question = `Quale numero ha piu decine: ${num1} o ${num2}?`;
           answer = tens1 > tens2 ? num1.toString() : tens1 < tens2 ? num2.toString() : 'Sono uguali';
           hints = [`${num1} ha ${tens1} decine, ${num2} ha ${tens2} decine`];
           break;
-        case 'completa_scomposizione':
+        }
+        case 'completa_scomposizione': {
           const num = randomInt(30, 99);
           const tens = Math.floor(num / 10);
           const units = num % 10;
@@ -90,13 +89,15 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
           answer = (missing === 'decine' ? units : tens).toString();
           hints = [`${num} = ${tens} decine + ${units} unita`];
           break;
-        case 'num_dalla_parola':
+        }
+        case 'num_dalla_parola': {
           const tensW = randomInt(1, 9);
           const unitsW = randomInt(0, 9);
           question = `Scrivi il numero: ${tensW} decine e ${unitsW} ${unitsW === 1 ? 'unita' : 'unita'}`;
           answer = (tensW * 10 + unitsW).toString();
           hints = [`${tensW} decine = ${tensW * 10}`, `Aggiungi ${unitsW}`];
           break;
+        }
       }
 
     } else {
@@ -190,21 +191,23 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
       const exerciseType = randomChoice(['progressivo_1', 'regressivo_1', 'completa_sequenza']);
 
       switch (exerciseType) {
-        case 'progressivo_1':
+        case 'progressivo_1': {
           const startLow = randomInt(1, 40);
           const endLow = randomInt(startLow + 5, startLow + 15);
           question = `Conta in senso progressivo da ${startLow} fino a ${endLow}: ${startLow}, ___`;
           answer = Array.from({ length: endLow - startLow + 1 }, (_, j) => startLow + j).join(', ');
           hints = [`Inizia da ${startLow} e aggiungi 1 ogni volta`];
           break;
-        case 'regressivo_1':
+        }
+        case 'regressivo_1': {
           const startHigh = randomInt(40, 60);
           const endHigh = randomInt(startHigh - 10, startHigh - 3);
           question = `Conta all'indietro da ${startHigh} fino a ${endHigh}: ${startHigh}, ___`;
           answer = Array.from({ length: startHigh - endHigh + 1 }, (_, j) => startHigh - j).join(', ');
           hints = [`Inizia da ${startHigh} e sottrai 1 ogni volta`];
           break;
-        case 'completa_sequenza':
+        }
+        case 'completa_sequenza': {
           const startSeq = randomInt(10, 30);
           const missingPos = randomInt(1, 3);
           const sequence = [startSeq, startSeq + 1, startSeq + 2, startSeq + 3];
@@ -213,13 +216,14 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           answer = (startSeq + missingPos).toString();
           hints = [`Conta in ordine per trovare il numero mancante`];
           break;
+        }
       }
 
     } else if (difficulty === DIFFICULTY.MID) {
       const exerciseType = randomChoice(['passo_2', 'passo_5', 'passo_10']);
 
       switch (exerciseType) {
-        case 'passo_2':
+        case 'passo_2': {
           const start2 = randomInt(10, 50);
           const end2 = randomInt(start2 + 10, start2 + 20);
           const count2 = Math.floor((end2 - start2) / 2);
@@ -227,7 +231,8 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           answer = Array.from({ length: count2 + 1 }, (_, j) => start2 + j * 2).join(', ');
           hints = [`Aggiungi 2 ogni volta: ${start2}, ${start2 + 2}, ${start2 + 4}, ...`];
           break;
-        case 'passo_5':
+        }
+        case 'passo_5': {
           const start5 = randomInt(5, 60);
           const end5 = randomInt(start5 + 20, start5 + 40);
           const count5 = Math.floor((end5 - start5) / 5);
@@ -235,7 +240,8 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           answer = Array.from({ length: count5 + 1 }, (_, j) => start5 + j * 5).join(', ');
           hints = [`Aggiungi 5 ogni volta`];
           break;
-        case 'passo_10':
+        }
+        case 'passo_10': {
           const start10 = randomInt(10, 30);
           const end10 = randomInt(start10 + 30, start10 + 60);
           const count10 = Math.floor((end10 - start10) / 10);
@@ -243,13 +249,14 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           answer = Array.from({ length: count10 + 1 }, (_, j) => start10 + j * 10).join(', ');
           hints = [`Aggiungi 10 ogni volta: ${start10}, ${start10 + 10}, ${start10 + 20}, ...`];
           break;
+        }
       }
 
     } else {
       const exerciseType = randomChoice(['misto_passi', 'sequenza_decrescente_passo', 'trova_numero_mancante']);
 
       switch (exerciseType) {
-        case 'misto_passi':
+        case 'misto_passi': {
           const step = randomChoice([2, 5, 10]);
           const startMixed = randomInt(10, 70);
           const lengthMixed = randomInt(4, 8);
@@ -257,7 +264,8 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           answer = Array.from({ length: lengthMixed }, (_, j) => startMixed + j * step).join(', ');
           hints = [`Aggiungi ${step} ogni volta`];
           break;
-        case 'sequenza_decrescente_passo':
+        }
+        case 'sequenza_decrescente_passo': {
           const stepDown = randomChoice([2, 5, 10]);
           const startDown = randomInt(50, 98);
           const lengthDown = randomInt(4, 8);
@@ -265,7 +273,8 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           answer = Array.from({ length: lengthDown }, (_, j) => startDown - j * stepDown).join(', ');
           hints = [`Sottrai ${stepDown} ogni volta`];
           break;
-        case 'trova_numero_mancante':
+        }
+        case 'trova_numero_mancante': {
           const stepMissing = randomChoice([2, 5, 10]);
           const startMissing = randomInt(10, 60);
           const missingIndex = randomInt(1, 5);
@@ -275,6 +284,7 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           answer = (startMissing + missingIndex * stepMissing).toString();
           hints = [`La sequenza aumenta di ${stepMissing} ogni volta`];
           break;
+        }
       }
     }
 
@@ -324,7 +334,7 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
       const exerciseType = randomChoice(['2_cifre_1_cifra', '2_cifre_2_cifre_senza_cambio']);
 
       switch (exerciseType) {
-        case '2_cifre_1_cifra':
+        case '2_cifre_1_cifra': {
           const num1 = randomInt(10, 40);
           const num2 = randomInt(1, 9);
           const sum1 = num1 + num2;
@@ -332,7 +342,8 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           answer = sum1.toString();
           hints = [`Aggiungi le unita: ${num1 % 10} + ${num2} = ${num1 % 10 + num2}`, `Le decine rimangono ${Math.floor(num1 / 10)}`];
           break;
-        case '2_cifre_2_cifre_senza_cambio':
+        }
+        case '2_cifre_2_cifre_senza_cambio': {
           const a = randomInt(10, 30);
           const b = randomInt(10, 30);
           const unitsA = a % 10;
@@ -343,13 +354,14 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           answer = sum2.toString();
           hints = [`Aggiungi le unita: ${unitsA} + ${unitsB} = ${unitsA + unitsB}`, `Aggiungi le decine: ${Math.floor(a / 10)} + ${Math.floor(b / 10)} = ${Math.floor(a / 10) + Math.floor(b / 10)}`];
           break;
+        }
       }
 
     } else if (difficulty === DIFFICULTY.MID) {
       const exerciseType = randomChoice(['con_cambio_unita', '2_addendi_con_cambio']);
 
       switch (exerciseType) {
-        case 'con_cambio_unita':
+        case 'con_cambio_unita': {
           const num1c = randomInt(15, 45);
           const num2c = randomInt(15, 45);
           const units1 = num1c % 10;
@@ -360,7 +372,8 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           answer = sumc.toString();
           hints = [`Unita: ${units1} + ${units2} = ${units1 + units2} (scrivi ${units1 + units2 - 10} e riporta 1)`, `Decine: ${Math.floor(num1c / 10)} + ${Math.floor(num2c / 10)} + 1 = ${Math.floor(num1c / 10) + Math.floor(num2c / 10) + 1}`];
           break;
-        case '2_addendi_con_cambio':
+        }
+        case '2_addendi_con_cambio': {
           const a2 = randomInt(25, 55);
           const b2 = randomInt(25, 55);
           const c2 = randomInt(15, 25);
@@ -370,13 +383,14 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           answer = sum2c.toString();
           hints = [`Somma prima due numeri, poi aggiungi il terzo`, `Ricordati del riporto tra le unita e le decine`];
           break;
+        }
       }
 
     } else {
       const exerciseType = randomChoice(['multiplo_cambio', '3_addendi_cambio']);
 
       switch (exerciseType) {
-        case 'multiplo_cambio':
+        case 'multiplo_cambio': {
           const num1m = randomInt(45, 89);
           const num2m = randomInt(45, 89);
           const units1m = num1m % 10;
@@ -389,7 +403,8 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           answer = sumMulti.toString();
           hints = [`Unita: ${units1m} + ${units2m} = ${units1m + units2m} (riporta 1)`, `Decine: ${tens1} + ${tens2} + 1 = ${tens1 + tens2 + 1}`];
           break;
-        case '3_addendi_cambio':
+        }
+        case '3_addendi_cambio': {
           const a3 = randomInt(30, 65);
           const b3 = randomInt(30, 65);
           const c3 = randomInt(30, 65);
@@ -398,6 +413,7 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           answer = sum3.toString();
           hints = [`Somma passo dopo passo, ricordando i riporti`];
           break;
+        }
       }
     }
 
@@ -447,7 +463,7 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
       const exerciseType = randomChoice(['senza_prestito_2cifre', '1cifra_da_2cifre']);
 
       switch (exerciseType) {
-        case 'senza_prestito_2cifre':
+        case 'senza_prestito_2cifre': {
           let minuend, subtrahend;
           do {
             minuend = randomInt(30, 70);
@@ -458,7 +474,8 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           answer = diff.toString();
           hints = [`Sottrai le unita: ${minuend % 10} - ${subtrahend % 10} = ${minuend % 10 - subtrahend % 10}`, `Sottrai le decine: ${Math.floor(minuend / 10)} - ${Math.floor(subtrahend / 10)} = ${Math.floor(minuend / 10) - Math.floor(subtrahend / 10)}`];
           break;
-        case '1cifra_da_2cifre':
+        }
+        case '1cifra_da_2cifre': {
           const num2c = randomInt(20, 50);
           const num1c = randomInt(1, 9);
           if (num1c > num2c % 10) { i--; continue; }
@@ -467,13 +484,14 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           answer = diff1c.toString();
           hints = [`Sottrai le unita: ${num2c % 10} - ${num1c} = ${num2c % 10 - num1c}`, `Le decine rimangono ${Math.floor(num2c / 10)}`];
           break;
+        }
       }
 
     } else if (difficulty === DIFFICULTY.MID) {
       const exerciseType = randomChoice(['con_prestito_unita', 'con_prestito_decine']);
 
       switch (exerciseType) {
-        case 'con_prestito_unita':
+        case 'con_prestito_unita': {
           let minuendP, subtrahendP;
           do {
             minuendP = randomInt(31, 79);
@@ -484,7 +502,8 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           answer = diffP.toString();
           hints = [`Non puoi sottrarre ${subtrahendP % 10} da ${minuendP % 10}, prendi 1 decina`, `Decine: ${Math.floor(minuendP / 10) - 1} - ${Math.floor(subtrahendP / 10)} = ${Math.floor(minuendP / 10) - 1 - Math.floor(subtrahendP / 10)}`];
           break;
-        case 'con_prestito_decine':
+        }
+        case 'con_prestito_decine': {
           let minuendD, subtrahendD;
           do {
             minuendD = randomInt(100, 199);
@@ -495,13 +514,14 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           answer = diffD.toString();
           hints = [`Presta 1 decina alle unita, poi se necessario prendi in prestito dalle centinaia`];
           break;
+        }
       }
 
     } else {
       const exerciseType = randomChoice(['prestito_multiplo', '3_numeri_prestito']);
 
       switch (exerciseType) {
-        case 'prestito_multiplo':
+        case 'prestito_multiplo': {
           let minuendM, subtrahendM;
           do {
             minuendM = randomInt(100, 199);
@@ -512,7 +532,8 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           answer = diffM.toString();
           hints = [`Fai attenzione ai prestiti a catena tra unita, decine e centinaia`];
           break;
-        case '3_numeri_prestito':
+        }
+        case '3_numeri_prestito': {
           const baseNum = randomInt(100, 150);
           const sub1 = randomInt(20, 50);
           const sub2 = randomInt(20, 50);
@@ -522,6 +543,7 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           answer = result.toString();
           hints = [`Sottrai il primo numero, poi sottrai il secondo dal risultato`];
           break;
+        }
       }
     }
 
@@ -571,7 +593,7 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
       const exerciseType = randomChoice(['addizione_ripetuta', 'schieramento_semplice']);
 
       switch (exerciseType) {
-        case 'addizione_ripetuta':
+        case 'addizione_ripetuta': {
           const num = randomInt(2, 5);
           const times = randomInt(2, 6);
           const result = num * times;
@@ -579,7 +601,8 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           answer = result.toString();
           hints = [`${num} aggiunto ${times} volte: ${num} + ${num} = ${num * 2}, + ${num} = ${num * 3}, ...`];
           break;
-        case 'schieramento_semplice':
+        }
+        case 'schieramento_semplice': {
           const rows = randomInt(2, 5);
           const cols = randomInt(2, 5);
           const total = rows * cols;
@@ -587,13 +610,14 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           answer = total.toString();
           hints = [`Moltiplica il numero di righe per il numero di colonne: ${rows} x ${cols}`];
           break;
+        }
       }
 
     } else if (difficulty === DIFFICULTY.MID) {
       const exerciseType = randomChoice(['tabelline_fino_5', 'problema_schieramento']);
 
       switch (exerciseType) {
-        case 'tabelline_fino_5':
+        case 'tabelline_fino_5': {
           const factor1 = randomInt(2, 5);
           const factor2 = randomInt(2, 10);
           const product = factor1 * factor2;
@@ -601,7 +625,8 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           answer = product.toString();
           hints = [`${factor1} x ${factor2} = ${factor1} + ${factor1} + ... (${factor2} volte)`];
           break;
-        case 'problema_schieramento':
+        }
+        case 'problema_schieramento': {
           const objects = randomChoice(['mele', 'palle', 'libri', 'matite']);
           const groups = randomInt(3, 6);
           const itemsPerGroup = randomInt(3, 8);
@@ -610,13 +635,14 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           answer = totalItems.toString();
           hints = [`Moltiplica il numero di scatole per gli oggetti in ogni scatola`];
           break;
+        }
       }
 
     } else {
       const exerciseType = randomChoice(['tabelline_fino_10', 'moltiplicazione_proprieta']);
 
       switch (exerciseType) {
-        case 'tabelline_fino_10':
+        case 'tabelline_fino_10': {
           const f1 = randomInt(2, 10);
           const f2 = randomInt(2, 10);
           const prod = f1 * f2;
@@ -624,7 +650,8 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           answer = prod.toString();
           hints = [`Usa la tabellina del ${f1}: ${f1} x 1 = ${f1}, ${f1} x 2 = ${f1 * 2}, ...`];
           break;
-        case 'moltiplicazione_proprieta':
+        }
+        case 'moltiplicazione_proprieta': {
           const base = randomInt(3, 8);
           const multiplier = randomInt(2, 5);
           const prod2 = base * multiplier;
@@ -632,6 +659,7 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           answer = prod2.toString();
           hints = [`La moltiplicazione e commutativa: a x b = b x a`];
           break;
+        }
       }
     }
 
@@ -681,14 +709,15 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
       const exerciseType = randomChoice(['tabellina_diretta', 'sequenza_tabellina', 'tabellina_multipla']);
 
       switch (exerciseType) {
-        case 'tabellina_diretta':
+        case 'tabellina_diretta': {
           const tableLow = randomChoice([0, 1, 2, 5, 10]);
           const multiplierLow = randomInt(1, 5);
           question = `Quanto fa ${tableLow} x ${multiplierLow}?`;
           answer = (tableLow * multiplierLow).toString();
           hints = [`${tableLow} x ${multiplierLow} = ${tableLow} + ${tableLow} + ... (${multiplierLow} volte)`];
           break;
-        case 'sequenza_tabellina':
+        }
+        case 'sequenza_tabellina': {
           const tableSeq = randomChoice([2, 5, 10]);
           const startSeq = randomInt(1, 5);
           const missingPosSeq = randomInt(0, 4);
@@ -698,7 +727,8 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = (tableSeq * (startSeq + missingPosSeq)).toString();
           hints = [`La tabellina del ${tableSeq} aumenta di ${tableSeq} ogni volta`];
           break;
-        case 'tabellina_multipla':
+        }
+        case 'tabellina_multipla': {
           const tableM = randomChoice([1, 2, 5, 10]);
           const multiplierM = randomInt(1, 10);
           const resultM = tableM * multiplierM;
@@ -716,27 +746,30 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           ];
           hints = [`Calcola: ${tableM} + ${tableM} + ... (${multiplierM} volte)`];
           break;
+        }
       }
 
     } else if (difficulty === DIFFICULTY.MID) {
       const exerciseType = randomChoice(['tabellina_completa', 'trova_moltiplicatore', 'confronto_tabelline']);
 
       switch (exerciseType) {
-        case 'tabellina_completa':
+        case 'tabellina_completa': {
           const tableMid = randomInt(2, 10);
           const multiplierMid = randomInt(1, 10);
           question = `Calcola: ${tableMid} x ${multiplierMid} = ___`;
           answer = (tableMid * multiplierMid).toString();
           hints = [`Usa la tabellina del ${tableMid}`];
           break;
-        case 'trova_moltiplicatore':
+        }
+        case 'trova_moltiplicatore': {
           const baseT = randomInt(2, 9);
           const resultT = randomInt(2, 10) * baseT;
           question = `Quale numero moltiplicato per ${baseT} da ${resultT}?`;
           answer = (resultT / baseT).toString();
           hints = [`Dividi ${resultT} per ${baseT}`];
           break;
-        case 'confronto_tabelline':
+        }
+        case 'confronto_tabelline': {
           const table1 = randomInt(2, 9);
           const mult1 = randomInt(2, 8);
           const table2 = randomInt(2, 9);
@@ -747,24 +780,26 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = result1 > result2 ? `${table1} x ${mult1}` : result1 < result2 ? `${table2} x ${mult2}` : 'Sono uguali';
           hints = [`Calcola entrambi i prodotti: ${table1} x ${mult1} = ${result1}, ${table2} x ${mult2} = ${result2}`];
           break;
+        }
       }
 
     } else {
       const exerciseType = randomChoice(['tabelline_miste', 'problema_tabelline', 'sequenza_inversa']);
 
       switch (exerciseType) {
-        case 'tabelline_miste':
+        case 'tabelline_miste': {
           const factors = [];
           while (factors.length < 3) {
             const f = randomInt(2, 10);
             if (!factors.includes(f)) factors.push(f);
           }
-          const multipliers = factors.map(f => randomInt(1, 10));
+          const multipliers = factors.map(() => randomInt(1, 10));
           question = `Calcola: ${factors[0]} x ${multipliers[0]} = ___ , ${factors[1]} x ${multipliers[1]} = ___ , ${factors[2]} x ${multipliers[2]} = ___`;
           answer = `${factors[0] * multipliers[0]}, ${factors[1] * multipliers[1]}, ${factors[2] * multipliers[2]}`;
           hints = [`Calcola ogni moltiplicazione separatamente`];
           break;
-        case 'problema_tabelline':
+        }
+        case 'problema_tabelline': {
           const tableP = randomInt(2, 10);
           const groupsP = randomInt(2, 8);
           const totalP = tableP * groupsP;
@@ -772,7 +807,8 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = totalP.toString();
           hints = [`Moltiplica ${tableP} x ${groupsP}`];
           break;
-        case 'sequenza_inversa':
+        }
+        case 'sequenza_inversa': {
           const tableInv = randomInt(2, 10);
           const startInv = randomInt(5, 10);
           const lengthInv = 5;
@@ -783,6 +819,7 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = (tableInv * (startInv - missingInv)).toString();
           hints = [`La sequenza diminuisce di ${tableInv} ogni volta`];
           break;
+        }
       }
     }
 
@@ -838,7 +875,7 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
       const exerciseType = randomChoice(['ripartizione_semplice', 'contenenza_semplice']);
 
       switch (exerciseType) {
-        case 'ripartizione_semplice':
+        case 'ripartizione_semplice': {
           const totalR = randomInt(4, 12);
           const groupsR = randomInt(2, 3);
           if (totalR % groupsR !== 0) { i--; continue; }
@@ -847,7 +884,8 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = resultR.toString();
           hints = [`Dividi ${totalR} per ${groupsR}`];
           break;
-        case 'contenenza_semplice':
+        }
+        case 'contenenza_semplice': {
           const totalC = randomInt(6, 20);
           const groupSizeC = randomInt(2, 4);
           if (totalC % groupSizeC !== 0) { i--; continue; }
@@ -856,13 +894,14 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = resultC.toString();
           hints = [`Dividi ${totalC} per ${groupSizeC}`];
           break;
+        }
       }
 
     } else if (difficulty === DIFFICULTY.MID) {
       const exerciseType = randomChoice(['divisione_diretta', 'problema_ripartizione', 'divisione_inversa']);
 
       switch (exerciseType) {
-        case 'divisione_diretta':
+        case 'divisione_diretta': {
           const divisorD = randomInt(2, 5);
           const quotientD = randomInt(2, 9);
           const dividendD = divisorD * quotientD;
@@ -870,7 +909,8 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = quotientD.toString();
           hints = [`Pensa: ${divisorD} x ___ = ${dividendD}`];
           break;
-        case 'problema_ripartizione':
+        }
+        case 'problema_ripartizione': {
           const totalP = randomInt(10, 30);
           const groupsP = randomInt(2, 5);
           if (totalP % groupsP !== 0) { i--; continue; }
@@ -880,7 +920,8 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = resultP.toString();
           hints = [`Dividi ${totalP} per ${groupsP}`];
           break;
-        case 'divisione_inversa':
+        }
+        case 'divisione_inversa': {
           const divisorI = randomInt(2, 5);
           const quotientI = randomInt(2, 8);
           const dividendI = divisorI * quotientI;
@@ -888,13 +929,14 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = quotientI.toString();
           hints = [`La divisione e l'operazione inversa della moltiplicazione`];
           break;
+        }
       }
 
     } else {
       const exerciseType = randomChoice(['divisione_con_resto', 'problema_contenenza', 'divisione_proprieta']);
 
       switch (exerciseType) {
-        case 'divisione_con_resto':
+        case 'divisione_con_resto': {
           const divisorResto = randomInt(2, 8);
           const dividendResto = randomInt(divisorResto * 2 + 1, divisorResto * 10);
           const quotientResto = Math.floor(dividendResto / divisorResto);
@@ -903,7 +945,8 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = `${quotientResto}, ${resto}`;
           hints = [`${divisorResto} x ${quotientResto} = ${divisorResto * quotientResto}, resto = ${dividendResto} - ${divisorResto * quotientResto} = ${resto}`];
           break;
-        case 'problema_contenenza':
+        }
+        case 'problema_contenenza': {
           const totalObj = randomInt(15, 40);
           const perGroup = randomInt(3, 7);
           const numGroups = Math.floor(totalObj / perGroup);
@@ -912,7 +955,8 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = `${numGroups} bustine, ${remainderObj} caramelle`;
           hints = [`Dividi ${totalObj} per ${perGroup} per trovare le bustine, il resto sono le caramelle avanzate`];
           break;
-        case 'divisione_proprieta':
+        }
+        case 'divisione_proprieta': {
           const dividendProp = randomInt(10, 50);
           const divisorProp = randomInt(2, 5);
           if (dividendProp % divisorProp !== 0) { i--; continue; }
@@ -921,6 +965,7 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = divisorProp.toString();
           hints = [`Se a : b = c, allora a : c = b`];
           break;
+        }
       }
     }
 

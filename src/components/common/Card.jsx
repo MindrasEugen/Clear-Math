@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card as BootstrapCard } from 'react-bootstrap';
-import { COLORS, FONTS, SIDEBAR_WIDTH } from '../../data/constants';
+import { COLORS, FONTS } from '../../data/constants';
 
 /**
  * Componente Card personalizzato
@@ -77,15 +77,6 @@ export default function Card({
     ...(variantStyles[variant] || {}),
     ...style
   };
-
-  // Stile hover
-  const hoverStyle = hoverable ? {
-    ':hover': {
-      transform: 'translateY(-2px)',
-      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.1)',
-      cursor: 'pointer'
-    }
-  } : {};
 
   // Stile selezione
   const selectedStyle = selectable && selected ? {

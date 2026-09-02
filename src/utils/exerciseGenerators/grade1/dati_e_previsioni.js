@@ -40,7 +40,7 @@ export function generateRaccoltaDatiExercises(topicId, difficulty = DIFFICULTY.L
   const sports = ['calcio', 'basket', 'nuoto', 'corsa', 'pallavolo'];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints;
     
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Raccolta semplice
@@ -132,11 +132,10 @@ export function generateRaccoltaDatiExercises(topicId, difficulty = DIFFICULTY.L
 export function generateRappresentazioneExercises(topicId, difficulty = DIFFICULTY.LOW, count = 10) {
   const exercises = [];
   
-  const colors = ['rosso', 'blu', 'verde', 'giallo'];
   const fruits = ['mela', ' banana', 'pera', 'arancia'];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints;
     
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Leggere pittogramma semplice
@@ -229,7 +228,7 @@ export function generateProbabilitaExercises(topicId, difficulty = DIFFICULTY.LO
   ];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints;
     
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Classificazione evento

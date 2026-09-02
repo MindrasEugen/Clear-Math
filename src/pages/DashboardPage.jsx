@@ -62,22 +62,6 @@ export default function DashboardPage() {
     navigate('/workspace');
   };
 
-  // Calcola layout griglia (Bento style)
-  // 12 colonne totali
-  // Layout: 2 argomenti grandi (6 colonne) + 2 piccoli (3 colonne) per riga
-  const getGridLayout = () => {
-    const selectedIds = Array.from(selectedTopics);
-    const allIds = currentGradeTopics.map(t => t.id);
-    
-    // Per ora semplice: 3 colonne per desktop, 2 per tablet, 1 per mobile
-    return {
-      xs: 12, // 1 colonna su mobile
-      sm: 6,  // 2 colonne su tablet
-      md: 4,  // 3 colonne su desktop piccolo
-      lg: 3   // 3 colonne su desktop
-    };
-  };
-
   return (
     <div className="px-4 py-4">
       {/* Welcome Header */}

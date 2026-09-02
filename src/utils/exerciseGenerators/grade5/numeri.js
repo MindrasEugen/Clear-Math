@@ -104,7 +104,7 @@ export function generateNumeriRelativiExercises(topicId, difficulty = DIFFICULTY
     } else if (difficulty === DIFFICULTY.MID) {
       const alt1 = randomInt(-200, 2000);
       const alt2 = randomInt(-200, 2000);
-      question = `Un\'altitudine di ${alt1} m e una di ${alt2} m: quale delle due e piu vicina al livello del mare (0)?`;
+      question = `Un'altitudine di ${alt1} m e una di ${alt2} m: quale delle due e piu vicina al livello del mare (0)?`;
       answer = Math.abs(alt1) < Math.abs(alt2) ? `${alt1} m` : `${alt2} m`;
       hints = ['Confronta la distanza dal valore 0, ignorando il segno'];
 

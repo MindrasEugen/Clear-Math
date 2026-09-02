@@ -244,7 +244,6 @@ export function generateFrazioniIntroduzioneExercises(topicId, difficulty = DIFF
         const den = randomInt(2, 10);
         const num = randomInt(1, den - 1);
         question = `Come si legge la frazione ${num}/${den}?`;
-        const decimi = ['zero', 'un', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'dieci'];
         answer = `${num} ${den === 2 ? 'mezzi' : den === 4 ? 'quarti' : den === 10 ? 'decimi' : `/${den}`}`;
         hints = ['Il denominatore indica il nome delle parti (mezzi, terzi, quarti...)'];
       } else {

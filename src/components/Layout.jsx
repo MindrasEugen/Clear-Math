@@ -1,5 +1,5 @@
 import React from 'react';
-import { Container } from 'react-bootstrap';
+
 import Header from './Header';
 import Sidebar from './Sidebar';
 import Footer from './Footer';

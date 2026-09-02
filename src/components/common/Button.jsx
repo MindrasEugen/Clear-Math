@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button as BootstrapButton } from 'react-bootstrap';
-import { COLORS, FONTS } from '../../data/constants';
+import { FONTS } from '../../data/constants';
 
 /**
  * Componente Button personalizzato
@@ -38,16 +38,6 @@ export default function Button({
     lg: 'lg'
   };
 
-  // Mappa dei colori personalizzati
-  const customColors = {
-    'primary': COLORS.PRIMARY,
-    'primary-light': COLORS.PRIMARY_LIGHT,
-    'primary-lighter': COLORS.PRIMARY_LIGHTER,
-    'accent': COLORS.ACCENT,
-    'surface': COLORS.SURFACE,
-    'text-primary': COLORS.TEXT_PRIMARY,
-    'text-secondary': COLORS.TEXT_SECONDARY
-  };
 
   // Stile base
   const baseStyle = {

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Modal as BootstrapModal, Button } from 'react-bootstrap';
+import React from 'react';
+import { Modal as BootstrapModal } from 'react-bootstrap';
 import { COLORS, FONTS } from '../../data/constants';
 import ButtonComponent from './Button.jsx';
 

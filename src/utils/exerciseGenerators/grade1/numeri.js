@@ -30,14 +30,14 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let exerciseType, question, answer, options, hints;
+    let exerciseType, question, answer, hints;
     
     // Livello LOW: Conteggio base 1-10
     if (difficulty === DIFFICULTY.LOW) {
       exerciseType = randomChoice(['progressivo', 'regressivo', 'quantita', 'simboli']);
       
       switch (exerciseType) {
-        case 'progressivo':
+        case 'progressivo': {
           // Conteggio progressivo: "Conta fino a X"
           const maxForward = randomInt(5, 10);
           question = `Conta in senso progressivo fino a ${maxForward}: 1, ___`;
@@ -47,8 +47,9 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Dopo 1 viene 2, dopo 2 viene 3, e cosi via`
           ];
           break;
+        }
           
-        case 'regressivo':
+        case 'regressivo': {
           // Conteggio regressivo: "Conta da X fino a 1"
           const maxBackward = randomInt(5, 10);
           question = `Conta in senso regressivo da ${maxBackward}: ${maxBackward}, ___`;
@@ -58,8 +59,9 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Dopo ${maxBackward} viene ${maxBackward - 1}, dopo ${maxBackward - 1} viene ${maxBackward - 2}, e cosi via`
           ];
           break;
+        }
           
-        case 'quantita':
+        case 'quantita': {
           // Contare quantità di oggetti
           const numItems = randomInt(3, 10);
           const objects = randomChoice(['mele', 'palle', 'matite', 'libri', 'bambini']);
@@ -70,8 +72,9 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Usa le dita per tenere il conto se ti aiuta`
           ];
           break;
+        }
           
-        case 'simboli':
+        case 'simboli': {
           // Contare numeri rappresentati con simboli
           const numSymbols = randomInt(3, 8);
           const symbol = randomChoice(['★', '♥', '◆', '●']);
@@ -82,6 +85,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Se ti aiuta, segna ogni ${symbol} con un pennarello`
           ];
           break;
+        }
       }
       
     // Livello MID: Conteggio 1-20 e sequenze
@@ -89,7 +93,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
       exerciseType = randomChoice(['progressivo_1_20', 'regressivo_1_20', 'sequenza_mancante', 'completa_sequenza']);
       
       switch (exerciseType) {
-        case 'progressivo_1_20':
+        case 'progressivo_1_20': {
           const maxMid = randomInt(10, 20);
           question = `Conta fino a ${maxMid}: 1, 2, ___`;
           answer = Array.from({ length: maxMid }, (_, j) => j + 1).join(', ');
@@ -98,8 +102,9 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Ricordati: dopo 9 viene 10, dopo 10 viene 11`
           ];
           break;
+        }
           
-        case 'regressivo_1_20':
+        case 'regressivo_1_20': {
           const startMid = randomInt(10, 20);
           question = `Conta all'indietro da ${startMid}: ${startMid}, ___`;
           answer = Array.from({ length: startMid }, (_, j) => startMid - j).join(', ');
@@ -108,8 +113,9 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Dopo 11 viene 10, dopo 10 viene 9`
           ];
           break;
+        }
           
-        case 'sequenza_mancante':
+        case 'sequenza_mancante': {
           const missingPosition = randomInt(1, 4);
           const seqLength = randomInt(5, 8);
           const sequence = Array.from({ length: seqLength }, (_, j) => j + 1);
@@ -121,8 +127,9 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Conta in ordine per trovare il numero mancante`
           ];
           break;
+        }
           
-        case 'completa_sequenza':
+        case 'completa_sequenza': {
           const startSeq = randomInt(1, 15);
           const seqItems = randomInt(3, 5);
           const fullSequence = Array.from({ length: seqItems }, (_, j) => startSeq + j);
@@ -133,6 +140,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Pratica: ${startSeq}, ${startSeq + 1}, ${startSeq + 2}`
           ];
           break;
+        }
       }
       
     // Livello HIGH: Conteggio avanzato e sequenze complesse
@@ -140,7 +148,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
       exerciseType = randomChoice(['progressivo_alt', 'regressivo_alt', 'sequenza_decimale']);
       
       switch (exerciseType) {
-        case 'progressivo_alt':
+        case 'progressivo_alt': {
           const startHigh = randomInt(15, 19);
           const endHigh = randomInt(startHigh + 2, 21);
           question = `Conta da ${startHigh} fino a ${endHigh}: ${startHigh}, ___`;
@@ -150,8 +158,9 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Attenzione ai passaggi tra decine: 19, 20`
           ];
           break;
+        }
           
-        case 'regressivo_alt':
+        case 'regressivo_alt': {
           const startHighDown = randomInt(18, 20);
           const endHighDown = randomInt(15, startHighDown - 2);
           question = `Conta all'indietro da ${startHighDown} fino a ${endHighDown}: ${startHighDown}, ___`;
@@ -161,8 +170,9 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Fai attenzione: dopo 20 viene 19, dopo 19 viene 18`
           ];
           break;
+        }
           
-        case 'sequenza_decimale':
+        case 'sequenza_decimale': {
           const decade = randomChoice([10, 20]);
           question = `Quali sono i numeri della decina del ${decade}?`;
           answer = Array.from({ length: 10 }, (_, j) => decade + j).join(', ');
@@ -171,6 +181,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Esempio: la decina del 10 va da 10 a 19`
           ];
           break;
+        }
       }
     }
     
@@ -382,7 +393,7 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = num1 > num2 ? num1.toString() : num1 < num2 ? num2.toString() : 'Sono uguali';
           hints = [`Confronta i due numeri per vedere quale è maggiore`];
           break;
-        case 'vero_falso':
+        case 'vero_falso': {
           // Vero/falso "È vero che X > Y?"
           const makeTrue = randomInt(0, 1) === 0;
           const comparison = randomChoice(['>', '<', '=']);
@@ -413,6 +424,7 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
           ];
           hints = [`Verifica se la relazione ${num1} ${comparison} ${otherNum} è corretta`];
           break;
+        }
       }
     }
     
@@ -530,7 +542,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             answer = (num1 + num2).toString();
             hints = [`Aggiungi le matite nuove: ${num1} + ${num2}`];
             break;
-          case 'verifica':
+          case 'verifica': {
             // Vero/falso "È vero che X + Y = Z?"
             const sum = num1 + num2;
             const correctAnswer = randomInt(0, 1) === 0;
@@ -543,6 +555,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             ];
             hints = [`Calcola ${num1} + ${num2} e confronta con ${z}`];
             break;
+          }
         }
       } else {
         const num1 = randomInt(8, 15);
@@ -560,7 +573,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             answer = (num1 - num2).toString();
             hints = [`Sottrai le penne perse: ${num1} - ${num2}`];
             break;
-          case 'verifica':
+          case 'verifica': {
             // Vero/falso "È vero che X - Y = Z?"
             const diff = num1 - num2;
             const correctAnswer = randomInt(0, 1) === 0;
@@ -573,6 +586,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             ];
             hints = [`Calcola ${num1} - ${num2} e confronta con ${z}`];
             break;
+          }
         }
       }
 
@@ -595,7 +609,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             answer = (num1 + num2).toString();
             hints = [`Aggiungi i libri nuovi: ${num1} + ${num2}`];
             break;
-          case 'vero_falso':
+          case 'vero_falso': {
             // Vero/falso "È vero che X + Y = Z?"
             const sum = num1 + num2;
             const correctAnswer = randomInt(0, 1) === 0;
@@ -608,6 +622,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             ];
             hints = [`Calcola ${num1} + ${num2} e confronta con ${z}`];
             break;
+          }
         }
       } else {
         const num1 = randomInt(12, 20);
@@ -625,7 +640,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             answer = (num1 - num2).toString();
             hints = [`Sottrai le biglie perse: ${num1} - ${num2}`];
             break;
-          case 'vero_falso':
+          case 'vero_falso': {
             // Vero/falso "È vero che X - Y = Z?"
             const diff = num1 - num2;
             const correctAnswer = randomInt(0, 1) === 0;
@@ -638,6 +653,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             ];
             hints = [`Calcola ${num1} - ${num2} e confronta con ${z}`];
             break;
+          }
         }
       }
     }
@@ -774,7 +790,7 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
       const variant = randomChoice(['addizione', 'mancante_a_5']);
       
       switch (variant) {
-        case 'addizione':
+        case 'addizione': {
           const num = randomInt(2, 5);
           const add = randomInt(1, 3);
           
@@ -782,46 +798,51 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
           answer = (num + add).toString();
           hints = [`Usa le dita: parti da ${num} e aggiungi ${add}`];
           break;
-        case 'mancante_a_5':
+        }
+        case 'mancante_a_5': {
           // "Quanto manca a X per arrivare a 5?"
           const numToFive = randomInt(1, 4);
           question = `Quanto manca a ${numToFive} per arrivare a 5?`;
           answer = (5 - numToFive).toString();
           hints = [`Calcola 5 - ${numToFive}`];
           break;
+        }
       }
       
     } else if (difficulty === DIFFICULTY.MID) {
       const strategy = randomChoice(['amici_10', 'doppio', 'quasi_doppio']);
       
       switch (strategy) {
-        case 'amici_10':
+        case 'amici_10': {
           const num1 = randomInt(1, 9);
           question = `Quanto manca a ${num1} per arrivare a 10?`;
           answer = (10 - num1).toString();
           hints = [`10 - ${num1} = ${10 - num1}`];
           break;
+        }
           
-        case 'doppio':
+        case 'doppio': {
           const num2 = randomInt(2, 5);
           question = `Qual è il doppio di ${num2}?`;
           answer = (num2 * 2).toString();
           hints = [`${num2} + ${num2} = ${num2 * 2}`];
           break;
+        }
           
-        case 'quasi_doppio':
+        case 'quasi_doppio': {
           const num3 = randomInt(2, 8);
           question = `Quanto fa ${num3} + ${num3 + 1}?`;
           answer = (num3 + (num3 + 1)).toString();
           hints = [`Pensa al doppio di ${num3} più 1`];
           break;
+        }
       }
       
     } else {
       const variant = randomChoice(['addizione', 'strategia_amici_20']);
       
       switch (variant) {
-        case 'addizione':
+        case 'addizione': {
           const num1 = randomInt(5, 10);
           const num2 = randomInt(5, 10);
           
@@ -829,25 +850,29 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
           answer = (num1 + num2).toString();
           hints = [`Usa la strategia che preferisci: ${num1} + ${num2} = (${num1} + ${10 - num1}) + (${num2} - ${10 - num1}) = 10 + ${num2 - (10 - num1)} = ${num1 + num2}`];
           break;
-        case 'strategia_amici_20':
+        }
+        case 'strategia_amici_20': {
           // Strategie da MID adattate al range HIGH (10-20)
           const subStrategy = randomChoice(['amici_20', 'doppio_high']);
           
           switch (subStrategy) {
-            case 'amici_20':
+            case 'amici_20': {
               const numA = randomInt(10, 19);
               question = `Quanto manca a ${numA} per arrivare a 20?`;
               answer = (20 - numA).toString();
               hints = [`20 - ${numA} = ${20 - numA}`];
               break;
-            case 'doppio_high':
+            }
+            case 'doppio_high': {
               const numB = randomInt(5, 10);
               question = `Qual è il doppio di ${numB}?`;
               answer = (numB * 2).toString();
               hints = [`${numB} + ${numB} = ${numB * 2}`];
               break;
+            }
           }
           break;
+        }
       }
     }
     
@@ -933,10 +958,8 @@ function generateObjectSvg(count, objectType) {
       shape = 'circle';
   }
   
-  const shapes = [];
   const spacing = size * 1.5;
   const cols = Math.min(count, 5);
-  const rows = Math.ceil(count / cols);
   
   let svg = `<svg width="200" height="100" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">`;
   

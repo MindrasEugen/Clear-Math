@@ -187,7 +187,6 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
 
     } else if (difficulty === DIFFICULTY.MID) {
       const palline = { rosse: randomInt(2, 6), blu: randomInt(2, 6) };
-      const totale = palline.rosse + palline.blu;
       const piuProbabile = palline.rosse > palline.blu ? 'rossa' : palline.rosse < palline.blu ? 'blu' : 'ugualmente probabili';
       question = `In un sacchetto ci sono ${palline.rosse} palline rosse e ${palline.blu} palline blu. Estraendo una pallina a caso, e piu probabile che sia rossa o blu?`;
       answer = piuProbabile;

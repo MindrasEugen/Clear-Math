@@ -8,7 +8,7 @@
  * - Probabilita come rapporto
  */
 
-import { randomInt, randomChoice } from '../../random.js';
+import { randomInt } from '../../random.js';
 import { DIFFICULTY } from '../../../data/constants.js';
 
 function makeExercise(topicId, i, { question, answer, difficulty, hints, generator }) {

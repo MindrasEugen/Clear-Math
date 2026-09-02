@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button, ButtonGroup } from 'react-bootstrap';
 import { useAppContext } from '../context/AppContext';
-import { DIFFICULTY, DIFF_LABELS, COLORS, FONTS } from '../data/constants';
+import { DIFFICULTY, DIFF_LABELS, FONTS } from '../data/constants';
 
 /**
  * Componente Selettore Difficoltà per Singolo Argomento
