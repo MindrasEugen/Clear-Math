@@ -138,3 +138,8 @@ Nella verifica indipendente (12600+ esercizi generati e controllati) trovati e c
 - `generateAngoliExercises` (MID): il grado casuale dell'angolo arrivava fino a 359°, ma le opzioni a scelta multipla coprono solo acuto/retto/ottuso/piatto (fino a 180°) — per angoli riflessi (~50% dei casi) non c'era alcuna opzione corretta tra cui scegliere.
 
 Prossimo: Grado 4.
+
+### Varietà quesiti Grado 4 — completato
+Tutti e 16 i generatori (nessuno aveva ancora varianti) hanno ricevuto una seconda opzione di enunciato per livello. Applicato direttamente senza tentare la delega a Vibe, dato il problema ambientale con `python3` riscontrato sul Grado 3 (stesso ambiente, stesso rischio). In `generateModaMediaMedianaExercises` applicato lo stesso accorgimento anti-pareggio della moda già introdotto nel Grado 3. Verificato con suite completa (229 test), build, lint (0 errori) e una generazione indipendente di 14400 esercizi con verifiche incrociate su frazioni equivalenti, percentuali vero/falso, medie con valore mancante, probabilità di multipli con dado e assenza di pareggi nella moda.
+
+Prossimo: Grado 5.
