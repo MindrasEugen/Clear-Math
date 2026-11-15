@@ -1,289 +1,121 @@
-# Clear-Math — Piattaforma Educativa di Matematica per Gradi 1-13
+# Clear-Math — Matematica per i Gradi 1-13
 
-> React + Bootstrap 5 | Vite | jsPDF | Context API
+> React 18 · Vite 5 · Bootstrap 5 · jsPDF · Supabase (login opzionale)
 
-## 📋 Descrizione
+Clear-Math è un'app web educativa che copre l'intero **programma nazionale di matematica italiano**, dalla prima elementare alla quinta superiore (Gradi 1-13), seguendo le **Indicazioni Nazionali del MIM** e i **Quadri di riferimento INVALSI**.
 
-Clear-Math è una **piattaforma educativa interattiva** che copre l'intero **programma nazionale di matematica italiano** per tutti i gradi scolastici (1-13), seguendo le **Indicazioni Nazionali del MIM** e i **Quadri INVALSI**.
+Lo studente sceglie grado, argomenti e difficoltà: l'app genera una scheda di esercizi sempre diversa, verifica le risposte, salva i progressi e permette di scaricare la scheda in PDF.
 
-L'applicazione permette di generare **schede di esercizi personalizzate** basate su **4 nuclei fondanti**: Numeri, Spazio e Figure, Relazioni e Funzioni, Dati e Previsioni.
+## Funzionalità
 
-## 🎯 Funzionalità
+- **13 gradi, 4 nuclei fondanti**: Numeri, Spazio e figure, Relazioni e funzioni, Dati e previsioni (Grado 13: Analisi matematica).
+- **Esercizi generati al momento**, con numeri casuali e 3 livelli di difficoltà (Basso, Medio, Avanzato) per argomento.
+- **Più forme di domanda** per lo stesso argomento (Gradi 1-4; gli altri gradi sono in lavorazione).
+- **Area di Lavoro**: risoluzione della scheda, verifica delle risposte con feedback immediato, barra di avanzamento.
+- **Centro di Ripasso**: sfida quotidiana e statistiche dei progressi.
+- **Esportazione PDF** della scheda (domande, scelte multiple, risposte).
+- **Progressi salvati** nel browser (`localStorage`) anche senza account.
+- **Login opzionale** (email e password, Supabase Auth) per sincronizzare i progressi tra dispositivi.
 
-### ✅ Implementato
-- ✅ Selezione multipla argomenti per grado scolastico (Gradi 1-5)
-- ✅ 3 livelli di difficoltà (Basso, Medio, Avanzato)
-- ✅ Generazione schede personalizzate con esercizi casuali
-- ✅ Generatori di esercizi completi per tutti e 4 i nuclei, Gradi 1-5 (Scuola Primaria)
-- ✅ Interfaccia responsive con Bootstrap 5
-- ✅ Navigazione tra Dashboard, Workspace e Review Center
-- ✅ Sistema di Breadcrumbs per navigazione gerarchica
-- ✅ Componenti UI modulari (Card, Button, Modal)
-- ✅ Validatori per la correttezza delle risposte, con feedback visivo immediato
-- ✅ Esportazione PDF della scheda con jsPDF (domande, scelte multiple, risposte)
-- ✅ Salvataggio progressi e statistiche (risposte, esercizi risolti, risposte corrette) in localStorage
-- ✅ Gestione stato globale con Context API
+## Tecnologie
 
-### 🚧 In Sviluppo
-- 🚧 Estensione a Scuola Secondaria (Gradi 6-13)
-- 🚧 Spiegazioni teoriche interattive
-- 🚧 Autenticazione e sincronizzazione cloud dei progressi
+| Area | Strumento |
+|---|---|
+| Interfaccia | React 18, React Router 6, Bootstrap 5.3 + react-bootstrap |
+| Build | Vite 5 |
+| Stato | Context API (`AppContext`, `AuthContext`) |
+| PDF | jsPDF |
+| Login e cloud | Supabase Auth + Postgres (tabella `AAA1_user_progress`, Row Level Security) |
+| Qualità | Vitest (test), ESLint 9 (lint) |
+| Font e icone | Quicksand, Lexend (adatto a chi ha DSA), Material Symbols, Remix Icon |
 
-## 🛠 Tecnologie
+## Avvio in locale
 
-### Frontend
-- **Framework**: React 18 + React Router 6
-- **UI Library**: Bootstrap 5.3 + react-bootstrap
-- **Build Tool**: Vite 5
-- **PDF Export**: jsPDF 2.5.1
-
-### Stato & Dati
-- **State Management**: Context API + useState
-- **Data Structure**: Curriculum organizzato per grado e nucleo tematico
-- **Validation**: Custom validators per esercizi
-
-### Stili & Design
-- **CSS Framework**: Bootstrap 5
-- **Custom Styles**: CSS Variables per temi personalizzati
-- **Font**: Quicksand (headlines), Lexend (body - adatto dislessia)
-- **Icons**: Material Symbols + Remix Icons
-
-## 📦 Installazione
-
-### Prerequisiti
-- Node.js 18+
-- npm 9+
-
-### Passaggi
+Prerequisiti: Node.js 18+ e [pnpm](https://pnpm.io/).
 
 ```bash
-cd clear-math
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Il progetto si aprirà su `http://localhost:3000`
+L'app si apre su `http://localhost:3000`.
 
-## 🗂 Struttura del Progetto
+### Login e sync cloud (facoltativo)
+
+Senza configurazione l'app funziona già, con i progressi salvati solo nel browser. Per attivare il login:
+
+1. copiare `.env.example` in `.env` (già escluso da git);
+2. inserire `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` del progetto Supabase;
+3. creare la tabella con `supabase/schema/AAA1_user_progress.sql`.
+
+Dopo la registrazione bisogna confermare l'indirizzo email prima di poter accedere.
+
+## Comandi
+
+| Comando | Cosa fa |
+|---|---|
+| `pnpm dev` | server di sviluppo |
+| `pnpm build` | build di produzione in `dist/` |
+| `pnpm preview` | anteprima della build |
+| `pnpm test` | esegue i test una volta |
+| `pnpm test:watch` | test in modalità watch |
+| `pnpm lint` / `pnpm lint:fix` | controllo (e correzione automatica) con ESLint |
+
+## Struttura del progetto
 
 ```
-clear-math/
-├── index.html              # Entry point HTML
-├── package.json            # Dipendenze npm
-├── vite.config.js          # Configurazione Vite
-├── pnpm-workspace.yaml     # Workspace pnpm
-├── .gitignore              # Esclude node_modules, dist
-├── README.md               # Documentazione
-├── LICENSE                 # Licenza MIT
-├── PLAN.md                 # Piano di sviluppo dettagliato
-│
-├── /public/                # Asset statici
-│
-└── /src/                   # Codice sorgente
-    ├── main.jsx            # Entry point React
-    ├── App.jsx             # Router principale
-    │
-    ├── /context/           # Context API
-    │   └── AppContext.jsx   # Stato globale (argomenti, esercizi, risposte, progressi)
-    │
-    ├── /data/              # Dati statici
-    │   ├── constants.js     # Costanti (difficoltà, colori, ecc.)
-    │   └── /curriculum/     # Programma scolastico, Gradi 1-5 (dati completi)
-    │       ├── /grade1/ ... /grade5/
-    │       │   ├── numeri.js
-    │       │   ├── spazio_e_figure.js
-    │       │   ├── relazioni_e_funzioni.js
-    │       │   ├── dati_e_previsioni.js
-    │       │   └── index.js
-    │       └── index.js     # Entry point unificato (getGradeTopics, getAnyTopicById, ...)
-    │
-    ├── /components/        # Componenti React
-    │   ├── Layout.jsx       # Layout principale
-    │   ├── Header.jsx       # Header con navigazione, esportazione PDF
-    │   ├── Sidebar.jsx      # Sidebar con argomenti
-    │   ├── Footer.jsx       # Footer
-    │   ├── GradeSelector.jsx # Selettore grado scolastico (1-5)
-    │   ├── TopicCard.jsx    # Card argomento
-    │   ├── TopicDifficultySelector.jsx
-    │   ├── DifficultySelector.jsx
-    │   ├── /common/         # Componenti generici
-    │   │   ├── Button.jsx
-    │   │   ├── Card.jsx
-    │   │   └── Modal.jsx
-    │   ├── /exercise/       # Componenti esercizi
-    │   │   └── ExerciseCard.jsx
-    │   └── /navigation/     # Componenti navigazione
-    │       └── Breadcrumb.jsx
-    │
-    ├── /pages/             # Pagine
-    │   ├── DashboardPage.jsx
-    │   ├── WorkspacePage.jsx # Scheda esercizi, verifica risposte, download PDF
-    │   └── ReviewPage.jsx    # Sfida quotidiana, statistiche di progresso
-    │
-    ├── /services/          # Servizi applicativi
-    │   └── pdfService.js    # Generazione ed esportazione PDF della scheda (jsPDF)
-    │
-    ├── /types/             # TypeScript
-    │   └── index.d.ts       # Definizioni tipi
-    │
-    ├── /utils/             # Utility functions
-    │   ├── random.js         # Generatore random (LCG)
-    │   ├── answerValidator.js # Confronto risposta studente / risposta attesa
-    │   └── /exerciseGenerators/
-    │       ├── index.js      # Entry point unificato (generateExercises(grade, ...))
-    │       ├── /grade1/ ... /grade5/  # Generatori completi per tutti i nuclei
-    │
-    └── /styles/            # Stili
-        └── index.css       # Custom styles + CSS variables
+src/
+├── App.jsx                 # rotte: /, /dashboard, /workspace, /review, /login, /signup, /reset-password
+├── main.jsx
+├── components/             # Header, Sidebar, Footer, Layout, AuthLayout, GradeSelector,
+│   │                       # TopicCard, DifficultySelector, TopicDifficultySelector
+│   ├── common/             # Button, Card, Modal
+│   └── navigation/         # Breadcrumb
+├── pages/                  # Dashboard, Workspace, Review, Login, Signup, ResetPassword
+├── context/
+│   ├── AppContext.jsx      # grado, argomenti, esercizi, risposte, progressi
+│   └── AuthContext.jsx     # sessione Supabase
+├── data/
+│   ├── constants.js        # difficoltà, numero di esercizi per grado
+│   └── curriculum/         # grade1/ ... grade13/: un file per nucleo + index.js
+├── utils/
+│   ├── exerciseGenerators/ # grade1/ ... grade13/: stesso schema del curriculum
+│   ├── answerValidator.js  # confronto tra risposta dello studente e risposta attesa
+│   ├── worksheetPlanner.js # quanti esercizi per argomento
+│   ├── cloudProgressMapper.js
+│   └── random.js           # numeri casuali con seed
+├── services/
+│   ├── pdfService.js       # esportazione PDF
+│   └── supabaseClient.js
+├── styles/index.css        # variabili CSS e stili personalizzati
+└── types/index.d.ts
+supabase/schema/            # SQL della tabella dei progressi
 ```
 
-## 🚀 Utilizzo
+## Come si usa
 
-### Navigazione
-1. **Dashboard** (`/dashboard`): Seleziona argomenti per grado e livello di difficoltà
-2. **Workspace** (`/workspace`): Visualizza, risolvi e valida esercizi generati
-3. **Review Center** (`/review`): Sfida quotidiana, statistiche e revisione progressi
+1. Scegli il **grado** dalla barra laterale.
+2. Seleziona uno o più **argomenti** e la **difficoltà** di ciascuno.
+3. Genera la scheda e risolvila nell'**Area di Lavoro**.
+4. Premi **Verifica Risposte** per il feedback.
+5. Scarica la scheda in **PDF** o controlla i progressi nel **Centro di Ripasso**.
 
-### Flusso Tipico
-1. Seleziona il grado scolastico dalla Sidebar
-2. Scegli uno o più nuclei tematici (Numeri, Geometria, ecc.)
-3. Imposta il livello di difficoltà per ogni argomento
-4. Genera la scheda di esercizi personalizzata
-5. Risolvi gli esercizi nel Workspace
-6. Verifica le risposte con il sistema di validazione
-7. Verifica le risposte e consulta i progressi nel Centro Ripasso
-8. Esporta la scheda in PDF
+## Design e accessibilità
 
-## 📝 Componenti Principali
+- Font Lexend per il testo, pensato per la leggibilità e per chi ha DSA.
+- Contrasto dei colori secondo WCAG AA.
+- Colori principali in `src/styles/index.css` (variabili `--cm-*`).
 
-### 🏗 Architettura
-- **AppContext**: Gestione stato globale (grado, argomenti, difficoltà, esercizi, risposte, statistiche di progresso)
-- **Router**: Navigazione tra Dashboard, Workspace, Review
-- **Layout**: Struttura responsiva con Sidebar e Header
+## Stato del progetto e documentazione
 
-### 📊 Dati & Curriculum
-- **constants.js**: Costanti, livelli di difficoltà, colori, font
-- **/curriculum/**: Programma scolastico organizzato per grado e nucleo tematico
-  - `grade1/` ... `grade5/`: Scuola Primaria completa, ognuno con i 4 nuclei fondanti
-  - `getGradeTopics(grade)`, `getAnyTopicById(id)`: lookup grado-agnostici
+- **[PLAN/](PLAN/01-stato-attuale.md)** — stato attuale, tappe e prossimo passo.
+- **[ADR/](ADR/README.md)** — decisioni architetturali e il loro perché.
+- **[audit/](audit/)** — report dei controlli sul codice.
+- **[CHANGELOG.md](CHANGELOG.md)** — storico dettagliato dello sviluppo.
+- **[Programma_Matematica_Italia_Gradi_1_13.md](Programma_Matematica_Italia_Gradi_1_13.md)** — programma ministeriale per grado e nucleo.
 
-### ⚙️ Utility & Logica
-- **random.js**: Generatore LCG per numeri casuali ripetibili (seed-based)
-- **answerValidator.js**: Confronto normalizzato tra risposta studente e risposta attesa
-- **exerciseGenerators/**: Generatori di esercizi completi per grado (1-5) e nucleo
-- **pdfService.js**: Generazione ed esportazione PDF della scheda con jsPDF
+Limiti noti: le risposte sono confrontate in modo esatto (dopo la normalizzazione), quindi "1/2" e "0.5" sono considerate diverse; nel PDF alcuni simboli matematici (√, π, ∞…) sono scritti a parole.
 
-### 🎨 Componenti UI
-- **Layout**: Struttura principale con Header, Sidebar, Footer
-- **Navigation**: Breadcrumb per navigazione gerarchica
-- **Common**: Button, Card, Modal (componenti riutilizzabili)
-- **Exercise**: ExerciseCard
-- **Selection**: DifficultySelector, TopicDifficultySelector, TopicCard
+## Licenza
 
-## 🎨 Design & Accessibilità
-
-### 🎨 Tema Colori
-```css
-:root {
-  --cm-primary: #004d5b;        /* Blu scuro - Primario */
-  --cm-primary-light: #006778;  /* Blu medio - Evidenziazione */
-  --cm-background: #f8f9fa;     /* Grigio chiaro - Sfondo */
-  --cm-text-primary: #191c1d;  /* Nero - Testo principale */
-  --cm-success: #28a745;       /* Verde - Successo */
-  --cm-warning: #ffc107;       /* Giallo - Attenzione */
-  --cm-danger: #dc3545;        /* Rosso - Errore */
-}
-```
-
-### 🔤 Tipografia
-- **Headlines**: Quicksand (bold, moderno, leggibile)
-- **Body**: Lexend (designato per dislessia, alta leggibilità)
-- **Code/Monospace**: Font standard monospace
-
-### 🎯 Iconografia
-- **Primary**: Material Symbols (set completo)
-- **Secondary**: Remix Icons (iconiche matematiche)
-
-### ♿ Accessibilità
-- Color contrast ratio > 4.5:1 per WCAG AA
-- Font Lexend ottimizzato per DSA (Disturbi Specifici Apprendimento)
-- Navigazione tastiera completa
-- ARIA labels e semantic HTML
-
-## 📚 Stato di Sviluppo
-
-### ✅ Fasi Completate
-
-#### 🏗 Infrastruttura (100%)
-- Struttura progetto React 18 + Vite 5 + Bootstrap 5.3
-- Configurazione pnpm workspace
-- Routing tra pagine (React Router 6)
-- Context API per stato globale
-- Sistema di build e development
-
-#### 🎨 Interfaccia Utente (95%)
-- Componenti Layout (Header, Sidebar, Footer)
-- Componenti di navigazione (Breadcrumb)
-- Componenti UI riutilizzabili (Button, Card, Modal)
-- Selettore grado scolastico (Gradi 1-5)
-- Dashboard con griglia argomenti
-- Workspace con visualizzazione schede, verifica risposte e barra di progresso reale
-- Review Center con sfida quotidiana e statistiche di progresso reali
-- Selezione multipla argomenti
-- Gestione difficoltà per argomento
-
-#### 📊 Curriculum & Dati (100% per Scuola Primaria)
-- Struttura dati curriculum completa per i Gradi 1-5
-- 4 nuclei fondanti implementati per ogni grado
-- Generatori di esercizi completi per tutti i nuclei, Gradi 1-5
-- Validatori per la correttezza delle risposte, con statistiche persistite
-- Esportazione PDF della scheda (jsPDF)
-- Schemi TypeScript per tipizzazione
-
-### 🚧 Prossimi Passi
-
-#### Alta Priorità
-- Estendere curriculum e generatori alla Scuola Secondaria di I Grado (gradi 6-8)
-- Implementare spiegazioni teoriche interattive
-
-#### Media Priorità
-- Sistema di autenticazione e sincronizzazione cloud dei progressi (oltre localStorage)
-- Responsive design improvements
-- Code-splitting del bundle (jsPDF/html2canvas superano i 500kB dopo il minify)
-
-#### Bassa Priorità
-- Estendere a Scuola Secondaria di II Grado (gradi 9-13)
-- Integrazione con LMS esterni
-- Localizzazione multilingua
-- Test automatizzati e CI/CD
-
-## 🤝 Contribuire
-
-1. Fai fork del progetto
-2. Crea un branch: `git checkout -b feature/nome`
-3. Fai commit: `git commit -m 'Aggiunto...'`
-4. Push: `git push origin feature/nome`
-5. Apri una Pull Request
-
-## 📄 Licenza
-
-**MIT License** - Progetto didattico open source.
-
-Copyright (c) 2024-2026 Clear-Math
-
-Permesso di uso, copia, modifica e distribuzione con le condizioni della licenza MIT.
-
-Vedi il file [LICENSE](LICENSE) per i dettagli completi.
-
----
-
-## 📖 Documentazione Addizionale
-
-- **[PLAN.md](PLAN.md)**: Piano di sviluppo dettagliato con roadmap completa
-- **Programma_Matematica_Italia_Gradi_1_13.md**: Analisi completa del programma ministeriale
-
----
-
-> **Piattaforma educativa sviluppata con React 18, Bootstrap 5, Vite e Context API**
-> 
-> *Seguendo le Indicazioni Nazionali del MIM per la matematica italiana*
+MIT — vedi [LICENSE](LICENSE).

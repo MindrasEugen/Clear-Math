@@ -1,6 +1,6 @@
 # Changelog - Clear-Math
 
-Storico dettagliato dello sviluppo, spostato qui da `PLAN.md` per tenere quel file snello e focalizzato sullo stato attuale. Ordine cronologico.
+Storico dettagliato dello sviluppo, spostato qui dal vecchio `PLAN.md` (oggi diviso nella cartella [`PLAN/`](./PLAN/01-stato-attuale.md), che contiene stato attuale e tappe). Ordine cronologico.
 
 ---
 

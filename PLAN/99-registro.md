@@ -1,0 +1,12 @@
+# Registro
+
+Ultima modifica: 2026-11-15
+
+- 2026-08-05 — Progetto avviato, programma ministeriale e primo `PLAN.md`.
+- 2026-08-06 — Fondamenta (componenti comuni, curriculum e generatori del Grado 1).
+- 2026-08-13 — Gradi 1-5 completi, selettore del grado; esportazione PDF e progressi.
+- 2026-08-27 — Gradi 6-9 completi.
+- 2026-08-31 — ESLint e Vitest; Grado 10.
+- 2026-09-01 — Gradi 11-13 completi.
+- 2026-09-02 — Login Supabase e sync cloud; varietà degli enunciati Gradi 1-4.
+- 2026-11-15 — Check del progetto (test, lint, build, testi). `PLAN.md` diviso nella cartella `PLAN/`; create `ADR/` e `audit/`; README riscritto. Nuove tappe 05-09 dai risultati del check.
