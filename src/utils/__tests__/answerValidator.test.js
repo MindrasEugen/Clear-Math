@@ -155,5 +155,29 @@ describe('answerValidator.js', () => {
         expect(isAnswerCorrect('3,2,1', exercise)).toBe(false); // Ordine diverso
       });
     });
+
+    describe('Normalizzazione - accenti e apostrofi', () => {
+      it('accetta la risposta con o senza accenti, in tutte e due le direzioni', () => {
+        expect(isAnswerCorrect('4 decine e 3 unità', { answer: { value: '4 decine e 3 unita' } })).toBe(true);
+        expect(isAnswerCorrect('4 decine e 3 unita', { answer: { value: '4 decine e 3 unità' } })).toBe(true);
+        expect(isAnswerCorrect('PERCHÉ', { answer: { value: 'perche' } })).toBe(true);
+      });
+
+      it('uniforma l\'apostrofo tipografico', () => {
+        expect(isAnswerCorrect('c’è', { answer: { value: "c'è" } })).toBe(true);
+      });
+
+      it('non confonde i simboli matematici che si scompongono in NFD', () => {
+        expect(isAnswerCorrect('=', { answer: { value: '≠' } })).toBe(false);
+        expect(isAnswerCorrect('≠', { answer: { value: '≠' } })).toBe(true);
+        expect(isAnswerCorrect('∈', { answer: { value: '∉' } })).toBe(false);
+        expect(isAnswerCorrect('<', { answer: { value: '≮' } })).toBe(false);
+      });
+
+      it('lascia invariati gli altri simboli', () => {
+        expect(isAnswerCorrect('√16 = 4', { answer: { value: '√16 = 4' } })).toBe(true);
+        expect(isAnswerCorrect('π', { answer: { value: 'π' } })).toBe(true);
+      });
+    });
   });
 });

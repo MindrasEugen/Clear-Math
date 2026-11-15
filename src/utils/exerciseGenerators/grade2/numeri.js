@@ -42,14 +42,14 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
 
       switch (exerciseType) {
         case 'scomponi':
-          question = `Scomponi il numero ${num} in decine e unita`;
-          answer = `${tens} decine e ${units} unita`;
-          hints = [`${tens} decine = ${tens * 10}, ${units} unita = ${units}`, `Conta quante decine complete ci sono in ${num}`];
+          question = `Scomponi il numero ${num} in decine e unità`;
+          answer = `${tens} decine e ${units} unità`;
+          hints = [`${tens} decine = ${tens * 10}, ${units} unità = ${units}`, `Conta quante decine complete ci sono in ${num}`];
           break;
         case 'componi':
-          question = `Componi il numero con ${tens} decine e ${units} unita`;
+          question = `Componi il numero con ${tens} decine e ${units} unità`;
           answer = num.toString();
-          hints = [`${tens} decine = ${tens * 10}`, `Aggiungi ${units} unita a ${tens * 10}`];
+          hints = [`${tens} decine = ${tens * 10}`, `Aggiungi ${units} unità a ${tens * 10}`];
           break;
         case 'identifica_decine':
           question = `Quante decine ci sono nel numero ${num}?`;
@@ -57,9 +57,9 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
           hints = [`Conta di 10 in 10 fino a ${num}`];
           break;
         case 'identifica_unita':
-          question = `Quante unita ci sono nel numero ${num}?`;
+          question = `Quante unità ci sono nel numero ${num}?`;
           answer = units.toString();
-          hints = [`Le unita sono la cifra delle unita in ${num}`];
+          hints = [`Le unità sono la cifra delle unità in ${num}`];
           break;
       }
 
@@ -73,7 +73,7 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
           const num2 = randomInt(24, 99);
           const tens2 = Math.floor(num2 / 10);
 
-          question = `Quale numero ha piu decine: ${num1} o ${num2}?`;
+          question = `Quale numero ha più decine: ${num1} o ${num2}?`;
           answer = tens1 > tens2 ? num1.toString() : tens1 < tens2 ? num2.toString() : 'Sono uguali';
           hints = [`${num1} ha ${tens1} decine, ${num2} ha ${tens2} decine`];
           break;
@@ -82,18 +82,18 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
           const num = randomInt(30, 99);
           const tens = Math.floor(num / 10);
           const units = num % 10;
-          const missing = randomChoice(['decine', 'unita']);
+          const missing = randomChoice(['decine', 'unità']);
           const shownValue = missing === 'decine' ? tens : units;
 
-          question = `Il numero ${num} ha ${shownValue} ${missing}. Completa: ___ ${missing === 'decine' ? 'unita' : 'decine'}`;
+          question = `Il numero ${num} ha ${shownValue} ${missing}. Completa: ___ ${missing === 'decine' ? 'unità' : 'decine'}`;
           answer = (missing === 'decine' ? units : tens).toString();
-          hints = [`${num} = ${tens} decine + ${units} unita`];
+          hints = [`${num} = ${tens} decine + ${units} unità`];
           break;
         }
         case 'num_dalla_parola': {
           const tensW = randomInt(1, 9);
           const unitsW = randomInt(0, 9);
-          question = `Scrivi il numero: ${tensW} decine e ${unitsW} ${unitsW === 1 ? 'unita' : 'unita'}`;
+          question = `Scrivi il numero: ${tensW} decine e ${unitsW} ${unitsW === 1 ? 'unità' : 'unità'}`;
           answer = (tensW * 10 + unitsW).toString();
           hints = [`${tensW} decine = ${tensW * 10}`, `Aggiungi ${unitsW}`];
           break;
@@ -106,27 +106,27 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
       switch (exerciseType) {
         case 'valore_cifra': {
           const num = randomInt(10, 99);
-          const digitPos = randomChoice(['decine', 'unita']);
+          const digitPos = randomChoice(['decine', 'unità']);
           const tens = Math.floor(num / 10);
           const units = num % 10;
           const digitValue = digitPos === 'decine' ? tens * 10 : units;
 
-          question = `Qual e il valore della cifra delle ${digitPos} nel numero ${num}?`;
+          question = `Qual è il valore della cifra delle ${digitPos} nel numero ${num}?`;
           answer = digitValue.toString();
-          hints = [`Nel numero ${num}, la cifra delle decine e ${tens} e vale ${tens * 10}, la cifra delle unita e ${units} e vale ${units}`];
+          hints = [`Nel numero ${num}, la cifra delle decine è ${tens} e vale ${tens * 10}, la cifra delle unità è ${units} e vale ${units}`];
           break;
         }
         case 'cambia_cifra': {
           const baseNum = randomInt(20, 99);
           const tens = Math.floor(baseNum / 10);
           const units = baseNum % 10;
-          const changePos = randomChoice(['decine', 'unita']);
+          const changePos = randomChoice(['decine', 'unità']);
           const newDigit = changePos === 'decine' ? randomInt(1, 9) : randomInt(0, 9);
           const newNum = changePos === 'decine' ? newDigit * 10 + units : tens * 10 + newDigit;
 
-          question = `Se nel numero ${baseNum} cambi la cifra delle ${changePos} con ${newDigit}, qual e il nuovo numero?`;
+          question = `Se nel numero ${baseNum} cambi la cifra delle ${changePos} con ${newDigit}, qual è il nuovo numero?`;
           answer = newNum.toString();
-          hints = [`Numero originale: ${tens} decine + ${units} unita = ${baseNum}`, `Nuovo numero: ${changePos === 'decine' ? newDigit : tens} decine + ${changePos === 'unita' ? newDigit : units} unita`];
+          hints = [`Numero originale: ${tens} decine + ${units} unità = ${baseNum}`, `Nuovo numero: ${changePos === 'decine' ? newDigit : tens} decine + ${changePos === 'unità' ? newDigit : units} unità`];
           break;
         }
         case 'confronto_posizionale': {
@@ -139,7 +139,7 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
 
           question = `Metti il simbolo corretto: ${num1} ? ${num2}`;
           answer = num1 > num2 ? '>' : num1 < num2 ? '<' : '=';
-          hints = [`Confronta prima le decine: ${tens1} vs ${tens2}`, `Se le decine sono uguali, confronta le unita: ${units1} vs ${units2}`];
+          hints = [`Confronta prima le decine: ${tens1} vs ${tens2}`, `Se le decine sono uguali, confronta le unità: ${units1} vs ${units2}`];
           break;
         }
       }
@@ -155,7 +155,7 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -298,7 +298,7 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
       points: difficulty === DIFFICULTY.LOW ? 1 : difficulty === DIFFICULTY.MID ? 2 : 3,
       estimatedTime: 2,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -340,7 +340,7 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           const sum1 = num1 + num2;
           question = `Esegui l'addizione in colonna:<br/><pre>${num1}<br/>+ ${num2}<br/>----</pre>`;
           answer = sum1.toString();
-          hints = [`Aggiungi le unita: ${num1 % 10} + ${num2} = ${num1 % 10 + num2}`, `Le decine rimangono ${Math.floor(num1 / 10)}`];
+          hints = [`Aggiungi le unità: ${num1 % 10} + ${num2} = ${num1 % 10 + num2}`, `Le decine rimangono ${Math.floor(num1 / 10)}`];
           break;
         }
         case '2_cifre_2_cifre_senza_cambio': {
@@ -352,7 +352,7 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           const sum2 = a + b;
           question = `Esegui l'addizione in colonna:<br/><pre>${a}<br/>+ ${b}<br/>----</pre>`;
           answer = sum2.toString();
-          hints = [`Aggiungi le unita: ${unitsA} + ${unitsB} = ${unitsA + unitsB}`, `Aggiungi le decine: ${Math.floor(a / 10)} + ${Math.floor(b / 10)} = ${Math.floor(a / 10) + Math.floor(b / 10)}`];
+          hints = [`Aggiungi le unità: ${unitsA} + ${unitsB} = ${unitsA + unitsB}`, `Aggiungi le decine: ${Math.floor(a / 10)} + ${Math.floor(b / 10)} = ${Math.floor(a / 10) + Math.floor(b / 10)}`];
           break;
         }
       }
@@ -370,7 +370,7 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           const sumc = num1c + num2c;
           question = `Esegui l'addizione in colonna con il cambio:<br/><pre>${num1c}<br/>+ ${num2c}<br/>----</pre>`;
           answer = sumc.toString();
-          hints = [`Unita: ${units1} + ${units2} = ${units1 + units2} (scrivi ${units1 + units2 - 10} e riporta 1)`, `Decine: ${Math.floor(num1c / 10)} + ${Math.floor(num2c / 10)} + 1 = ${Math.floor(num1c / 10) + Math.floor(num2c / 10) + 1}`];
+          hints = [`Unità: ${units1} + ${units2} = ${units1 + units2} (scrivi ${units1 + units2 - 10} e riporta 1)`, `Decine: ${Math.floor(num1c / 10)} + ${Math.floor(num2c / 10)} + 1 = ${Math.floor(num1c / 10) + Math.floor(num2c / 10) + 1}`];
           break;
         }
         case '2_addendi_con_cambio': {
@@ -381,7 +381,7 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           const sum2c = a2 + b2 + c2;
           question = `Esegui l'addizione in colonna:<br/><pre>${a2}<br/>+ ${b2}<br/>+ ${c2}<br/>----</pre>`;
           answer = sum2c.toString();
-          hints = [`Somma prima due numeri, poi aggiungi il terzo`, `Ricordati del riporto tra le unita e le decine`];
+          hints = [`Somma prima due numeri, poi aggiungi il terzo`, `Ricordati del riporto tra le unità e le decine`];
           break;
         }
       }
@@ -401,7 +401,7 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           const sumMulti = num1m + num2m;
           question = `Esegui l'addizione in colonna con riporto multiplo:<br/><pre>${num1m}<br/>+ ${num2m}<br/>----</pre>`;
           answer = sumMulti.toString();
-          hints = [`Unita: ${units1m} + ${units2m} = ${units1m + units2m} (riporta 1)`, `Decine: ${tens1} + ${tens2} + 1 = ${tens1 + tens2 + 1}`];
+          hints = [`Unità: ${units1m} + ${units2m} = ${units1m + units2m} (riporta 1)`, `Decine: ${tens1} + ${tens2} + 1 = ${tens1 + tens2 + 1}`];
           break;
         }
         case '3_addendi_cambio': {
@@ -427,7 +427,7 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 4,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -472,7 +472,7 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           const diff = minuend - subtrahend;
           question = `Esegui la sottrazione in colonna:<br/><pre>${minuend}<br/>- ${subtrahend}<br/>----</pre>`;
           answer = diff.toString();
-          hints = [`Sottrai le unita: ${minuend % 10} - ${subtrahend % 10} = ${minuend % 10 - subtrahend % 10}`, `Sottrai le decine: ${Math.floor(minuend / 10)} - ${Math.floor(subtrahend / 10)} = ${Math.floor(minuend / 10) - Math.floor(subtrahend / 10)}`];
+          hints = [`Sottrai le unità: ${minuend % 10} - ${subtrahend % 10} = ${minuend % 10 - subtrahend % 10}`, `Sottrai le decine: ${Math.floor(minuend / 10)} - ${Math.floor(subtrahend / 10)} = ${Math.floor(minuend / 10) - Math.floor(subtrahend / 10)}`];
           break;
         }
         case '1cifra_da_2cifre': {
@@ -482,7 +482,7 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           const diff1c = num2c - num1c;
           question = `Esegui la sottrazione in colonna:<br/><pre>${num2c}<br/>-  ${num1c}<br/>----</pre>`;
           answer = diff1c.toString();
-          hints = [`Sottrai le unita: ${num2c % 10} - ${num1c} = ${num2c % 10 - num1c}`, `Le decine rimangono ${Math.floor(num2c / 10)}`];
+          hints = [`Sottrai le unità: ${num2c % 10} - ${num1c} = ${num2c % 10 - num1c}`, `Le decine rimangono ${Math.floor(num2c / 10)}`];
           break;
         }
       }
@@ -512,7 +512,7 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           const diffD = minuendD - subtrahendD;
           question = `Esegui la sottrazione in colonna con prestito delle decine:<br/><pre>${minuendD}<br/>- ${subtrahendD}<br/>----</pre>`;
           answer = diffD.toString();
-          hints = [`Presta 1 decina alle unita, poi se necessario prendi in prestito dalle centinaia`];
+          hints = [`Presta 1 decina alle unità, poi se necessario prendi in prestito dalle centinaia`];
           break;
         }
       }
@@ -530,7 +530,7 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           const diffM = minuendM - subtrahendM;
           question = `Esegui la sottrazione in colonna con prestiti multipli:<br/><pre>${minuendM}<br/>- ${subtrahendM}<br/>----</pre>`;
           answer = diffM.toString();
-          hints = [`Fai attenzione ai prestiti a catena tra unita, decine e centinaia`];
+          hints = [`Fai attenzione ai prestiti a catena tra unità, decine e centinaia`];
           break;
         }
         case '3_numeri_prestito': {
@@ -557,7 +557,7 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 4,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -657,7 +657,7 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           const prod2 = base * multiplier;
           question = `Se ${base} x ${multiplier} = ${prod2}, quanto fa ${multiplier} x ${base}?`;
           answer = prod2.toString();
-          hints = [`La moltiplicazione e commutativa: a x b = b x a`];
+          hints = [`La moltiplicazione è commutativa: a x b = b x a`];
           break;
         }
       }
@@ -673,7 +673,7 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -776,7 +776,7 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           const mult2 = randomInt(2, 8);
           const result1 = table1 * mult1;
           const result2 = table2 * mult2;
-          question = `Quale prodotto e piu grande: ${table1} x ${mult1} o ${table2} x ${mult2}?`;
+          question = `Quale prodotto è più grande: ${table1} x ${mult1} o ${table2} x ${mult2}?`;
           answer = result1 > result2 ? `${table1} x ${mult1}` : result1 < result2 ? `${table2} x ${mult2}` : 'Sono uguali';
           hints = [`Calcola entrambi i prodotti: ${table1} x ${mult1} = ${result1}, ${table2} x ${mult2} = ${result2}`];
           break;
@@ -833,7 +833,7 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -927,7 +927,7 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           const dividendI = divisorI * quotientI;
           question = `Se ${divisorI} x ${quotientI} = ${dividendI}, allora ${dividendI} : ${divisorI} = ___`;
           answer = quotientI.toString();
-          hints = [`La divisione e l'operazione inversa della moltiplicazione`];
+          hints = [`La divisione è l'operazione inversa della moltiplicazione`];
           break;
         }
       }
@@ -979,7 +979,7 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 4,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),

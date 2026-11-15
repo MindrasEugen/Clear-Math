@@ -22,7 +22,7 @@ function makeExercise(topicId, i, { question, answer, difficulty, hints, generat
     points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
     estimatedTime: 3,
     hints: hints || [],
-    solution: `La risposta corretta e: ${answer}`,
+    solution: `La risposta corretta è: ${answer}`,
     metadata: {
       author: 'ClearMath Generator',
       createdAt: new Date().toISOString(),
@@ -63,12 +63,12 @@ export function generateModaMediaMedianaExercises(topicId, difficulty = DIFFICUL
         case 'trova_moda': {
           question = `Trova la moda di questi dati: ${dati.join(', ')}`;
           answer = base.toString();
-          hints = ['La moda e il valore che si ripete piu spesso'];
+          hints = ['La moda è il valore che si ripete più spesso'];
           break;
         }
         case 'frequenza_moda': {
           const freq = dati.filter(d => d === base).length;
-          question = `Nei dati ${dati.join(', ')}, quante volte compare il valore piu frequente?`;
+          question = `Nei dati ${dati.join(', ')}, quante volte compare il valore più frequente?`;
           answer = freq.toString();
           hints = ['Trova prima la moda, poi conta quante volte appare'];
           break;
@@ -94,9 +94,9 @@ export function generateModaMediaMedianaExercises(topicId, difficulty = DIFFICUL
           const v4 = randomInt(2, 20);
           const somma = v1 + v2 + v3 + v4;
           const media = somma / 4;
-          question = `Quattro numeri hanno media ${media}. Tre di essi sono ${v1}, ${v2} e ${v3}. Qual e il quarto numero?`;
+          question = `Quattro numeri hanno media ${media}. Tre di essi sono ${v1}, ${v2} e ${v3}. Qual è il quarto numero?`;
           answer = v4.toString();
-          hints = ['Il quarto numero e: (media x 4) - primo - secondo - terzo'];
+          hints = ['Il quarto numero è: (media x 4) - primo - secondo - terzo'];
           break;
         }
       }
@@ -151,16 +151,16 @@ export function generateGraficiLineeExercises(topicId, difficulty = DIFFICULTY.L
       switch (variant) {
         case 'giorno_caldo': {
           const giornoCaldo = giorni[temperature.indexOf(Math.max(...temperature))];
-          question = `Grafico a linee delle temperature: ${testo}. In quale giorno la temperatura e stata piu alta?`;
+          question = `Grafico a linee delle temperature: ${testo}. In quale giorno la temperatura è stata più alta?`;
           answer = giornoCaldo;
-          hints = ['Cerca il punto piu alto sulla linea del grafico'];
+          hints = ['Cerca il punto più alto sulla linea del grafico'];
           break;
         }
         case 'giorno_freddo': {
           const giornoFreddo = giorni[temperature.indexOf(Math.min(...temperature))];
-          question = `Grafico a linee delle temperature: ${testo}. In quale giorno la temperatura e stata piu bassa?`;
+          question = `Grafico a linee delle temperature: ${testo}. In quale giorno la temperatura è stata più bassa?`;
           answer = giornoFreddo;
-          hints = ['Cerca il punto piu basso sulla linea del grafico'];
+          hints = ['Cerca il punto più basso sulla linea del grafico'];
           break;
         }
       }
@@ -174,7 +174,7 @@ export function generateGraficiLineeExercises(topicId, difficulty = DIFFICULTY.L
       switch (variant) {
         case 'variazione_totale': {
           const variazione = temperature[temperature.length - 1] - temperature[0];
-          question = `Grafico a linee: ${testo}. Di quanti gradi e variata la temperatura da ${giorni[0]} a ${giorni[giorni.length - 1]}?`;
+          question = `Grafico a linee: ${testo}. Di quanti gradi è variata la temperatura da ${giorni[0]} a ${giorni[giorni.length - 1]}?`;
           answer = (variazione >= 0 ? '+' : '') + variazione + '°C';
           hints = [`Sottrai la temperatura di ${giorni[0]} da quella di ${giorni[giorni.length - 1]}`];
           break;
@@ -185,9 +185,9 @@ export function generateGraficiLineeExercises(topicId, difficulty = DIFFICULTY.L
             const salto = Math.abs(temperature[j] - temperature[j - 1]);
             if (salto > maxSalto) maxSalto = salto;
           }
-          question = `Grafico a linee: ${testo}. Qual e la variazione piu grande tra due giorni consecutivi?`;
+          question = `Grafico a linee: ${testo}. Qual è la variazione più grande tra due giorni consecutivi?`;
           answer = maxSalto.toString() + '°C';
-          hints = ['Calcola la differenza tra ogni coppia di giorni consecutivi e trova la piu grande'];
+          hints = ['Calcola la differenza tra ogni coppia di giorni consecutivi e trova la più grande'];
           break;
         }
       }
@@ -201,7 +201,7 @@ export function generateGraficiLineeExercises(topicId, difficulty = DIFFICULTY.L
       switch (variant) {
         case 'media': {
           const media = Math.round(vendite.reduce((a, b) => a + b, 0) / vendite.length);
-          question = `Grafico a linee delle vendite mensili: ${testo}. Qual e la vendita media mensile?`;
+          question = `Grafico a linee delle vendite mensili: ${testo}. Qual è la vendita media mensile?`;
           answer = media.toString();
           hints = ['Somma tutti i valori e dividi per il numero di mesi'];
           break;
@@ -239,14 +239,14 @@ export function generateProbabilitaRapportoExercises(topicId, difficulty = DIFFI
 
       switch (variant) {
         case 'diretta': {
-          question = `In un'urna ci sono ${totale} palline, di cui ${favorevoli} rosse. Qual e la probabilita di estrarre una pallina rossa, come frazione?`;
+          question = `In un'urna ci sono ${totale} palline, di cui ${favorevoli} rosse. Qual è la probabilità di estrarre una pallina rossa, come frazione?`;
           answer = `${favorevoli}/${totale}`;
-          hints = ['Probabilita = casi favorevoli / casi possibili'];
+          hints = ['Probabilità = casi favorevoli / casi possibili'];
           break;
         }
         case 'complementare': {
           const nonRosse = totale - favorevoli;
-          question = `In un'urna ci sono ${totale} palline, di cui ${favorevoli} rosse (le altre di un altro colore). Qual e la probabilita di NON estrarre una pallina rossa, come frazione?`;
+          question = `In un'urna ci sono ${totale} palline, di cui ${favorevoli} rosse (le altre di un altro colore). Qual è la probabilità di NON estrarre una pallina rossa, come frazione?`;
           answer = `${nonRosse}/${totale}`;
           hints = [`Le palline non rosse sono ${totale} - ${favorevoli} = ${nonRosse}`];
           break;
@@ -261,7 +261,7 @@ export function generateProbabilitaRapportoExercises(topicId, difficulty = DIFFI
           const totale = randomInt(8, 20);
           const favorevoli = randomInt(1, totale - 1);
           const perc = Math.round((favorevoli / totale) * 100);
-          question = `Con ${favorevoli} casi favorevoli su ${totale} possibili, esprimi la probabilita come percentuale approssimata`;
+          question = `Con ${favorevoli} casi favorevoli su ${totale} possibili, esprimi la probabilità come percentuale approssimata`;
           answer = `circa ${perc}%`;
           hints = [`Calcola ${favorevoli}/${totale} x 100`];
           break;
@@ -270,7 +270,7 @@ export function generateProbabilitaRapportoExercises(topicId, difficulty = DIFFI
           const totale = randomChoice([10, 20, 50, 100]);
           const perc = randomChoice([10, 20, 25, 50]);
           const favorevoli = (totale * perc) / 100;
-          question = `In un'urna con ${totale} palline, la probabilita di estrarne una rossa e del ${perc}%. Quante palline rosse ci sono?`;
+          question = `In un'urna con ${totale} palline, la probabilità di estrarne una rossa è del ${perc}%. Quante palline rosse ci sono?`;
           answer = favorevoli.toString();
           hints = [`Calcola il ${perc}% di ${totale}`];
           break;
@@ -283,7 +283,7 @@ export function generateProbabilitaRapportoExercises(topicId, difficulty = DIFFI
       switch (variant) {
         case 'dado_pari': {
           const facce = 6;
-          question = `Lanciando un dado a ${facce} facce, qual e la probabilita di ottenere un numero pari, espressa come frazione ridotta ai minimi termini?`;
+          question = `Lanciando un dado a ${facce} facce, qual è la probabilità di ottenere un numero pari, espressa come frazione ridotta ai minimi termini?`;
           answer = '1/2';
           hints = [`I numeri pari sono 3 su ${facce} totali: 3/${facce} si semplifica`];
           break;
@@ -294,7 +294,7 @@ export function generateProbabilitaRapportoExercises(topicId, difficulty = DIFFI
           let conteggio = 0;
           for (let n = 1; n <= facce; n++) if (n % multiploDi === 0) conteggio++;
           const divisore = gcd(conteggio, facce);
-          question = `Lanciando un dado a ${facce} facce, qual e la probabilita di ottenere un multiplo di ${multiploDi}, espressa come frazione ridotta ai minimi termini?`;
+          question = `Lanciando un dado a ${facce} facce, qual è la probabilità di ottenere un multiplo di ${multiploDi}, espressa come frazione ridotta ai minimi termini?`;
           answer = `${conteggio / divisore}/${facce / divisore}`;
           hints = [`Conta i multipli di ${multiploDi} tra 1 e ${facce}, poi semplifica la frazione`];
           break;

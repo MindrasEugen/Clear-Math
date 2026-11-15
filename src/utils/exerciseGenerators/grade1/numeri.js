@@ -44,7 +44,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = Array.from({ length: maxForward }, (_, j) => j + 1).join(', ');
           hints = [
             `Inizia da 1 e continua a contare in avanti`,
-            `Dopo 1 viene 2, dopo 2 viene 3, e cosi via`
+            `Dopo 1 viene 2, dopo 2 viene 3, e così via`
           ];
           break;
         }
@@ -56,7 +56,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
           answer = Array.from({ length: maxBackward }, (_, j) => maxBackward - j).join(', ');
           hints = [
             `Inizia da ${maxBackward} e continua a contare all'indietro`,
-            `Dopo ${maxBackward} viene ${maxBackward - 1}, dopo ${maxBackward - 1} viene ${maxBackward - 2}, e cosi via`
+            `Dopo ${maxBackward} viene ${maxBackward - 1}, dopo ${maxBackward - 1} viene ${maxBackward - 2}, e così via`
           ];
           break;
         }

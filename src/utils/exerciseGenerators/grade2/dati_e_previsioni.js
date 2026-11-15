@@ -39,9 +39,9 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
       switch (variant) {
         case 'frequenza_diretta': {
           const freq = randomInt(3, 15);
-          question = `In un'indagine di classe, ${freq} bambini hanno indicato "${cat}" come animale preferito. Qual e la frequenza di questa risposta?`;
+          question = `In un'indagine di classe, ${freq} bambini hanno indicato "${cat}" come animale preferito. Qual è la frequenza di questa risposta?`;
           answer = freq.toString();
-          hints = ['La frequenza e il numero di volte che una risposta e stata data'];
+          hints = ['La frequenza è il numero di volte che una risposta è stata data'];
           break;
         }
         case 'non_frequenza': {
@@ -71,9 +71,9 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
         case 'differenza': {
           const maxF = Math.max(...frequenze);
           const minF = Math.min(...frequenze);
-          question = `Tabella di frequenza dei colori preferiti: ${tabellaTesto}. Qual e la differenza tra la frequenza piu alta e quella piu bassa?`;
+          question = `Tabella di frequenza dei colori preferiti: ${tabellaTesto}. Qual è la differenza tra la frequenza più alta e quella più bassa?`;
           answer = (maxF - minF).toString();
-          hints = ['Sottrai il valore piu basso dal valore piu alto'];
+          hints = ['Sottrai il valore più basso dal valore più alto'];
           break;
         }
       }
@@ -88,17 +88,17 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
         case 'colore_piu_frequente': {
           const maxFreq = Math.max(...frequenze);
           const coloreMax = scelte[frequenze.indexOf(maxFreq)];
-          question = `Tabella di frequenza: ${tabellaTesto}. Quale colore e stato scelto piu frequentemente?`;
+          question = `Tabella di frequenza: ${tabellaTesto}. Quale colore è stato scelto più frequentemente?`;
           answer = coloreMax;
-          hints = ['Cerca il valore piu alto nella tabella e il colore corrispondente'];
+          hints = ['Cerca il valore più alto nella tabella e il colore corrispondente'];
           break;
         }
         case 'range_frequenze': {
           const maxFreq = Math.max(...frequenze);
           const minFreq = Math.min(...frequenze);
-          question = `Tabella di frequenza: ${tabellaTesto}. Quanti bambini in piu ha ottenuto il colore piu scelto rispetto al colore meno scelto?`;
+          question = `Tabella di frequenza: ${tabellaTesto}. Quanti bambini in più ha ottenuto il colore più scelto rispetto al colore meno scelto?`;
           answer = (maxFreq - minFreq).toString();
-          hints = ['Sottrai la frequenza piu bassa da quella piu alta'];
+          hints = ['Sottrai la frequenza più bassa da quella più alta'];
           break;
         }
       }
@@ -113,7 +113,7 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -154,7 +154,7 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
       switch (variant) {
         case 'diretto': {
           const altezzaBarra = randomInt(2, 10);
-          question = `In un istogramma, la barra che rappresenta "${frutto}" e alta ${altezzaBarra} quadretti, dove ogni quadretto vale 1 unita. Quante ${frutto} rappresenta la barra?`;
+          question = `In un istogramma, la barra che rappresenta "${frutto}" è alta ${altezzaBarra} quadretti, dove ogni quadretto vale 1 unità. Quante ${frutto} rappresenta la barra?`;
           answer = altezzaBarra.toString();
           hints = ['L\'altezza della barra corrisponde al valore rappresentato'];
           break;
@@ -162,7 +162,7 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
         case 'quante_mancano': {
           const altezzaBarra = randomInt(2, 8);
           const target = randomInt(altezzaBarra + 1, altezzaBarra + 6);
-          question = `In un istogramma, la barra di "${frutto}" e alta ${altezzaBarra} quadretti. Quanti quadretti in piu servono perche la barra arrivi a ${target}?`;
+          question = `In un istogramma, la barra di "${frutto}" è alta ${altezzaBarra} quadretti. Quanti quadretti in più servono perché la barra arrivi a ${target}?`;
           answer = (target - altezzaBarra).toString();
           hints = [`Calcola ${target} - ${altezzaBarra}`];
           break;
@@ -177,7 +177,7 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
       switch (variant) {
         case 'differenza': {
           const differenza = Math.abs(valori[0] - valori[1]);
-          question = `Istogramma della frutta preferita: ${tabellaTesto}. Quante barre in piu ha "${frutti[0]}" rispetto a "${frutti[1]}" (in valore assoluto)?`;
+          question = `Istogramma della frutta preferita: ${tabellaTesto}. Quante barre in più ha "${frutti[0]}" rispetto a "${frutti[1]}" (in valore assoluto)?`;
           answer = differenza.toString();
           hints = [`Calcola la differenza tra ${valori[0]} e ${valori[1]}`];
           break;
@@ -203,7 +203,7 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
       switch (variant) {
         case 'percentuale': {
           const percentualeApprox = Math.round((Math.max(...valori) / totale) * 100);
-          question = `Istogramma della frutta preferita (totale ${totale} bambini): ${tabellaTesto}. Circa che percentuale del totale rappresenta il frutto piu scelto?`;
+          question = `Istogramma della frutta preferita (totale ${totale} bambini): ${tabellaTesto}. Circa che percentuale del totale rappresenta il frutto più scelto?`;
           answer = `circa ${percentualeApprox}%`;
           hints = ['Dividi il valore massimo per il totale e moltiplica per 100'];
           break;
@@ -226,7 +226,7 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -273,16 +273,16 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
 
       switch (variant) {
         case 'classifica': {
-          question = `L'evento "${evento.testo}" e certo, possibile o impossibile?`;
+          question = `L'evento "${evento.testo}" è certo, possibile o impossibile?`;
           answer = evento.livello;
-          hints = ['Certo = accade sempre, possibile = puo accadere, impossibile = non puo accadere mai'];
+          hints = ['Certo = accade sempre, possibile = può accadere, impossibile = non può accadere mai'];
           break;
         }
         case 'multipla': {
-          question = `L'evento "${evento.testo}" e:`;
+          question = `L'evento "${evento.testo}" è:`;
           answer = evento.livello;
           options = ['certo', 'possibile', 'impossibile'].map(l => ({ id: l, label: l, correct: l === evento.livello }));
-          hints = ['Certo = accade sempre, possibile = puo accadere, impossibile = non puo accadere mai'];
+          hints = ['Certo = accade sempre, possibile = può accadere, impossibile = non può accadere mai'];
           break;
         }
       }
@@ -294,16 +294,16 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
       switch (variant) {
         case 'confronto': {
           const piuProbabile = palline.rosse > palline.blu ? 'rossa' : palline.rosse < palline.blu ? 'blu' : 'ugualmente probabili';
-          question = `In un sacchetto ci sono ${palline.rosse} palline rosse e ${palline.blu} palline blu. Estraendo una pallina a caso, e piu probabile che sia rossa o blu?`;
+          question = `In un sacchetto ci sono ${palline.rosse} palline rosse e ${palline.blu} palline blu. Estraendo una pallina a caso, è più probabile che sia rossa o blu?`;
           answer = piuProbabile;
-          hints = ['E piu probabile il colore con piu palline nel sacchetto'];
+          hints = ['È più probabile il colore con più palline nel sacchetto'];
           break;
         }
         case 'frazione_semplice': {
           const totale = palline.rosse + palline.blu;
-          question = `In un sacchetto ci sono ${palline.rosse} palline rosse e ${palline.blu} palline blu. Qual e la probabilita di estrarre una pallina rossa, scritta come frazione?`;
+          question = `In un sacchetto ci sono ${palline.rosse} palline rosse e ${palline.blu} palline blu. Qual è la probabilità di estrarre una pallina rossa, scritta come frazione?`;
           answer = `${palline.rosse}/${totale}`;
-          hints = ['La probabilita e casi favorevoli su casi totali'];
+          hints = ['La probabilità è casi favorevoli su casi totali'];
           break;
         }
       }
@@ -315,14 +315,14 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
 
       switch (variant) {
         case 'frazione_diretta': {
-          question = `In un sacchetto ci sono ${totale} palline in totale, di cui ${favorevoli} sono verdi. Esprimi la probabilita di estrarre una pallina verde come frazione (casi favorevoli su casi possibili).`;
+          question = `In un sacchetto ci sono ${totale} palline in totale, di cui ${favorevoli} sono verdi. Esprimi la probabilità di estrarre una pallina verde come frazione (casi favorevoli su casi possibili).`;
           answer = `${favorevoli}/${totale}`;
-          hints = ['La probabilita e il rapporto tra i casi favorevoli e i casi possibili'];
+          hints = ['La probabilità è il rapporto tra i casi favorevoli e i casi possibili'];
           break;
         }
         case 'frazione_complementare': {
           const nonFavorevoli = totale - favorevoli;
-          question = `In un sacchetto ci sono ${totale} palline in totale, di cui ${favorevoli} sono verdi (le altre sono di un colore diverso). Esprimi come frazione la probabilita di NON estrarre una pallina verde.`;
+          question = `In un sacchetto ci sono ${totale} palline in totale, di cui ${favorevoli} sono verdi (le altre sono di un colore diverso). Esprimi come frazione la probabilità di NON estrarre una pallina verde.`;
           answer = `${nonFavorevoli}/${totale}`;
           hints = [`Le palline non verdi sono ${totale} - ${favorevoli} = ${nonFavorevoli}`];
           break;
@@ -339,7 +339,7 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),

@@ -22,7 +22,7 @@ function makeExercise(topicId, i, { question, answer, difficulty, hints, generat
     points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
     estimatedTime: 3,
     hints: hints || [],
-    solution: `La risposta corretta e: ${answer}`,
+    solution: `La risposta corretta è: ${answer}`,
     metadata: {
       author: 'ClearMath Generator',
       createdAt: new Date().toISOString(),
@@ -51,7 +51,7 @@ export function generateGraficiBarreExercises(topicId, difficulty = DIFFICULTY.L
       switch (variant) {
         case 'diretto': {
           const altezza = randomInt(2, 12);
-          question = `In un grafico a barre, la barra dell'animale "${animale}" e alta ${altezza} quadretti (1 quadretto = 1 voto). Quanti voti ha ricevuto?`;
+          question = `In un grafico a barre, la barra dell'animale "${animale}" è alta ${altezza} quadretti (1 quadretto = 1 voto). Quanti voti ha ricevuto?`;
           answer = altezza.toString();
           hints = ['L\'altezza della barra rappresenta il valore'];
           break;
@@ -59,7 +59,7 @@ export function generateGraficiBarreExercises(topicId, difficulty = DIFFICULTY.L
         case 'quante_mancano': {
           const altezza = randomInt(2, 8);
           const target = randomInt(altezza + 1, altezza + 6);
-          question = `In un grafico a barre, la barra di "${animale}" e alta ${altezza} quadretti. Quanti voti in piu servono perche la barra arrivi a ${target}?`;
+          question = `In un grafico a barre, la barra di "${animale}" è alta ${altezza} quadretti. Quanti voti in più servono perché la barra arrivi a ${target}?`;
           answer = (target - altezza).toString();
           hints = [`Calcola ${target} - ${altezza}`];
           break;
@@ -83,7 +83,7 @@ export function generateGraficiBarreExercises(topicId, difficulty = DIFFICULTY.L
           const idx1 = randomInt(0, animali.length - 1);
           let idx2 = randomInt(0, animali.length - 1);
           while (idx2 === idx1) idx2 = randomInt(0, animali.length - 1);
-          question = `Grafico a barre dei voti: ${testo}. Quale animale ha ricevuto piu voti tra "${animali[idx1]}" e "${animali[idx2]}"?`;
+          question = `Grafico a barre dei voti: ${testo}. Quale animale ha ricevuto più voti tra "${animali[idx1]}" e "${animali[idx2]}"?`;
           answer = valori[idx1] > valori[idx2] ? animali[idx1] : valori[idx1] < valori[idx2] ? animali[idx2] : 'hanno lo stesso numero di voti';
           hints = [`Confronta ${valori[idx1]} e ${valori[idx2]}`];
           break;
@@ -99,16 +99,16 @@ export function generateGraficiBarreExercises(topicId, difficulty = DIFFICULTY.L
         case 'range': {
           const max = Math.max(...valori);
           const min = Math.min(...valori);
-          question = `Grafico a barre: ${testo}. Qual e la differenza tra la barra piu alta e quella piu bassa?`;
+          question = `Grafico a barre: ${testo}. Qual è la differenza tra la barra più alta e quella più bassa?`;
           answer = (max - min).toString();
           hints = ['Trova il valore massimo e il valore minimo, poi sottrai'];
           break;
         }
         case 'piu_votato': {
           const max = Math.max(...valori);
-          question = `Grafico a barre: ${testo}. Qual e il numero massimo di voti ricevuti da un singolo animale?`;
+          question = `Grafico a barre: ${testo}. Qual è il numero massimo di voti ricevuti da un singolo animale?`;
           answer = max.toString();
-          hints = ['Cerca il valore piu alto tra tutte le barre'];
+          hints = ['Cerca il valore più alto tra tutte le barre'];
           break;
         }
       }
@@ -142,12 +142,12 @@ export function generateModaMediaExercises(topicId, difficulty = DIFFICULTY.LOW,
         case 'trova_moda': {
           question = `Trova la moda di questi dati: ${dati.join(', ')}`;
           answer = base.toString();
-          hints = ['La moda e il valore che compare piu spesso'];
+          hints = ['La moda è il valore che compare più spesso'];
           break;
         }
         case 'frequenza_moda': {
           const freq = dati.filter(d => d === base).length;
-          question = `Nei dati ${dati.join(', ')}, quante volte compare il valore piu frequente?`;
+          question = `Nei dati ${dati.join(', ')}, quante volte compare il valore più frequente?`;
           answer = freq.toString();
           hints = ['Trova prima la moda, poi conta quante volte appare'];
           break;
@@ -172,9 +172,9 @@ export function generateModaMediaExercises(topicId, difficulty = DIFFICULTY.LOW,
           const v3 = randomInt(2, 15);
           const somma = v1 + v2 + v3;
           const media = somma / 3;
-          question = `Tre numeri hanno media ${media}. Due di essi sono ${v1} e ${v2}. Qual e il terzo numero?`;
+          question = `Tre numeri hanno media ${media}. Due di essi sono ${v1} e ${v2}. Qual è il terzo numero?`;
           answer = v3.toString();
-          hints = [`Il terzo numero e: (media x 3) - primo - secondo = (${media} x 3) - ${v1} - ${v2}`];
+          hints = [`Il terzo numero è: (media x 3) - primo - secondo = (${media} x 3) - ${v1} - ${v2}`];
           break;
         }
       }
@@ -189,7 +189,7 @@ export function generateModaMediaExercises(topicId, difficulty = DIFFICULTY.LOW,
           const dati = [media - randomInt(1, 4), media, media + randomInt(1, 4)];
           const somma = dati.reduce((a, b) => a + b, 0);
           const mediaReale = somma / dati.length;
-          question = `Tre bambini hanno raccolto ${dati.join(', ')} figurine. Qual e il numero medio di figurine raccolte?`;
+          question = `Tre bambini hanno raccolto ${dati.join(', ')} figurine. Qual è il numero medio di figurine raccolte?`;
           answer = mediaReale.toString();
           hints = [`Somma: ${somma}, dividi per ${n}`];
           break;
@@ -229,15 +229,15 @@ export function generateProbabilitaIntuitivaExercises(topicId, difficulty = DIFF
         case 'confronto_diretto': {
           const rosse = randomInt(1, 8);
           const blu = randomInt(1, 8);
-          question = `In un sacchetto ci sono ${rosse} palline rosse e ${blu} palline blu. E' piu probabile, meno probabile o ugualmente probabile estrarre una pallina rossa rispetto a una blu?`;
-          answer = rosse > blu ? 'piu probabile' : rosse < blu ? 'meno probabile' : 'ugualmente probabile';
+          question = `In un sacchetto ci sono ${rosse} palline rosse e ${blu} palline blu. È più probabile, meno probabile o ugualmente probabile estrarre una pallina rossa rispetto a una blu?`;
+          answer = rosse > blu ? 'più probabile' : rosse < blu ? 'meno probabile' : 'ugualmente probabile';
           hints = ['Confronta il numero di palline rosse con quello delle palline blu'];
           break;
         }
         case 'confronto_complemento': {
           const rosse = randomInt(1, 8);
           const altre = randomInt(1, 8);
-          question = `In un sacchetto ci sono ${rosse} palline rosse e ${altre} palline di altri colori. E' piu probabile estrarre una pallina rossa o una NON rossa?`;
+          question = `In un sacchetto ci sono ${rosse} palline rosse e ${altre} palline di altri colori. È più probabile estrarre una pallina rossa o una NON rossa?`;
           answer = rosse > altre ? 'rossa' : rosse < altre ? 'non rossa' : 'ugualmente probabile';
           hints = [`Confronta ${rosse} (rosse) con ${altre} (non rosse)`];
           break;
@@ -273,16 +273,16 @@ export function generateProbabilitaIntuitivaExercises(topicId, difficulty = DIFF
         case 'probabilita_diretta': {
           const totale = randomInt(6, 15);
           const favorevoli = randomInt(1, totale - 1);
-          question = `In un'urna ci sono ${totale} palline numerate da 1 a ${totale}. Qual e la probabilita di estrarre un numero minore o uguale a ${favorevoli}, espressa come frazione?`;
+          question = `In un'urna ci sono ${totale} palline numerate da 1 a ${totale}. Qual è la probabilità di estrarre un numero minore o uguale a ${favorevoli}, espressa come frazione?`;
           answer = `${favorevoli}/${totale}`;
-          hints = ['La probabilita e casi favorevoli su casi possibili'];
+          hints = ['La probabilità è casi favorevoli su casi possibili'];
           break;
         }
         case 'probabilita_complementare': {
           const totale = randomInt(6, 15);
           const favorevoli = randomInt(1, totale - 1);
           const sfavorevoli = totale - favorevoli;
-          question = `In un'urna ci sono ${totale} palline numerate da 1 a ${totale}. Qual e la probabilita di estrarre un numero MAGGIORE di ${favorevoli}, espressa come frazione?`;
+          question = `In un'urna ci sono ${totale} palline numerate da 1 a ${totale}. Qual è la probabilità di estrarre un numero MAGGIORE di ${favorevoli}, espressa come frazione?`;
           answer = `${sfavorevoli}/${totale}`;
           hints = [`I numeri maggiori di ${favorevoli} sono ${totale} - ${favorevoli} = ${sfavorevoli}`];
           break;

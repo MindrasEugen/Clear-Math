@@ -25,7 +25,7 @@ function makeExercise(topicId, i, { question, answer, difficulty, hints, type = 
     points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
     estimatedTime: 3,
     hints: hints || [],
-    solution: `La risposta corretta e: ${answer}`,
+    solution: `La risposta corretta è: ${answer}`,
     metadata: {
       author: 'ClearMath Generator',
       createdAt: new Date().toISOString(),
@@ -62,9 +62,9 @@ export function generateNumerazione100000Exercises(topicId, difficulty = DIFFICU
           break;
         }
         case 'cifra_finale': {
-          question = `Qual e la cifra delle unita nel numero ${num}?`;
+          question = `Qual è la cifra delle unità nel numero ${num}?`;
           answer = (num % 10).toString();
-          hints = ['La cifra delle unita e l\'ultima cifra a destra'];
+          hints = ['La cifra delle unità è l\'ultima cifra a destra'];
           break;
         }
       }
@@ -84,7 +84,7 @@ export function generateNumerazione100000Exercises(topicId, difficulty = DIFFICU
         }
         case 'ordina': {
           const numeri = Array.from({ length: 3 }, () => randomInt(1000, 99999));
-          question = `Ordina questi numeri dal piu piccolo al piu grande: ${numeri.join(', ')}`;
+          question = `Ordina questi numeri dal più piccolo al più grande: ${numeri.join(', ')}`;
           answer = [...numeri].sort((a, b) => a - b).join(', ');
           hints = ['Confronta prima le decine di migliaia, poi via via le cifre successive'];
           break;
@@ -102,7 +102,7 @@ export function generateNumerazione100000Exercises(topicId, difficulty = DIFFICU
           const h = Math.floor((num % 1000) / 100);
           const t = Math.floor((num % 100) / 10);
           const u = num % 10;
-          question = `Scomponi il numero ${num} in decine di migliaia, migliaia, centinaia, decine e unita`;
+          question = `Scomponi il numero ${num} in decine di migliaia, migliaia, centinaia, decine e unità`;
           answer = `${dm}DM + ${m}M + ${h}C + ${t}D + ${u}U`;
           hints = [`${num} = ${dm * 10000} + ${m * 1000} + ${h * 100} + ${t * 10} + ${u}`];
           break;
@@ -114,7 +114,7 @@ export function generateNumerazione100000Exercises(topicId, difficulty = DIFFICU
           const t = randomInt(0, 9);
           const u = randomInt(0, 9);
           const num = dm * 10000 + m * 1000 + h * 100 + t * 10 + u;
-          question = `Componi il numero con ${dm} decine di migliaia, ${m} migliaia, ${h} centinaia, ${t} decine e ${u} unita`;
+          question = `Componi il numero con ${dm} decine di migliaia, ${m} migliaia, ${h} centinaia, ${t} decine e ${u} unità`;
           answer = num.toString();
           hints = [`${dm}DM = ${dm * 10000}, ${m}M = ${m * 1000}, ${h}C = ${h * 100}, ${t}D = ${t * 10}, ${u}U = ${u}`];
           break;
@@ -239,7 +239,7 @@ export function generateFrazioniEquivalentiExercises(topicId, difficulty = DIFFI
           const isTrue = randomInt(0, 1) === 0;
           const claimedNum = isTrue ? num * fattore : num * fattore + 1;
           const claimedDen = den * fattore;
-          question = `E vero che ${num}/${den} e equivalente a ${claimedNum}/${claimedDen}?`;
+          question = `È vero che ${num}/${den} è equivalente a ${claimedNum}/${claimedDen}?`;
           answer = isTrue ? 'vero' : 'falso';
           hints = [`Moltiplica numeratore e denominatore di ${num}/${den} per lo stesso numero e confronta`];
           break;
@@ -256,13 +256,13 @@ export function generateFrazioniEquivalentiExercises(topicId, difficulty = DIFFI
 
       switch (variant) {
         case 'verifica_equivalenza': {
-          question = `${num}/${den} e equivalente a ${baseNum}/${baseDen}? Semplifica per verificare.`;
-          answer = 'si, sono equivalenti';
+          question = `${num}/${den} è equivalente a ${baseNum}/${baseDen}? Semplifica per verificare.`;
+          answer = 'sì, sono equivalenti';
           hints = [`Dividi numeratore e denominatore per il MCD (${fattore})`];
           break;
         }
         case 'trova_fattore': {
-          question = `Le frazioni ${baseNum}/${baseDen} e ${num}/${den} sono equivalenti. Per quale numero e stato moltiplicato numeratore e denominatore?`;
+          question = `Le frazioni ${baseNum}/${baseDen} e ${num}/${den} sono equivalenti. Per quale numero è stato moltiplicato numeratore e denominatore?`;
           answer = fattore.toString();
           hints = [`Dividi ${num} per ${baseNum} (o ${den} per ${baseDen})`];
           break;
@@ -284,8 +284,8 @@ export function generateFrazioniEquivalentiExercises(topicId, difficulty = DIFFI
         }
         case 'gia_minimi_termini': {
           const isAlready = divisor === 1;
-          question = `La frazione ${num}/${den} e gia ridotta ai minimi termini?`;
-          answer = isAlready ? 'si' : 'no';
+          question = `La frazione ${num}/${den} è già ridotta ai minimi termini?`;
+          answer = isAlready ? 'sì' : 'no';
           hints = ['Controlla se numeratore e denominatore hanno un divisore comune maggiore di 1'];
           break;
         }
@@ -317,7 +317,7 @@ export function generateFrazioniConfrontoExercises(topicId, difficulty = DIFFICU
 
       switch (variant) {
         case 'trova_maggiore': {
-          question = `Confronta ${num1}/${den} e ${num2}/${den}: quale e maggiore?`;
+          question = `Confronta ${num1}/${den} e ${num2}/${den}: quale è maggiore?`;
           answer = num1 > num2 ? `${num1}/${den}` : `${num2}/${den}`;
           hints = ['Con lo stesso denominatore, confronta i numeratori'];
           break;
@@ -339,15 +339,15 @@ export function generateFrazioniConfrontoExercises(topicId, difficulty = DIFFICU
 
       switch (variant) {
         case 'trova_maggiore': {
-          question = `Confronta ${num}/${den1} e ${num}/${den2}: quale e maggiore?`;
+          question = `Confronta ${num}/${den1} e ${num}/${den2}: quale è maggiore?`;
           answer = den1 < den2 ? `${num}/${den1}` : `${num}/${den2}`;
-          hints = ['Con lo stesso numeratore, e maggiore la frazione con denominatore minore'];
+          hints = ['Con lo stesso numeratore, è maggiore la frazione con denominatore minore'];
           break;
         }
         case 'simbolo': {
           question = `Inserisci il simbolo corretto (>, <): ${num}/${den1} ___ ${num}/${den2}`;
           answer = den1 < den2 ? '>' : '<';
-          hints = ['Con lo stesso numeratore, e maggiore la frazione con denominatore minore'];
+          hints = ['Con lo stesso numeratore, è maggiore la frazione con denominatore minore'];
           break;
         }
       }
@@ -365,7 +365,7 @@ export function generateFrazioniConfrontoExercises(topicId, difficulty = DIFFICU
           const num1Comune = num1 * den2;
           const num2Comune = num2 * den1;
           question = `Confronta ${num1}/${den1} e ${num2}/${den2} riducendo allo stesso denominatore`;
-          answer = `${num1}/${den1} = ${num1Comune}/${comuneDen}, ${num2}/${den2} = ${num2Comune}/${comuneDen} -> ${num1Comune > num2Comune ? `${num1}/${den1} e maggiore` : num1Comune < num2Comune ? `${num2}/${den2} e maggiore` : 'sono uguali'}`;
+          answer = `${num1}/${den1} = ${num1Comune}/${comuneDen}, ${num2}/${den2} = ${num2Comune}/${comuneDen} -> ${num1Comune > num2Comune ? `${num1}/${den1} è maggiore` : num1Comune < num2Comune ? `${num2}/${den2} è maggiore` : 'sono uguali'}`;
           hints = ['Trova un denominatore comune moltiplicando i due denominatori'];
           break;
         }
@@ -374,7 +374,7 @@ export function generateFrazioniConfrontoExercises(topicId, difficulty = DIFFICU
           const den2 = randomInt(2, 8);
           const num1 = randomInt(1, den1 - 1 || 1);
           const num2 = randomInt(1, den2 - 1 || 1);
-          question = `Quale frazione e maggiore: ${num1}/${den1} o ${num2}/${den2}?`;
+          question = `Quale frazione è maggiore: ${num1}/${den1} o ${num2}/${den2}?`;
           answer = (num1 * den2) > (num2 * den1) ? `${num1}/${den1}` : (num1 * den2) < (num2 * den1) ? `${num2}/${den2}` : 'sono uguali';
           hints = [`Moltiplica in croce: ${num1}x${den2} contro ${num2}x${den1}`];
           break;
@@ -452,7 +452,7 @@ export function generateFrazioneNumeroExercises(topicId, difficulty = DIFFICULTY
         case 'trova_intero': {
           const parte = randomInt(2, 20);
           const totale = (parte * den) / num;
-          question = `Se ${num}/${den} di un numero e ${parte}, qual e il numero intero?`;
+          question = `Se ${num}/${den} di un numero è ${parte}, qual è il numero intero?`;
           answer = totale.toString();
           hints = [`Dividi ${parte} per ${num}, poi moltiplica per ${den}`];
           break;
@@ -461,7 +461,7 @@ export function generateFrazioneNumeroExercises(topicId, difficulty = DIFFICULTY
           const parte = randomInt(2, 20);
           const totale = (parte * den) / num;
           const complemento = totale - parte;
-          question = `${num}/${den} di un numero e ${parte}. Quanto vale il resto del numero (la parte NON coperta da ${num}/${den})?`;
+          question = `${num}/${den} di un numero è ${parte}. Quanto vale il resto del numero (la parte NON coperta da ${num}/${den})?`;
           answer = complemento.toString();
           hints = [`Trova prima il numero intero (${parte} : ${num} x ${den}), poi sottrai ${parte}`];
           break;
@@ -501,7 +501,7 @@ export function generatePercentualiExercises(topicId, difficulty = DIFFICULTY.LO
           const correctValue = (num * perc) / 100;
           const isTrue = randomInt(0, 1) === 0;
           const claimedValue = isTrue ? correctValue : correctValue + randomChoice([-num / 10, num / 10, -5, 5]);
-          question = `E vero che il ${perc}% di ${num} e ${claimedValue}?`;
+          question = `È vero che il ${perc}% di ${num} è ${claimedValue}?`;
           answer = isTrue ? 'vero' : 'falso';
           hints = perc === 10 ? ['Il 10% si trova dividendo per 10'] : ['Il 50% si trova dividendo per 2'];
           break;
@@ -549,7 +549,7 @@ export function generatePercentualiExercises(topicId, difficulty = DIFFICULTY.LO
           const prezzoScontato = prezzoOriginale - scontoValore;
           question = `Un oggetto scontato del ${perc}% costa ora ${prezzoScontato} euro. Quanto costava prima dello sconto?`;
           answer = prezzoOriginale.toString() + ' euro';
-          hints = [`Il prezzo scontato e il ${100 - perc}% del prezzo originale`];
+          hints = [`Il prezzo scontato è il ${100 - perc}% del prezzo originale`];
           break;
         }
       }

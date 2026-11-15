@@ -4,13 +4,27 @@
  */
 
 /**
- * Normalizza una stringa per il confronto: minuscolo, spazi ridotti, trim
+ * Normalizza una stringa per il confronto: minuscolo, senza accenti,
+ * apostrofi tipografici uniformati, spazi ridotti, trim.
+ *
+ * Gli accenti vengono ignorati perché "unità" e "unita" devono valere
+ * entrambe: lo studente può scriverle in tutti e due i modi, e alcune
+ * risposte attese dei generatori sono scritte senza accento.
  *
  * @param {string} value
  * @returns {string}
  */
 function normalize(value) {
   return String(value ?? '')
+    // NFD separa la lettera dal suo accento (à → a + accento), poi togliamo
+    // l'accento SOLO se segue una lettera: anche simboli come ≠ o ∉ si
+    // scompongono (= + barra), e senza questo limite ≠ diventerebbe =.
+    // NFC alla fine ricompone i simboli rimasti.
+    .normalize('NFD')
+    .replace(/([a-z])[̀-ͯ]+/gi, '$1')
+    .normalize('NFC')
+    // la tastiera del telefono spesso inserisce ’ al posto di '
+    .replace(/[‘’]/g, "'")
     .toLowerCase()
     .trim()
     .replace(/\s+/g, ' ')

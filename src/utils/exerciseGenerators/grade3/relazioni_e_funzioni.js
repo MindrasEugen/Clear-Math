@@ -22,7 +22,7 @@ function makeExercise(topicId, i, { question, answer, difficulty, hints, generat
     points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
     estimatedTime: 4,
     hints: hints || [],
-    solution: `La risposta corretta e: ${answer}`,
+    solution: `La risposta corretta è: ${answer}`,
     metadata: {
       author: 'ClearMath Generator',
       createdAt: new Date().toISOString(),
@@ -48,20 +48,20 @@ export function generateUnitaMisuraExercises(topicId, difficulty = DIFFICULTY.LO
       const unita = randomChoice([
         { grandezza: 'lunghezza', unitaBase: 'metro', simbolo: 'm' },
         { grandezza: 'peso', unitaBase: 'grammo', simbolo: 'g' },
-        { grandezza: 'capacita', unitaBase: 'litro', simbolo: 'l' }
+        { grandezza: 'capacità', unitaBase: 'litro', simbolo: 'l' }
       ]);
 
       switch (variant) {
         case 'grandezza_a_unita': {
-          question = `Qual e l'unita di misura convenzionale base per la ${unita.grandezza}?`;
+          question = `Qual è l'unità di misura convenzionale base per la ${unita.grandezza}?`;
           answer = `${unita.unitaBase} (${unita.simbolo})`;
-          hints = ['Pensa alle unita che usi per misurare distanze, pesi o liquidi'];
+          hints = ['Pensa alle unità che usi per misurare distanze, pesi o liquidi'];
           break;
         }
         case 'simbolo_a_grandezza': {
-          question = `Il simbolo "${unita.simbolo}" indica l'unita di misura del/della ${unita.grandezza}. Qual e la grandezza misurata?`;
+          question = `Il simbolo "${unita.simbolo}" indica l'unità di misura del/della ${unita.grandezza}. Qual è la grandezza misurata?`;
           answer = unita.grandezza;
-          hints = ['m = lunghezza, g = peso, l = capacita'];
+          hints = ['m = lunghezza, g = peso, l = capacità'];
           break;
         }
       }
@@ -224,7 +224,7 @@ export function generateDiagrammiFlussoExercises(topicId, difficulty = DIFFICULT
         case 'addizione': {
           const num = randomInt(2, 10);
           const add = randomInt(2, 10);
-          question = `Segui il diagramma di flusso: INIZIO -> prendi il numero ${num} -> aggiungi ${add} -> FINE. Qual e il risultato?`;
+          question = `Segui il diagramma di flusso: INIZIO -> prendi il numero ${num} -> aggiungi ${add} -> FINE. Qual è il risultato?`;
           answer = (num + add).toString();
           hints = ['Segui le frecce del diagramma in ordine'];
           break;
@@ -232,7 +232,7 @@ export function generateDiagrammiFlussoExercises(topicId, difficulty = DIFFICULT
         case 'sottrazione': {
           const num = randomInt(10, 20);
           const sub = randomInt(2, num - 1);
-          question = `Segui il diagramma di flusso: INIZIO -> prendi il numero ${num} -> sottrai ${sub} -> FINE. Qual e il risultato?`;
+          question = `Segui il diagramma di flusso: INIZIO -> prendi il numero ${num} -> sottrai ${sub} -> FINE. Qual è il risultato?`;
           answer = (num - sub).toString();
           hints = ['Segui le frecce del diagramma in ordine'];
           break;
@@ -247,7 +247,7 @@ export function generateDiagrammiFlussoExercises(topicId, difficulty = DIFFICULT
           const num = randomInt(2, 10);
           const mul = randomInt(2, 5);
           const sub = randomInt(1, 5);
-          question = `Diagramma di flusso: INIZIO -> prendi ${num} -> moltiplica per ${mul} -> sottrai ${sub} -> FINE. Qual e il risultato?`;
+          question = `Diagramma di flusso: INIZIO -> prendi ${num} -> moltiplica per ${mul} -> sottrai ${sub} -> FINE. Qual è il risultato?`;
           answer = (num * mul - sub).toString();
           hints = ['Esegui i passaggi nell\'ordine indicato dalle frecce'];
           break;
@@ -256,7 +256,7 @@ export function generateDiagrammiFlussoExercises(topicId, difficulty = DIFFICULT
           const num = randomInt(2, 10);
           const add = randomInt(1, 5);
           const mul = randomInt(2, 5);
-          question = `Diagramma di flusso: INIZIO -> prendi ${num} -> aggiungi ${add} -> moltiplica per ${mul} -> FINE. Qual e il risultato?`;
+          question = `Diagramma di flusso: INIZIO -> prendi ${num} -> aggiungi ${add} -> moltiplica per ${mul} -> FINE. Qual è il risultato?`;
           answer = ((num + add) * mul).toString();
           hints = ['Esegui i passaggi nell\'ordine indicato dalle frecce'];
           break;
@@ -279,7 +279,7 @@ export function generateDiagrammiFlussoExercises(topicId, difficulty = DIFFICULT
           const mul = randomInt(2, 4);
           const add = randomInt(1, 10);
           const sub = randomInt(1, 5);
-          question = `Diagramma di flusso: INIZIO -> prendi ${num} -> moltiplica per ${mul} -> aggiungi ${add} -> sottrai ${sub} -> FINE. Qual e il risultato?`;
+          question = `Diagramma di flusso: INIZIO -> prendi ${num} -> moltiplica per ${mul} -> aggiungi ${add} -> sottrai ${sub} -> FINE. Qual è il risultato?`;
           answer = (num * mul + add - sub).toString();
           hints = ['Esegui ogni passaggio in ordine, uno alla volta'];
           break;

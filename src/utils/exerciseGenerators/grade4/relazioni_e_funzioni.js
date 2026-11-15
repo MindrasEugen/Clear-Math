@@ -22,7 +22,7 @@ function makeExercise(topicId, i, { question, answer, difficulty, hints, generat
     points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
     estimatedTime: 4,
     hints: hints || [],
-    solution: `La risposta corretta e: ${answer}`,
+    solution: `La risposta corretta è: ${answer}`,
     metadata: {
       author: 'ClearMath Generator',
       createdAt: new Date().toISOString(),
@@ -54,7 +54,7 @@ export function generateEuroExercises(topicId, difficulty = DIFFICULTY.LOW, coun
           const quantita = randomInt(2, 8);
           question = `Un ${oggetto.slice(0, -1)} costa ${prezzoUnitario} euro. Quanto costano ${quantita} ${oggetto}?`;
           answer = (prezzoUnitario * quantita).toString() + ' euro';
-          hints = [`Moltiplica il costo unitario per la quantita: ${prezzoUnitario} x ${quantita}`];
+          hints = [`Moltiplica il costo unitario per la quantità: ${prezzoUnitario} x ${quantita}`];
           break;
         }
         case 'quanti_comprare': {
@@ -75,9 +75,9 @@ export function generateEuroExercises(topicId, difficulty = DIFFICULTY.LOW, coun
         case 'costo_unitario': {
           const costoTotale = randomInt(20, 100);
           const quantita = randomInt(2, 10);
-          question = `${quantita} ${oggetto} costano in totale ${costoTotale} euro. Qual e il costo unitario?`;
+          question = `${quantita} ${oggetto} costano in totale ${costoTotale} euro. Qual è il costo unitario?`;
           answer = (costoTotale / quantita).toString() + ' euro';
-          hints = [`Dividi il costo totale per la quantita: ${costoTotale} : ${quantita}`];
+          hints = [`Dividi il costo totale per la quantità: ${costoTotale} : ${quantita}`];
           break;
         }
         case 'resto': {
@@ -100,18 +100,18 @@ export function generateEuroExercises(topicId, difficulty = DIFFICULTY.LOW, coun
           const costoAcquisto = randomInt(5, 15);
           const costoVendita = costoAcquisto + randomInt(2, 10);
           const quantita = randomInt(5, 20);
-          question = `Un negoziante compra ${oggetto} a ${costoAcquisto} euro l'una e le rivende a ${costoVendita} euro l'una. Qual e il guadagno totale vendendo ${quantita} ${oggetto}?`;
+          question = `Un negoziante compra ${oggetto} a ${costoAcquisto} euro l'una e le rivende a ${costoVendita} euro l'una. Qual è il guadagno totale vendendo ${quantita} ${oggetto}?`;
           answer = ((costoVendita - costoAcquisto) * quantita).toString() + ' euro';
-          hints = [`Il guadagno unitario e ${costoVendita} - ${costoAcquisto}, poi moltiplica per ${quantita}`];
+          hints = [`Il guadagno unitario è ${costoVendita} - ${costoAcquisto}, poi moltiplica per ${quantita}`];
           break;
         }
         case 'guadagno_unitario': {
           const costoAcquisto = randomInt(5, 15);
           const quantita = randomInt(5, 20);
           const guadagnoTotale = randomInt(20, 100);
-          question = `Un negoziante compra ${quantita} ${oggetto} a ${costoAcquisto} euro l'una. Le rivende tutte guadagnando in totale ${guadagnoTotale} euro. Qual e il guadagno per ogni singolo ${oggetto.slice(0, -1)}?`;
+          question = `Un negoziante compra ${quantita} ${oggetto} a ${costoAcquisto} euro l'una. Le rivende tutte guadagnando in totale ${guadagnoTotale} euro. Qual è il guadagno per ogni singolo ${oggetto.slice(0, -1)}?`;
           answer = (guadagnoTotale / quantita).toString() + ' euro';
-          hints = [`Dividi il guadagno totale per la quantita venduta: ${guadagnoTotale} : ${quantita}`];
+          hints = [`Dividi il guadagno totale per la quantità venduta: ${guadagnoTotale} : ${quantita}`];
           break;
         }
       }
@@ -249,7 +249,7 @@ export function generateProblemiFrazioniExercises(topicId, difficulty = DIFFICUL
           const perc2 = randomChoice([10, 25, 50]);
           const speso1 = (totale1 * perc1) / 100;
           const speso2 = (totale2 * perc2) / 100;
-          question = `${nome} ha ${totale1} euro e ne spende il ${perc1}%. Il suo amico ha ${totale2} euro e ne spende il ${perc2}%. Chi spende di piu in valore assoluto?`;
+          question = `${nome} ha ${totale1} euro e ne spende il ${perc1}%. Il suo amico ha ${totale2} euro e ne spende il ${perc2}%. Chi spende di più in valore assoluto?`;
           answer = speso1 > speso2 ? nome : speso1 < speso2 ? 'il suo amico' : 'spendono la stessa cifra';
           hints = [`Calcola entrambe le spese: ${nome} spende ${speso1} euro, l'amico spende ${speso2} euro`];
           break;

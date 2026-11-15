@@ -40,7 +40,7 @@ export function generateLineeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
         case 'aperta_o_chiusa': {
           const isChiusa = randomChoice([true, false]);
           const oggetto = isChiusa ? randomChoice(oggettiChiusi) : randomChoice(oggettiAperti);
-          question = `Osserva ${oggetto}: la linea che lo disegna e aperta o chiusa?`;
+          question = `Osserva ${oggetto}: la linea che lo disegna è aperta o chiusa?`;
           answer = isChiusa ? 'chiusa' : 'aperta';
           hints = ['Una linea chiusa torna al punto di partenza', 'Una linea aperta ha un inizio e una fine distinti'];
           break;
@@ -48,11 +48,11 @@ export function generateLineeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
         case 'retta_curva_spezzata': {
           const tipo = randomChoice(['retta', 'curva', 'spezzata']);
           const descrizioni = {
-            retta: 'una linea che va sempre nella stessa direzione, senza curve ne angoli',
+            retta: 'una linea che va sempre nella stessa direzione, senza curve né angoli',
             curva: 'una linea che cambia direzione in modo morbido, senza angoli',
-            spezzata: 'una linea formata da piu segmenti uniti da angoli'
+            spezzata: 'una linea formata da più segmenti uniti da angoli'
           };
-          question = `Che tipo di linea e ${descrizioni[tipo]}?`;
+          question = `Che tipo di linea è ${descrizioni[tipo]}?`;
           answer = tipo;
           options = [
             { id: 'retta', label: 'retta', correct: tipo === 'retta' },
@@ -71,7 +71,7 @@ export function generateLineeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
         case 'classifica_lista': {
           const forma = randomChoice(oggettiChiusi.concat(oggettiAperti));
           const isChiusa = oggettiChiusi.includes(forma);
-          question = `Classifica la linea di ${forma}: e aperta, chiusa o intrecciata?`;
+          question = `Classifica la linea di ${forma}: è aperta, chiusa o intrecciata?`;
           answer = isChiusa ? 'chiusa' : 'aperta';
           hints = ['Verifica se la linea torna al punto di partenza senza incrociarsi'];
           break;
@@ -115,7 +115,7 @@ export function generateLineeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -162,12 +162,12 @@ export function generateConfineExercises(topicId, difficulty = DIFFICULTY.LOW, c
         case 'definizione_confine':
           question = 'Come si chiama la linea che delimita una figura, separando l\'interno dall\'esterno?';
           answer = 'confine';
-          hints = ['E la "cornice" della figura'];
+          hints = ['È la "cornice" della figura'];
           break;
         case 'definizione_regione':
           question = 'Come si chiama lo spazio racchiuso all\'interno del confine di una figura?';
           answer = 'regione interna';
-          hints = ['E tutto cio che sta "dentro" alla figura'];
+          hints = ['È tutto ciò che sta "dentro" alla figura'];
           break;
       }
 
@@ -177,16 +177,16 @@ export function generateConfineExercises(topicId, difficulty = DIFFICULTY.LOW, c
       switch (exerciseType) {
         case 'identifica_confine_regione': {
           const luogo = randomChoice(figure);
-          question = `Pensa a ${luogo}. Qual e il confine e qual e la regione interna?`;
-          answer = `Il confine e la linea (es. recinto, riva), la regione interna e lo spazio racchiuso dentro`;
-          hints = ['Il confine e la linea che delimita, la regione e lo spazio che essa racchiude'];
+          question = `Pensa a ${luogo}. Qual è il confine e qual è la regione interna?`;
+          answer = `Il confine è la linea (es. recinto, riva), la regione interna è lo spazio racchiuso dentro`;
+          hints = ['Il confine è la linea che delimita, la regione è lo spazio che essa racchiude'];
           break;
         }
         case 'interno_esterno': {
           const punto = randomChoice(['dentro', 'fuori']);
           question = `Un punto si trova ${punto} rispetto al confine di una figura chiusa. In quale regione si trova?`;
           answer = punto === 'dentro' ? 'regione interna' : 'regione esterna';
-          hints = ['La regione interna e racchiusa dal confine, quella esterna e tutto il resto dello spazio'];
+          hints = ['La regione interna è racchiusa dal confine, quella esterna è tutto il resto dello spazio'];
           break;
         }
       }
@@ -204,7 +204,7 @@ export function generateConfineExercises(topicId, difficulty = DIFFICULTY.LOW, c
           const luogo = randomChoice(figure);
           question = `Se disegni ${luogo} su un foglio, quante regioni distinte ottieni contando anche il resto del foglio?`;
           answer = '2 regioni (interna ed esterna), separate dal confine';
-          hints = ['Non dimenticare che anche lo spazio fuori dalla figura e una regione'];
+          hints = ['Non dimenticare che anche lo spazio fuori dalla figura è una regione'];
           break;
         }
       }
@@ -220,7 +220,7 @@ export function generateConfineExercises(topicId, difficulty = DIFFICULTY.LOW, c
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -253,7 +253,7 @@ export function generateFigurePianeExercises(topicId, difficulty = DIFFICULTY.LO
     quadrato: { lati: 4, angoli: 4, note: 'tutti i lati uguali e tutti gli angoli retti' },
     rettangolo: { lati: 4, angoli: 4, note: 'lati opposti uguali e tutti gli angoli retti' },
     triangolo: { lati: 3, angoli: 3, note: 'la figura con meno lati tra i poligoni' },
-    cerchio: { lati: 0, angoli: 0, note: 'nessun lato ne angolo, e tondo' },
+    cerchio: { lati: 0, angoli: 0, note: 'nessun lato né angolo, è tondo' },
     rombo: { lati: 4, angoli: 4, note: 'tutti i lati uguali ma angoli non retti' },
     trapezio: { lati: 4, angoli: 4, note: 'solo due lati paralleli tra loro' }
   };
@@ -289,7 +289,7 @@ export function generateFigurePianeExercises(topicId, difficulty = DIFFICULTY.LO
       switch (exerciseType) {
         case 'proprieta_figura': {
           const figura = randomChoice(nomiFigure);
-          question = `Descrivi una proprieta caratteristica del ${figura}.`;
+          question = `Descrivi una proprietà caratteristica del ${figura}.`;
           answer = figureInfo[figura].note;
           hints = [`Pensa a lati e angoli del ${figura}`];
           break;
@@ -298,7 +298,7 @@ export function generateFigurePianeExercises(topicId, difficulty = DIFFICULTY.LO
           const f1 = randomChoice(nomiFigure);
           let f2 = randomChoice(nomiFigure);
           while (f2 === f1) f2 = randomChoice(nomiFigure);
-          question = `Qual e la differenza principale tra un ${f1} e un ${f2}?`;
+          question = `Qual è la differenza principale tra un ${f1} e un ${f2}?`;
           answer = `${f1}: ${figureInfo[f1].note}; ${f2}: ${figureInfo[f2].note}`;
           hints = ['Confronta il numero di lati e le caratteristiche degli angoli'];
           break;
@@ -317,10 +317,10 @@ export function generateFigurePianeExercises(topicId, difficulty = DIFFICULTY.LO
           while (opzioni.includes(terzo)) terzo = randomChoice(wrongOptions);
           opzioni.push(terzo);
 
-          question = `Quale di queste figure ha questa proprieta: ${figureInfo[figura].note}?`;
+          question = `Quale di queste figure ha questa proprietà: ${figureInfo[figura].note}?`;
           answer = figura;
           options = opzioni.map(f => ({ id: f, label: f, correct: f === figura }));
-          hints = ['Confronta ogni figura con la proprieta descritta'];
+          hints = ['Confronta ogni figura con la proprietà descritta'];
           break;
         }
         case 'indovinello': {
@@ -343,7 +343,7 @@ export function generateFigurePianeExercises(topicId, difficulty = DIFFICULTY.LO
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),
@@ -391,15 +391,15 @@ export function generateSimmetriaExercises(topicId, difficulty = DIFFICULTY.LOW,
         case 'e_simmetrico': {
           const isSim = randomChoice([true, false]);
           const oggetto = isSim ? randomChoice(oggettiSimmetrici) : randomChoice(oggettiNonSimmetrici);
-          question = `${oggetto.charAt(0).toUpperCase() + oggetto.slice(1)} e una figura simmetrica?`;
-          answer = isSim ? 'si' : 'no';
-          hints = ['Immagina di piegare la figura a meta: se le due parti coincidono perfettamente, e simmetrica'];
+          question = `${oggetto.charAt(0).toUpperCase() + oggetto.slice(1)} è una figura simmetrica?`;
+          answer = isSim ? 'sì' : 'no';
+          hints = ['Immagina di piegare la figura a metà: se le due parti coincidono perfettamente, è simmetrica'];
           break;
         }
         case 'definizione':
           question = 'Come si chiama la linea immaginaria che divide una figura simmetrica in due parti identiche e speculari?';
           answer = 'asse di simmetria';
-          hints = ['E la linea lungo la quale si potrebbe piegare la figura'];
+          hints = ['È la linea lungo la quale si potrebbe piegare la figura'];
           break;
       }
 
@@ -418,7 +418,7 @@ export function generateSimmetriaExercises(topicId, difficulty = DIFFICULTY.LOW,
         case 'trova_simmetrico': {
           const oggetto = randomChoice(oggettiSimmetrici);
           question = `Descrivi dove passerebbe l'asse di simmetria in ${oggetto}.`;
-          answer = 'L\'asse passa nel mezzo, dividendo la figura in due meta speculari';
+          answer = 'L\'asse passa nel mezzo, dividendo la figura in due metà speculari';
           hints = ['Cerca il punto centrale della figura'];
           break;
         }
@@ -429,14 +429,14 @@ export function generateSimmetriaExercises(topicId, difficulty = DIFFICULTY.LOW,
 
       switch (exerciseType) {
         case 'piegamento':
-          question = 'Piegando un foglio a meta e tagliando una forma lungo la piega, quale proprieta avra la figura ottenuta una volta aperta?';
-          answer = 'Sara simmetrica rispetto alla piega (che diventa l\'asse di simmetria)';
+          question = 'Piegando un foglio a metà e tagliando una forma lungo la piega, quale proprietà avrà la figura ottenuta una volta aperta?';
+          answer = 'Sarà simmetrica rispetto alla piega (che diventa l\'asse di simmetria)';
           hints = ['La piega del foglio diventa l\'asse di simmetria della figura ottenuta'];
           break;
         case 'crea_simmetria': {
           const meta = randomChoice(['un triangolo', 'un semicerchio', 'una linea a zig-zag']);
-          question = `Se disegni ${meta} su meta foglio e lo rifletti rispetto a una linea verticale, che figura ottieni?`;
-          answer = 'Una figura simmetrica composta da entrambe le meta speculari';
+          question = `Se disegni ${meta} su metà foglio e lo rifletti rispetto a una linea verticale, che figura ottieni?`;
+          answer = 'Una figura simmetrica composta da entrambe le metà speculari';
           hints = ['La riflessione crea una copia speculare identica dall\'altra parte dell\'asse'];
           break;
         }
@@ -453,7 +453,7 @@ export function generateSimmetriaExercises(topicId, difficulty = DIFFICULTY.LOW,
       points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
       estimatedTime: 3,
       hints: hints || [],
-      solution: `La risposta corretta e: ${answer}`,
+      solution: `La risposta corretta è: ${answer}`,
       metadata: {
         author: 'ClearMath Generator',
         createdAt: new Date().toISOString(),

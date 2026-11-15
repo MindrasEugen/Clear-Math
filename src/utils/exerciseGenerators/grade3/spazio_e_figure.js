@@ -24,7 +24,7 @@ function makeExercise(topicId, i, { question, answer, difficulty, hints, type = 
     points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
     estimatedTime: 3,
     hints: hints || [],
-    solution: `La risposta corretta e: ${answer}`,
+    solution: `La risposta corretta è: ${answer}`,
     metadata: {
       author: 'ClearMath Generator',
       createdAt: new Date().toISOString(),
@@ -67,7 +67,7 @@ export function generateRetteExercises(topicId, difficulty = DIFFICULTY.LOW, cou
           const isTrue = randomInt(0, 1) === 0;
           const altriTipi = ['incidenti', 'parallele', 'perpendicolari'].filter(t => t !== tipo);
           const claimedTipo = isTrue ? tipo : randomChoice(altriTipi);
-          question = `Due rette ${definizioni[tipo]} si chiamano rette ${claimedTipo}. E corretto?`;
+          question = `Due rette ${definizioni[tipo]} si chiamano rette ${claimedTipo}. È corretto?`;
           answer = isTrue ? 'vero' : 'falso';
           hints = ['Confronta la definizione con il nome proposto'];
           break;
@@ -87,9 +87,9 @@ export function generateRetteExercises(topicId, difficulty = DIFFICULTY.LOW, cou
           break;
         }
         case 'angolo_incidenti': {
-          question = 'Due rette incidenti formano sempre esattamente un angolo retto: e vero?';
+          question = 'Due rette incidenti formano sempre esattamente un angolo retto: è vero?';
           answer = 'falso';
-          hints = ['Le rette incidenti si incontrano in un punto, ma l\'angolo formato puo essere qualsiasi valore, non solo 90 gradi. Solo le perpendicolari formano sempre un angolo retto'];
+          hints = ['Le rette incidenti si incontrano in un punto, ma l\'angolo formato può essere qualsiasi valore, non solo 90 gradi. Solo le perpendicolari formano sempre un angolo retto'];
           break;
         }
       }
@@ -100,7 +100,7 @@ export function generateRetteExercises(topicId, difficulty = DIFFICULTY.LOW, cou
       switch (variant) {
         case 'spiega_riconoscimento': {
           question = 'Disegna due rette perpendicolari e spiega come riconosci l\'angolo retto che formano.';
-          answer = 'L\'angolo retto misura 90 gradi ed e riconoscibile con una squadra';
+          answer = 'L\'angolo retto misura 90 gradi ed è riconoscibile con una squadra';
           hints = ['Usa una squadra per verificare che l\'angolo sia di 90 gradi'];
           break;
         }
@@ -160,7 +160,7 @@ export function generateAngoliExercises(topicId, difficulty = DIFFICULTY.LOW, co
           else if (gradi === 90) tipo = 'retto';
           else if (gradi < 180) tipo = 'ottuso';
           else tipo = 'piatto';
-          question = `Un angolo misura ${gradi} gradi. Che tipo di angolo e?`;
+          question = `Un angolo misura ${gradi} gradi. Che tipo di angolo è?`;
           answer = tipo;
           options = [
             { id: 'acuto', label: 'acuto (< 90°)', correct: tipo === 'acuto' },
@@ -175,9 +175,9 @@ export function generateAngoliExercises(topicId, difficulty = DIFFICULTY.LOW, co
           const g1 = randomInt(1, 179);
           let g2 = randomInt(1, 179);
           while (g2 === g1) g2 = randomInt(1, 179);
-          question = `Un primo angolo misura ${g1} gradi, un secondo angolo misura ${g2} gradi. Quale dei due e piu ampio?`;
+          question = `Un primo angolo misura ${g1} gradi, un secondo angolo misura ${g2} gradi. Quale dei due è più ampio?`;
           answer = g1 > g2 ? `il primo (${g1}°)` : `il secondo (${g2}°)`;
-          hints = ['Confronta direttamente i gradi: il valore piu alto indica l\'angolo piu ampio'];
+          hints = ['Confronta direttamente i gradi: il valore più alto indica l\'angolo più ampio'];
           break;
         }
       }
@@ -190,14 +190,14 @@ export function generateAngoliExercises(topicId, difficulty = DIFFICULTY.LOW, co
           const a1 = randomInt(20, 80);
           question = `Due angoli formano un angolo piatto. Se il primo misura ${a1} gradi, quanto misura il secondo?`;
           answer = (180 - a1).toString();
-          hints = ['La somma di due angoli che formano un angolo piatto e 180 gradi'];
+          hints = ['La somma di due angoli che formano un angolo piatto è 180 gradi'];
           break;
         }
         case 'complementari': {
           const a1 = randomInt(10, 80);
-          question = `Due angoli sono complementari (la loro somma e 90 gradi). Se il primo misura ${a1} gradi, quanto misura il secondo?`;
+          question = `Due angoli sono complementari (la loro somma è 90 gradi). Se il primo misura ${a1} gradi, quanto misura il secondo?`;
           answer = (90 - a1).toString();
-          hints = ['La somma di due angoli complementari e 90 gradi'];
+          hints = ['La somma di due angoli complementari è 90 gradi'];
           break;
         }
       }
@@ -249,13 +249,13 @@ export function generatePoligoniExercises(topicId, difficulty = DIFFICULTY.LOW, 
         case 'identifica': {
           question = `Un poligono ha ${lati} lati e ${lati} vertici. Come si chiama?`;
           answer = nome;
-          hints = ['In un poligono il numero di lati e uguale al numero di vertici'];
+          hints = ['In un poligono il numero di lati è uguale al numero di vertici'];
           break;
         }
         case 'vero_falso_vertici': {
-          question = `In un ${nome} (${lati} lati), il numero di vertici e diverso dal numero di lati: e vero?`;
+          question = `In un ${nome} (${lati} lati), il numero di vertici è diverso dal numero di lati: è vero?`;
           answer = 'falso';
-          hints = ['In ogni poligono, il numero di vertici e sempre uguale al numero di lati'];
+          hints = ['In ogni poligono, il numero di vertici è sempre uguale al numero di lati'];
           break;
         }
       }
@@ -281,7 +281,7 @@ export function generatePoligoniExercises(topicId, difficulty = DIFFICULTY.LOW, 
           const lati2 = poligoni[nome2];
           const diag1 = Math.round((lati1 * (lati1 - 3)) / 2);
           const diag2 = Math.round((lati2 * (lati2 - 3)) / 2);
-          question = `Quale poligono ha piu diagonali: un ${nome1} o un ${nome2}?`;
+          question = `Quale poligono ha più diagonali: un ${nome1} o un ${nome2}?`;
           answer = diag1 > diag2 ? nome1 : diag1 < diag2 ? nome2 : 'hanno lo stesso numero di diagonali';
           hints = [`Calcola le diagonali di entrambi con la formula n(n-3)/2: ${nome1} ha ${diag1}, ${nome2} ha ${diag2}`];
           break;
@@ -325,7 +325,7 @@ export function generateClassificazioneTriangoliExercises(topicId, difficulty = 
           const isTrue = randomInt(0, 1) === 0;
           const altriTipi = ['equilatero', 'isoscele', 'scaleno'].filter(t => t !== tipo);
           const claimedTipo = isTrue ? tipo : randomChoice(altriTipi);
-          question = `Un triangolo con ${definizioni[tipo]} si chiama triangolo ${claimedTipo}. E corretto?`;
+          question = `Un triangolo con ${definizioni[tipo]} si chiama triangolo ${claimedTipo}. È corretto?`;
           answer = isTrue ? 'vero' : 'falso';
           hints = ['Pensa a quanti lati sono uguali'];
           break;
@@ -352,7 +352,7 @@ export function generateClassificazioneTriangoliExercises(topicId, difficulty = 
           const isTrue = randomInt(0, 1) === 0;
           const altriTipi = ['acutangolo', 'rettangolo', 'ottusangolo'].filter(t => t !== tipo);
           const claimedTipo = isTrue ? tipo : randomChoice(altriTipi);
-          question = `Un triangolo con ${definizioni[tipo]} si chiama triangolo ${claimedTipo}. E corretto?`;
+          question = `Un triangolo con ${definizioni[tipo]} si chiama triangolo ${claimedTipo}. È corretto?`;
           answer = isTrue ? 'vero' : 'falso';
           hints = ['Pensa alla misura dei suoi angoli'];
           break;
@@ -413,7 +413,7 @@ export function generatePerimetroExercises(topicId, difficulty = DIFFICULTY.LOW,
           const lato = randomInt(3, 15);
           question = `Un quadrato ha il lato di ${lato} cm. Quanto misura il suo perimetro?`;
           answer = (lato * 4).toString() + ' cm';
-          hints = ['Il perimetro del quadrato e lato x 4'];
+          hints = ['Il perimetro del quadrato è lato x 4'];
           break;
         }
         case 'trova_lato': {
@@ -435,7 +435,7 @@ export function generatePerimetroExercises(topicId, difficulty = DIFFICULTY.LOW,
           const altezza = randomInt(3, 15);
           question = `Un rettangolo ha base ${base} cm e altezza ${altezza} cm. Quanto misura il suo perimetro?`;
           answer = ((base + altezza) * 2).toString() + ' cm';
-          hints = ['Il perimetro del rettangolo e (base + altezza) x 2'];
+          hints = ['Il perimetro del rettangolo è (base + altezza) x 2'];
           break;
         }
         case 'trova_altezza': {
@@ -444,7 +444,7 @@ export function generatePerimetroExercises(topicId, difficulty = DIFFICULTY.LOW,
           const perimetro = (base + altezza) * 2;
           question = `Un rettangolo ha base ${base} cm e un perimetro di ${perimetro} cm. Quanto misura l'altezza?`;
           answer = altezza.toString() + ' cm';
-          hints = [`Il perimetro e (base + altezza) x 2, quindi altezza = perimetro/2 - base`];
+          hints = [`Il perimetro è (base + altezza) x 2, quindi altezza = perimetro/2 - base`];
           break;
         }
       }
@@ -457,7 +457,7 @@ export function generatePerimetroExercises(topicId, difficulty = DIFFICULTY.LOW,
           const lati = Array.from({ length: 3 }, () => randomInt(3, 20));
           question = `Un triangolo scaleno ha lati di ${lati.join(' cm, ')} cm. Quanto misura il perimetro?`;
           answer = lati.reduce((a, b) => a + b, 0).toString() + ' cm';
-          hints = ['Il perimetro e la somma di tutti i lati'];
+          hints = ['Il perimetro è la somma di tutti i lati'];
           break;
         }
         case 'confronto_perimetri': {
