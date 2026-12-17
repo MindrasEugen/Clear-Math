@@ -2,9 +2,9 @@
 
 Ultima modifica: 2026-12-17
 
-**Azione successiva:** chiudere la [Tappa 11](20-tappa-11-backend.md) collegando il server allo schema `aaa1` del progetto Supabase; poi [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md).
+**Azione successiva:** chiudere la [Tappa 11](20-tappa-11-backend.md) collegando il server al database online; poi [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md) (prima fase, vedi [02-tappe.md](02-tappe.md)).
 
 **Cosa serve dall'utente:**
-1. Creare su Supabase un utente del database dedicato a Clear-Math (come per luxur-servce: utente con `BYPASSRLS`, guida "Prisma" di Supabase) e scrivere in `server/.env`, mai in chat, l'indirizzo del session pooler (porta 5432). Poi `pnpm db:deploy` crea le tabelle nello schema `aaa1`.
-2. Quando vuole: definire il procedimento dell'archivio degli esercizi ([Tappa 18](28-tappa-18-archivio-esercizi.md), domande aperte nel file).
+1. Decidere se Clear-Math va su un progetto Supabase dedicato (da verificare: progetti gratuiti disponibili sull'account) o resta su `cinema-vicino-app` con lo schema `aaa1`. Poi i passi dell'[audit](../audit/2026-12-17-supabase-collegamento-audit.md): password dell'utente del database e indirizzo in `server/.env`, mai in chat.
+2. Quando vuole partire con gli esercizi delle AI esterne ([Tappa 22](32-tappa-22-esercizi-esterni.md)): concordare il formato del lotto; Claude scrive il prompt per le AI.
 3. Il file `.env` del frontend (nella cartella principale) con `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` non serve più: si può cancellare.
