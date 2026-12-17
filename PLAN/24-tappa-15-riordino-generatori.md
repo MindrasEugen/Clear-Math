@@ -3,10 +3,9 @@
 Ultima modifica: 2026-12-17
 
 ## Obiettivo
-Togliere le 28 copie di `makeExercise` (una per file di generatori) e dare ai generatori una cartella propria. Si fa dopo la [Tappa 04](13-tappa-04-varieta-gradi-5-13.md), per non intralciare le varianti.
+Dare ai generatori una cartella propria. Il `makeExercise` unico è passato alla [Tappa 19](29-tappa-19-identita-esercizi.md) (2026-12-17), perché serve all'identità degli esercizi. Si fa dopo la [Tappa 04](13-tappa-04-varieta-gradi-5-13.md), per non intralciare le varianti.
 
 ## Attività
-- [ ] `makeExercise` unico e condiviso, con le differenze tra le copie di oggi rese parametri
 - [ ] `src/utils/exerciseGenerators/` → `src/generators/`, import aggiornati
 - [ ] Via la cartella vuota `src/hooks/` e `src/types/index.d.ts` (non usato)
 

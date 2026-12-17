@@ -1,36 +1,39 @@
-# Tappa 18 — Archivio degli esercizi (procedimento da definire)
+# Tappa 18 — Archivio degli esercizi senza duplicati
 
 Ultima modifica: 2026-12-17
 
 ## Obiettivo
-Non perdere gli esercizi generati: salvarli, con la loro soluzione, in una tabella dedicata del database, **senza duplicati**. Nasce così un archivio da cui pescare gli esercizi per comporre le schede. Scopo finale (richiesta dell'utente del 2026-12-17): proporre quesiti il più possibile diversi tra loro. Si può anche generare in anticipo una grande quantità di esercizi e caricarli nel database come dati di partenza.
+Non perdere gli esercizi generati: un archivio persistente e incrementale degli esercizi con le loro soluzioni, senza duplicati, da cui comporre le schede. Lo scopo è la varietà dei quesiti, non la quantità né il risparmio di calcolo (generare costa quasi nulla: circa 1,1 milioni di esercizi in 4 secondi). Strategia **ibrida** decisa dall'utente il 2026-12-17: i generatori restano la fonte e funzionano anche senza archivio. Vedi [ADR 0014](../ADR/0014-archivio-ibrido-degli-esercizi.md).
 
-**Il procedimento è ancora da definire con l'utente**: questa tappa raccoglie l'idea e le domande aperte, senza scelte prese.
+Prerequisiti: [Tappa 19](29-tappa-19-identita-esercizi.md) (identità stabile), [Tappa 20](30-tappa-20-copertura-didattica.md) (misure), [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md) (esercizi generati dal server).
 
 ## Attività
-- [ ] Con l'utente: definire il procedimento (domande qui sotto); poi scrivere l'ADR e completare queste attività
-- [ ] Tabella `AAA1_clearmath_Exercise` nello schema `aaa1` (campi da decidere, per esempio: grado, argomento, difficoltà, tipo, domanda, opzioni, risposta, passaggi della soluzione ([ADR 0010](../ADR/0010-passaggi-scritti-dai-generatori.md)), data di inserimento)
-- [ ] Unicità garantita dal database (indice unico), non solo dal codice
-- [ ] Caricamento iniziale: script che fa girare i generatori molte volte e inserisce solo gli esercizi nuovi
-- [ ] Composizione delle schede pescando dall'archivio (collegata alla [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md): le soluzioni restano solo sul server)
-
-## Domande aperte (da decidere con l'utente)
-- **Quando due esercizi sono "uguali"?** Stesso testo e stessi numeri; oppure stesso testo a meno degli spazi e della punteggiatura; oppure stessa struttura con numeri diversi (in quel caso l'archivio servirebbe a contare i modelli, non i singoli esercizi). Una proposta semplice: impronta (hash) del testo normalizzato della domanda + risposta, con indice unico.
-- **Da dove arrivano gli esercizi?** Solo dal caricamento iniziale, o anche da quelli generati durante l'uso dell'app (ogni scheda nuova arricchisce l'archivio)?
-- **Quanti?** Per ogni argomento e difficoltà alcuni argomenti hanno pochi esercizi possibili (es. tabelline), altri milioni: serve un tetto per argomento?
-- **Come si pesca?** A caso; oppure evitando quelli che lo studente ha già visto (servirebbe ricordare per ogni utente gli esercizi fatti); oppure alternando i modelli di domanda.
-- **Ospiti**: pescano anche loro dall'archivio?
-- **Revisione**: gli esercizi dell'archivio si possono correggere o togliere a mano (es. un testo sbagliato scoperto dopo)? Se un generatore viene corretto, cosa succede agli esercizi già salvati con il difetto?
-- **Spazio**: il piano gratuito di Supabase ha un limite di spazio (da controllare prima del caricamento iniziale).
+- [ ] Tabella `AAA1_clearmath_Exercise`: grado, nucleo, argomento, difficoltà, tipo, `templateKey`, `templateVersion`, `family`, domanda, opzioni, risposta, passaggi ([ADR 0010](../ADR/0010-passaggi-scritti-dai-generatori.md)), `params`, `instanceFingerprint` (indice unico), `contentHash`, stato (attivo / ritirato / da rivedere), origine (uso / popolamento / manuale), data
+- [ ] Inserimenti ripetibili e sicuri in parallelo: indice unico + `ON CONFLICT DO NOTHING` (Prisma `createMany` con `skipDuplicates`)
+- [ ] Stessa istanza con testo corretto (`contentHash` diverso): si aggiorna il contenuto, l'identità resta
+- [ ] Esercizio errato o variante cambiata (`templateVersion` nuova): le righe vecchie diventano "ritirate", mai cancellate (lo storico le cita)
+- [ ] Crescita con l'uso: gli esercizi serviti agli studenti entrano nell'archivio
+- [ ] Popolamento iniziale **bilanciato per copertura didattica**, un grado alla volta e solo dopo il suo consolidamento: rappresentanza di ogni famiglia, modello e difficoltà (quota per modello da decidere), a lotti che si possono riprendere dopo un'interruzione, con limite di tentativi per non girare a vuoto
+- [ ] Solo il server scrive e legge l'archivio; RLS attiva senza policy; soluzioni mai inviate agli studenti ([ADR 0009](../ADR/0009-esercizi-generati-e-controllati-dal-server.md))
 
 ## Come verificare
-Da scrivere quando il procedimento sarà definito. Almeno: inserire due volte lo stesso esercizio → una sola riga; una scheda composta dall'archivio non contiene ripetizioni.
+- Inserire due volte lo stesso esercizio (anche in parallelo) → una sola riga.
+- Correggere un accento in una variante → stessa riga, `contentHash` nuovo.
+- Alzare `templateVersion` → righe vecchie "ritirate", storico intatto.
+- Popolamento interrotto e ripreso → nessun doppione, stesso risultato finale.
+- Database spento → le schede si generano lo stesso.
+- PDF e verifica delle risposte invariati.
 
 ## Esito
 Da fare.
 
-## Decisioni prese
-Nessuna per ora (il procedimento è da definire).
+## Decisioni prese (2026-12-17, dall'utente, [ADR 0014](../ADR/0014-archivio-ibrido-degli-esercizi.md))
+- Strategia ibrida con archivio incrementale.
+- Duplicato = stessa istanza matematica normalizzata, senza equivalenze algebriche per ora.
+- Popolamento bilanciato per copertura didattica, non limitato alle combinazioni povere: se una combinazione è povera, la priorità è arricchire il generatore.
+- Esercizi ritirati conservati.
+- Database: progetto Supabase dedicato, se sostenibile (da verificare).
 
 ## Problemi aperti
-- Procedimento da definire con l'utente.
+- **Progetto Supabase dedicato**: l'archivio e lo storico sono legati agli utenti, quindi il progetto dedicato vale per tutto Clear-Math, non solo per l'archivio. Da verificare: quanti progetti gratuiti restano disponibili sull'account. Se si sceglie il progetto dedicato, cambiano anche i passi in sospeso della [Tappa 11](20-tappa-11-backend.md) ([audit](../audit/2026-12-17-supabase-collegamento-audit.md)).
+- Quota di esercizi per modello nel popolamento iniziale: da decidere guardando le misure della Tappa 20.

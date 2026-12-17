@@ -22,6 +22,9 @@ Ultima modifica: 2026-12-17
 | 11.1 | [Esercizi generati e controllati dal server](25-tappa-11-1-esercizi-dal-server.md) | ☐ |
 | 16 | [Centro ripasso legato al grado](26-tappa-16-ripasso-per-grado.md) | ☐ |
 | 17 | [Area insegnante: soluzioni e passaggi](27-tappa-17-area-insegnante.md) | ☐ |
-| 18 | [Archivio degli esercizi senza duplicati (procedimento da definire)](28-tappa-18-archivio-esercizi.md) | ☐ |
+| 18 | [Archivio degli esercizi senza duplicati](28-tappa-18-archivio-esercizi.md) | ☐ |
+| 19 | [Identità stabile degli esercizi](29-tappa-19-identita-esercizi.md) | ☐ |
+| 20 | [Monitoraggio della copertura didattica](30-tappa-20-copertura-didattica.md) | ☐ |
+| 21 | [Storico individuale e selezione degli esercizi](31-tappa-21-storico-e-selezione.md) | ☐ |
 
-**Ordine di lavoro** (aggiornato il 2026-12-17 con i ruoli studente/insegnante): Tappa 04 fino al Grado 5, poi pausa → 10 → 11 → 11.1 → 16 → 12 → 17 (grado pilota) → 13 → 14 → ripresa della Tappa 04 (Gradi 6-13, con la 05 e i passaggi della 17) → 15. La 18 (archivio degli esercizi) si colloca quando l'utente avrà definito il procedimento, probabilmente insieme o subito dopo la 11.1. Le tappe 06-09 si inseriscono dove servono (la 07 dopo la 14, quando il bundle è stabile).
+**Ordine di lavoro** (aggiornato il 2026-12-17 con l'archivio degli esercizi; ordine proposto da Claude, da confermare): Tappa 04 fino al Grado 5, poi pausa → 10 → 11 → 11.1 → 19 → 20 → 18 → 21 → 16 → 12 → 17 (grado pilota) → 13 → 14 → ripresa della Tappa 04 (Gradi 6-13, con la 05, i passaggi della 17 e i `params` della 19) → 15. Le tappe 19 e 20 sono prerequisiti dell'archivio (decisione dell'utente). Il popolamento dell'archivio procede grado per grado, quando ogni grado è consolidato. Le tappe 06-09 si inseriscono dove servono (la 07 dopo la 14, quando il bundle è stabile).

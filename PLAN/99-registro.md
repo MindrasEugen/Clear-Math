@@ -20,3 +20,4 @@ Ultima modifica: 2026-12-17
 - 2026-12-17 — Tappa 11, parte locale: server Express + Prisma 7 + Better Auth in `server/`, Postgres in Docker, ruoli ed età, conferma del genitore, progressi dal server, Supabase tolto dal frontend. 22 test del server; prova nel browser riuscita.
 - 2026-12-17 — Nuova Tappa 18: archivio degli esercizi senza duplicati (idea dell'utente, procedimento da definire).
 - 2026-12-17 — Tolta da Supabase la vecchia tabella `public.AAA1_user_progress` (vuota) e la sua funzione, con il via dell'utente; tolta la cartella `supabase/schema/`.
+- 2026-12-17 — Archivio degli esercizi: analisi con misure (546 combinazioni) e decisioni dell'utente. Nuove tappe 19 (identità stabile), 20 (copertura didattica), 21 (storico e selezione); Tappa 18 riscritta; `makeExercise` unico spostato dalla 15 alla 19; ADR 0013-0014.

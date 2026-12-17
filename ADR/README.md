@@ -18,6 +18,8 @@ Una decisione per file. Le decisioni 0001-0003 sono state scritte il 2026-11-15 
 | [0010](0010-passaggi-scritti-dai-generatori.md) | Passaggi delle soluzioni scritti dai generatori | 2026-12-17 | — |
 | [0011](0011-postgres-locale-in-docker.md) | Postgres locale in Docker per sviluppo e test, Supabase solo con `migrate deploy` | 2026-12-17 | — |
 | [0012](0012-regole-della-registrazione.md) | Regole della registrazione: ruolo ed età fissati, insegnanti maggiorenni, recupero password rimandato | 2026-12-17 | — |
+| [0013](0013-identita-degli-esercizi-a-tre-livelli.md) | Identità degli esercizi a tre livelli: modello, istanza, contenuto | 2026-12-17 | — |
+| [0014](0014-archivio-ibrido-degli-esercizi.md) | Archivio ibrido degli esercizi, storico minimo e monitoraggio della copertura | 2026-12-17 | — |
 
 ## Decisioni sostituite
 
