@@ -1,6 +1,6 @@
 # 0007 — Stile proprio al posto di Bootstrap
 
-**Stato:** proposta
+**Stato:** accettata (2026-12-17)
 **Data:** 2026-12-17
 **Commit:** —
 

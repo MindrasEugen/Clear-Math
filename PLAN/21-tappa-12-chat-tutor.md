@@ -3,7 +3,7 @@
 Ultima modifica: 2026-12-17
 
 ## Obiettivo
-Una chat che fa da tutor: accompagna lo studente verso la soluzione con domande e suggerimenti, e **non dà mai la risposta finale**. Solo per utenti autenticati.
+Per lo studente, una chat che fa da tutor: accompagna verso la soluzione con domande e suggerimenti, e **non dà mai la risposta finale**. Per l'insegnante, un assistente (preparare schede, spiegare un procedimento, idee per la lezione) che può parlare delle soluzioni. Solo per utenti autenticati; il ruolo lo decide il server ([ADR 0008](../ADR/0008-ruoli-studente-insegnante.md)).
 
 ## Attività
 - [ ] Backend: LangChain con `createAgent` e Mistral, modello scelto da variabile d'ambiente, chiave API solo nel `.env` del server
@@ -13,6 +13,7 @@ Una chat che fa da tutor: accompagna lo studente verso la soluzione con domande 
 - [ ] Contesto dell'esercizio passato al tutor (domanda, argomento, grado, risposta dello studente); la risposta attesa serve solo al controllo del punto successivo, non va nel prompt del modello
 - [ ] Controllo nel server prima di inviare la risposta allo studente: se il testo contiene il risultato finale dell'esercizio, il messaggio viene rigenerato o sostituito da un suggerimento
 - [ ] Linguaggio adatto all'età del grado scelto
+- [ ] Assistente per l'insegnante: istruzioni diverse, accesso a risposta e passaggi dell'esercizio, rotta `POST /api/teacher/chat` (403 per gli studenti)
 - [ ] Rotta `POST /api/chat` protetta dal middleware della [Tappa 11](20-tappa-11-backend.md): 401 senza login
 - [ ] Nessun dato personale nei messaggi verso Mistral (solo il testo della chat e l'esercizio; niente email o nome)
 - [ ] Tetto di utilizzo: struttura pronta con un valore provvisorio da variabile d'ambiente; i limiti veri si decidono più avanti

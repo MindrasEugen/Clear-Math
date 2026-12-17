@@ -15,3 +15,4 @@ Ultima modifica: 2026-12-17
 - 2026-12-17 — Nuova direzione: backend, chat tutor Mistral, stile proprio senza Bootstrap. Nuove tappe 10-15 e ADR 0005-0007 (proposte); Tappa 04 in pausa dopo il Grado 5.
 - 2026-12-17 — Grado 5 completato (varianti e accenti, 4 giri di Codex); Tappa 04 in pausa.
 - 2026-12-17 — Tappa 10 completata: validatore tollerante (virgola, unità facoltativa, "circa", spazi intorno ai simboli). PDF provato dall'utente: ok.
+- 2026-12-17 — Visione dell'utente: ruoli studente/insegnante, soluzioni solo sul server, Centro ripasso per grado. Nuove tappe 11.1, 16, 17 e ADR 0008-0010.

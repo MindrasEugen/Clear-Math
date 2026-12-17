@@ -1,6 +1,6 @@
 # 0005 — Backend Express in `server/` con Better Auth, come nello stack standard
 
-**Stato:** proposta
+**Stato:** accettata (2026-12-17)
 **Data:** 2026-12-17
 **Commit:** —
 
@@ -9,6 +9,7 @@ L'app nasce senza backend, con Supabase Auth chiamato dal browser ([ADR 0001](00
 
 ## Decisione
 - Backend Node + Express in una sottocartella `server/`, con Prisma 7 su Supabase Postgres (usato solo come database); il frontend resta dov'è.
+- Il progetto Supabase è condiviso con altre app: Clear-Math usa uno schema Postgres dedicato, `aaa1`, con tabelle `AAA1_clearmath_<Nome>` (anche quelle di Better Auth). Così `prisma migrate` vede solo le tabelle di Clear-Math e non può toccare quelle delle altre app.
 - Login con **Better Auth** (adapter Prisma, `emailAndPassword`, `trustedOrigins`, cors come nella dispensa 46). Il controllo degli accessi sta nel backend: 401 senza sessione, 403 se l'utente non ha il permesso.
 - I progressi nel cloud passano dal backend; il frontend non usa più `@supabase/supabase-js`.
 

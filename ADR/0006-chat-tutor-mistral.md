@@ -1,6 +1,6 @@
 # 0006 — Chat tutor con Mistral che non dà mai la risposta finale
 
-**Stato:** proposta
+**Stato:** accettata (2026-12-17)
 **Data:** 2026-12-17
 **Commit:** —
 
