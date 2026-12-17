@@ -21,7 +21,8 @@ export default function Header() {
     selectedGrade,
     exercises,
     studentData,
-    studentAnswers
+    studentAnswers,
+    syncStatus
   } = useAppContext();
   const { user, authLoading, signOut } = useAuthContext();
 
@@ -166,6 +167,15 @@ export default function Header() {
                 <span className="text-secondary" style={{ fontSize: '13px' }} title={user.email}>
                   {user.name} · {user.role === 'teacher' ? 'Insegnante' : 'Studente'}
                 </span>
+                {syncStatus === 'error' && (
+                  <span
+                    className="text-danger"
+                    style={{ fontSize: '13px' }}
+                    title="Il server non risponde: i progressi non vengono salvati. Si riprova da soli."
+                  >
+                    Progressi non salvati
+                  </span>
+                )}
                 <Button variant="outline-secondary" size="sm" onClick={handleSignOut}>
                   Esci
                 </Button>

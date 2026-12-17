@@ -1,12 +1,44 @@
 import React, { createContext, useState, useContext, useEffect, useRef } from 'react';
 import { getGradeTopics } from '../data/curriculum/index.js';
-import { DIFFICULTY, VIEWS } from '../data/constants.js';
+import { VIEWS } from '../data/constants.js';
 import { useAuthContext } from './AuthContext.jsx';
 import { toProgressPayload, fromProgressPayload } from '../utils/cloudProgressMapper.js';
+import {
+  GUEST_SCOPE,
+  userScope,
+  defaultSnapshot,
+  readSnapshot,
+  writeSnapshot,
+  removeSnapshot,
+  hasProgress,
+  withTodayReset
+} from '../utils/progressStorage.js';
 import { fetchProgress, saveProgress } from '../services/progressService.js';
+import { createProgressSync } from '../services/progressSync.js';
+import GuestTransferModal from '../components/GuestTransferModal.jsx';
 
 // Ritardo di debounce prima di salvare i progressi sul server dopo un cambiamento
 const CLOUD_SYNC_DEBOUNCE_MS = 1500;
+// Dopo un caricamento fallito si riprova da soli dopo questo tempo
+const CLOUD_SYNC_RETRY_MS = 15000;
+
+const todayString = () => new Date().toLocaleDateString('it-IT');
+
+/**
+ * Progressi (anche quelli del server o del browser) portati nella forma esatta dello stato:
+ * stessi campi, Set al posto degli array e contatori "di oggi" azzerati se il giorno è cambiato.
+ */
+function toAppState(snapshot) {
+  const state = fromProgressPayload(snapshot ?? defaultSnapshot());
+  return { ...state, progressStats: withTodayReset(state.progressStats, todayString()) };
+}
+
+/** Stessi progressi di toAppState, nel formato del server: serve a confrontarli. */
+function normalizeSnapshot(snapshot) {
+  return toProgressPayload(toAppState(snapshot));
+}
+
+const emptyStudentData = () => ({ name: '', date: todayString(), grade: '' });
 
 /**
  * Contesto principale dell'applicazione ClearMath
@@ -15,6 +47,7 @@ const CLOUD_SYNC_DEBOUNCE_MS = 1500;
  * - Argomenti selezionati
  * - Difficoltà globale e per argomento
  * - Schede esercizi generate
+ * - Progressi separati per ospite e per ogni account (vedi progressStorage.js e progressSync.js)
  */
 
 const AppContext = createContext();
@@ -23,214 +56,133 @@ const AppContext = createContext();
  * Provider del contesto
  */
 export function AppProvider({ children }) {
+  // All'avvio si parte sempre come ospite: se c'è una sessione, l'effetto più sotto
+  // passa ai progressi dell'account appena Better Auth la conferma.
+  const [initial] = useState(() => toAppState(readSnapshot(localStorage, GUEST_SCOPE)));
+
   // Vista corrente
   const [currentView, setCurrentView] = useState(VIEWS.DASHBOARD);
-  
+
   // Argomenti selezionati (Set per evitare duplicati)
-  const [selectedTopics, setSelectedTopics] = useState(() => {
-    const saved = localStorage.getItem('selectedTopics');
-    return saved ? new Set(JSON.parse(saved)) : new Set();
-  });
-  
-  // Grado selezionato (1-10)
-  const [selectedGrade, setSelectedGradeState] = useState(() => {
-    const saved = localStorage.getItem('selectedGrade');
-    return saved ? parseInt(saved, 10) : 1;
-  });
+  const [selectedTopics, setSelectedTopics] = useState(initial.selectedTopics);
+
+  // Grado selezionato (1-13)
+  const [selectedGrade, setSelectedGradeState] = useState(initial.selectedGrade);
 
   // Topics del grado corrente
   const currentGradeTopics = getGradeTopics(selectedGrade);
-  
 
-  
   // Difficoltà globale
-  const [globalDiff, setGlobalDiff] = useState(() => {
-    const saved = localStorage.getItem('globalDiff');
-    return saved || DIFFICULTY.LOW;
-  });
-  
-  // Difficoltà per ogni argomento
-  const [topicDiffs, setTopicDiffs] = useState(() => {
-    const saved = localStorage.getItem('topicDiffs');
-    if (saved) {
-      return JSON.parse(saved);
-    }
-    // Inizializza tutti a Basso
-    const initial = {};
-    currentGradeTopics.forEach(topic => {
-      initial[topic.id] = DIFFICULTY.LOW;
-    });
-    return initial;
-  });
-  
+  const [globalDiff, setGlobalDiff] = useState(initial.globalDiff);
+
+  // Difficoltà per ogni argomento (un argomento assente vale Basso)
+  const [topicDiffs, setTopicDiffs] = useState(initial.topicDiffs);
+
   // Esercizi generati per ogni argomento
   const [exercises, setExercises] = useState({});
-  
+
   // Dati studente per la scheda
-  const [studentData, setStudentData] = useState({
-    name: '',
-    date: new Date().toLocaleDateString('it-IT'),
-    grade: ''
-  });
+  const [studentData, setStudentData] = useState(emptyStudentData);
 
   // Risposte inserite dallo studente per ogni esercizio (chiave: exercise.id)
-  const [studentAnswers, setStudentAnswers] = useState(() => {
-    const saved = localStorage.getItem('studentAnswers');
-    return saved ? JSON.parse(saved) : {};
-  });
+  const [studentAnswers, setStudentAnswers] = useState(initial.studentAnswers);
 
   // ID degli esercizi gia conteggiati nelle statistiche di progresso
   // (evita di contare piu volte lo stesso esercizio se l'utente verifica di nuovo)
-  const [recordedExerciseIds, setRecordedExerciseIds] = useState(() => {
-    const saved = localStorage.getItem('recordedExerciseIds');
-    return saved ? new Set(JSON.parse(saved)) : new Set();
-  });
+  const [recordedExerciseIds, setRecordedExerciseIds] = useState(initial.recordedExerciseIds);
 
   // Statistiche di progresso cumulative e giornaliere
-  const [progressStats, setProgressStats] = useState(() => {
-    const today = new Date().toLocaleDateString('it-IT');
-    const saved = localStorage.getItem('progressStats');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed.lastActiveDate !== today) {
-        return { ...parsed, completedToday: 0, correctToday: 0, lastActiveDate: today };
-      }
-      return parsed;
-    }
-    return { totalCompleted: 0, totalCorrect: 0, completedToday: 0, correctToday: 0, lastActiveDate: today };
-  });
+  const [progressStats, setProgressStats] = useState(initial.progressStats);
 
-  // Salva stato in localStorage
-  useEffect(() => {
-    localStorage.setItem('selectedTopics', JSON.stringify(Array.from(selectedTopics)));
-  }, [selectedTopics]);
-  
-  useEffect(() => {
-    localStorage.setItem('globalDiff', globalDiff);
-  }, [globalDiff]);
-  
-  useEffect(() => {
-    localStorage.setItem('topicDiffs', JSON.stringify(topicDiffs));
-  }, [topicDiffs]);
+  /** Mette nello stato i progressi di un ambito (ospite, account o server). */
+  const applySnapshot = (snapshot) => {
+    const state = toAppState(snapshot);
+    setSelectedGradeState(state.selectedGrade);
+    setSelectedTopics(state.selectedTopics);
+    setGlobalDiff(state.globalDiff);
+    setTopicDiffs(state.topicDiffs);
+    setStudentAnswers(state.studentAnswers);
+    setRecordedExerciseIds(state.recordedExerciseIds);
+    setProgressStats(state.progressStats);
+  };
 
-
-  // Salva selectedGrade in localStorage
-  useEffect(() => {
-    localStorage.setItem('selectedGrade', selectedGrade.toString());
-  }, [selectedGrade]);
-
-  // Salva risposte studente in localStorage
-  useEffect(() => {
-    localStorage.setItem('studentAnswers', JSON.stringify(studentAnswers));
-  }, [studentAnswers]);
-
-  // Salva ID esercizi conteggiati in localStorage
-  useEffect(() => {
-    localStorage.setItem('recordedExerciseIds', JSON.stringify(Array.from(recordedExerciseIds)));
-  }, [recordedExerciseIds]);
-
-  // Salva statistiche di progresso in localStorage
-  useEffect(() => {
-    localStorage.setItem('progressStats', JSON.stringify(progressStats));
-  }, [progressStats]);
-
-  // --- Sincronizzazione opzionale dei progressi sul server (Better Auth, ADR 0005) ---
-  // Il login e' opzionale: senza utente autenticato tutto continua a funzionare
-  // solo con gli useEffect di localStorage sopra, invariati.
+  // --- Progressi separati per ospite e per account (ADR 0005, audit 2026-12-17 punto 7) ---
+  // scope dice di chi sono i progressi in memoria: 'guest' oppure 'user:<id>'.
+  // Il login è facoltativo: da ospite tutto resta solo nel browser.
   const { user, authLoading } = useAuthContext();
-  const hydratingRef = useRef(false);
-  const hydratedUserIdRef = useRef(null);
-  const skipNextSaveRef = useRef(false);
-  const saveTimeoutRef = useRef(null);
+  const [scope, setScope] = useState(GUEST_SCOPE);
+  const scopeRef = useRef(GUEST_SCOPE);
+  const [syncStatus, setSyncStatus] = useState('off');
+  const [transferAsked, setTransferAsked] = useState(false);
 
-  // Al login: se esiste gia' una riga cloud per l'utente, sovrascrive lo stato
-  // locale con quella (il cloud vince); altrimenti crea la riga cloud a partire
-  // dallo stato locale corrente, per non perdere il lavoro fatto da anonimo.
+  // Il sincronizzatore si crea una volta sola (i setter di React non cambiano mai)
+  const [sync] = useState(() => createProgressSync({
+    fetchProgress,
+    saveProgress,
+    applyServerState: applySnapshot,
+    askTransfer: () => setTransferAsked(true),
+    normalize: normalizeSnapshot,
+    onStatus: setSyncStatus,
+    debounceMs: CLOUD_SYNC_DEBOUNCE_MS,
+    retryMs: CLOUD_SYNC_RETRY_MS
+  }));
+
+  // Login, logout o cambio di account: si passa ai progressi del nuovo ambito.
   useEffect(() => {
-    if (authLoading || !user) return;
-    if (hydratedUserIdRef.current === user.id) return;
+    if (authLoading) return;
+    const nextScope = user ? userScope(user.id) : GUEST_SCOPE;
+    const prevScope = scopeRef.current;
+    if (nextScope === prevScope) return;
 
-    let cancelled = false;
-    hydratingRef.current = true;
+    scopeRef.current = nextScope;
+    // Al logout la copia locale dell'account si cancella: su un computer condiviso
+    // chi viene dopo non trova le risposte di chi c'era prima.
+    if (prevScope !== GUEST_SCOPE) removeSnapshot(localStorage, prevScope);
 
-    (async () => {
-      try {
-        const data = await fetchProgress();
+    setTransferAsked(false);
+    setScope(nextScope);
+    applySnapshot(readSnapshot(localStorage, nextScope));
+    setExercises({});
+    setStudentData(emptyStudentData());
 
-        if (cancelled) return;
-
-        if (data) {
-          const cloudState = fromProgressPayload(data);
-          const today = new Date().toLocaleDateString('it-IT');
-          const stats = cloudState.progressStats.lastActiveDate !== today
-            ? { ...cloudState.progressStats, completedToday: 0, correctToday: 0, lastActiveDate: today }
-            : cloudState.progressStats;
-
-          skipNextSaveRef.current = true;
-          setSelectedGradeState(cloudState.selectedGrade);
-          setSelectedTopics(cloudState.selectedTopics);
-          setGlobalDiff(cloudState.globalDiff);
-          setTopicDiffs(cloudState.topicDiffs);
-          setStudentAnswers(cloudState.studentAnswers);
-          setRecordedExerciseIds(cloudState.recordedExerciseIds);
-          setProgressStats(stats);
-        } else {
-          await saveProgress(toProgressPayload({
-            selectedGrade,
-            selectedTopics,
-            globalDiff,
-            topicDiffs,
-            studentAnswers,
-            recordedExerciseIds,
-            progressStats
-          }));
-        }
-      } catch (err) {
-        console.error('Errore nella sincronizzazione cloud:', err);
-      } finally {
-        if (!cancelled) {
-          hydratedUserIdRef.current = user.id;
-          hydratingRef.current = false;
-        }
-      }
-    })();
-
-    return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, authLoading]);
-
-  // Al logout, permette una nuova idratazione a un successivo login
-  useEffect(() => {
-    if (!user) hydratedUserIdRef.current = null;
-  }, [user]);
-
-  // Salvataggio cloud debounced a ogni cambiamento rilevante dello stato,
-  // solo se un utente e' autenticato. "Ultimo salvataggio vince" tra dispositivi:
-  // nessun merge, scelta adeguata per un'app personale usata da un device alla volta.
-  useEffect(() => {
-    if (authLoading || !user) return;
-    if (skipNextSaveRef.current) {
-      skipNextSaveRef.current = false;
-      return;
+    if (user) {
+      sync.start(user.id, { guestHasProgress: hasProgress(readSnapshot(localStorage, GUEST_SCOPE)) });
+    } else {
+      sync.stop();
     }
+  }, [user, authLoading, sync]);
 
-    if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
-    saveTimeoutRef.current = setTimeout(() => {
-      saveProgress(toProgressPayload({
-        selectedGrade,
-        selectedTopics,
-        globalDiff,
-        topicDiffs,
-        studentAnswers,
-        recordedExerciseIds,
-        progressStats
-      })).catch((err) => {
-        console.error('Errore nel salvataggio dei progressi sul server:', err);
-      });
-    }, CLOUD_SYNC_DEBOUNCE_MS);
+  // A ogni cambiamento: copia nel browser (nell'ambito giusto) e, per un account,
+  // salvataggio sul server. Il sincronizzatore salva solo quando il caricamento è finito.
+  useEffect(() => {
+    const payload = toProgressPayload({
+      selectedGrade,
+      selectedTopics,
+      globalDiff,
+      topicDiffs,
+      studentAnswers,
+      recordedExerciseIds,
+      progressStats
+    });
+    writeSnapshot(localStorage, scope, payload);
+    if (scope !== GUEST_SCOPE) sync.requestSave(payload);
+  }, [scope, sync, selectedGrade, selectedTopics, globalDiff, topicDiffs, studentAnswers, recordedExerciseIds, progressStats]);
 
-    return () => clearTimeout(saveTimeoutRef.current);
-  }, [user, authLoading, selectedGrade, selectedTopics, globalDiff, topicDiffs, studentAnswers, recordedExerciseIds, progressStats]);
+  // Risposta alla domanda: "portare i progressi fatti senza account in questo account?"
+  const acceptGuestTransfer = () => {
+    const guest = readSnapshot(localStorage, GUEST_SCOPE);
+    const payload = normalizeSnapshot(guest);
+    applySnapshot(guest);
+    // Spostati, non copiati: un altro account non se li vede proporre di nuovo
+    removeSnapshot(localStorage, GUEST_SCOPE);
+    setTransferAsked(false);
+    sync.resolveTransfer(payload);
+  };
+
+  const declineGuestTransfer = () => {
+    setTransferAsked(false);
+    sync.resolveTransfer();
+  };
 
   // Numero totale di esercizi
   const totalExercises = Object.values(exercises).reduce(
@@ -395,6 +347,8 @@ export function AppProvider({ children }) {
     studentData,
     studentAnswers,
     progressStats,
+    // 'off' (ospite), 'loading', 'asking', 'error' (server non raggiungibile), 'ready'
+    syncStatus,
 
     // Dati derivati
     totalExercises,
@@ -421,6 +375,11 @@ export function AppProvider({ children }) {
   return (
     <AppContext.Provider value={value}>
       {children}
+      <GuestTransferModal
+        show={transferAsked}
+        onAccept={acceptGuestTransfer}
+        onDecline={declineGuestTransfer}
+      />
     </AppContext.Provider>
   );
 }

@@ -1,6 +1,6 @@
 # Decisioni architetturali (ADR)
 
-Ultima modifica: 2026-12-17
+Ultima modifica: 2026-12-18
 
 Una decisione per file. Le decisioni 0001-0003 sono state scritte il 2026-11-15 ricostruendo scelte già prese prima che la cartella esistesse.
 
@@ -21,6 +21,7 @@ Una decisione per file. Le decisioni 0001-0003 sono state scritte il 2026-11-15 
 | [0013](0013-identita-degli-esercizi-a-tre-livelli.md) | Identità degli esercizi a tre livelli: modello, istanza, contenuto | 2026-12-17 | — |
 | [0014](0014-archivio-ibrido-degli-esercizi.md) | Archivio ibrido degli esercizi, storico minimo e monitoraggio della copertura | 2026-12-17 | — |
 | [0015](0015-seme-dell-archivio-da-ai-esterne-verificato.md) | Seme dell'archivio da AI esterne, verificato da Claude prima del salvataggio | 2026-12-17 | — |
+| [0016](0016-progressi-separati-per-ospite-e-account.md) | Progressi separati per ospite e account, salvataggio sul server solo dopo il caricamento | 2026-12-18 | — |
 
 ## Decisioni sostituite
 
