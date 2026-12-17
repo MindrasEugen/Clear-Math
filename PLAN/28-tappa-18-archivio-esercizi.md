@@ -13,7 +13,7 @@ Prerequisiti: [Tappa 19](29-tappa-19-identita-esercizi.md) (identità stabile), 
 - [ ] Stessa istanza con testo corretto (`contentHash` diverso): si aggiorna il contenuto, l'identità resta
 - [ ] Esercizio errato o variante cambiata (`templateVersion` nuova): le righe vecchie diventano "ritirate", mai cancellate (lo storico le cita)
 - [ ] Crescita con l'uso: gli esercizi serviti agli studenti entrano nell'archivio
-- [ ] Popolamento iniziale **bilanciato per copertura didattica**, un grado alla volta e solo dopo il suo consolidamento: rappresentanza di ogni famiglia, modello e difficoltà (quota per modello da decidere), a lotti che si possono riprendere dopo un'interruzione, con limite di tentativi per non girare a vuoto
+- [ ] Popolamento iniziale con gli esercizi delle AI esterne verificati nella [Tappa 22](32-tappa-22-esercizi-esterni.md) ([ADR 0015](../ADR/0015-seme-dell-archivio-da-ai-esterne-verificato.md)), **bilanciato per copertura didattica**, un grado alla volta e solo dopo il suo consolidamento: rappresentanza di ogni famiglia, modello e difficoltà (quota per modello da decidere), a lotti che si possono riprendere dopo un'interruzione, con limite di tentativi per non girare a vuoto
 - [ ] Solo il server scrive e legge l'archivio; RLS attiva senza policy; soluzioni mai inviate agli studenti ([ADR 0009](../ADR/0009-esercizi-generati-e-controllati-dal-server.md))
 
 ## Come verificare

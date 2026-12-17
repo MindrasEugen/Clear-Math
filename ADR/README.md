@@ -20,6 +20,7 @@ Una decisione per file. Le decisioni 0001-0003 sono state scritte il 2026-11-15 
 | [0012](0012-regole-della-registrazione.md) | Regole della registrazione: ruolo ed età fissati, insegnanti maggiorenni, recupero password rimandato | 2026-12-17 | — |
 | [0013](0013-identita-degli-esercizi-a-tre-livelli.md) | Identità degli esercizi a tre livelli: modello, istanza, contenuto | 2026-12-17 | — |
 | [0014](0014-archivio-ibrido-degli-esercizi.md) | Archivio ibrido degli esercizi, storico minimo e monitoraggio della copertura | 2026-12-17 | — |
+| [0015](0015-seme-dell-archivio-da-ai-esterne-verificato.md) | Seme dell'archivio da AI esterne, verificato da Claude prima del salvataggio | 2026-12-17 | — |
 
 ## Decisioni sostituite
 

@@ -26,5 +26,13 @@ Ultima modifica: 2026-12-17
 | 19 | [Identità stabile degli esercizi](29-tappa-19-identita-esercizi.md) | ☐ |
 | 20 | [Monitoraggio della copertura didattica](30-tappa-20-copertura-didattica.md) | ☐ |
 | 21 | [Storico individuale e selezione degli esercizi](31-tappa-21-storico-e-selezione.md) | ☐ |
+| 22 | [Esercizi esterni (AI) verificati per il seme dell'archivio](32-tappa-22-esercizi-esterni.md) | ☐ |
 
-**Ordine di lavoro** (aggiornato il 2026-12-17 con l'archivio degli esercizi; ordine proposto da Claude, da confermare): Tappa 04 fino al Grado 5, poi pausa → 10 → 11 → 11.1 → 19 → 20 → 18 → 21 → 16 → 12 → 17 (grado pilota) → 13 → 14 → ripresa della Tappa 04 (Gradi 6-13, con la 05, i passaggi della 17 e i `params` della 19) → 15. Le tappe 19 e 20 sono prerequisiti dell'archivio (decisione dell'utente). Il popolamento dell'archivio procede grado per grado, quando ogni grado è consolidato. Le tappe 06-09 si inseriscono dove servono (la 07 dopo la 14, quando il bundle è stabile).
+**Ordine di lavoro** (aggiornato il 2026-12-17, quattro fasi approvate dall'utente; motivazioni nel [report](../audit/2026-12-17-stato-e-sviluppo-futuro-audit.md)). Già fatto: Tappa 04 fino al Grado 5, Tappa 10, parte locale della 11.
+
+1. **Fondamenta sicure:** 11 → 11.1 → 19. Le soluzioni escono davvero dal browser; ogni esercizio ha un'identità stabile.
+2. **Qualità degli esercizi:** 20 → ripresa della 04 con la 05 (Gradi 6-13, con i `params` della 19) → 18 → 22 → 21. Prima si misura, poi si arricchiscono i generatori grado per grado, poi l'archivio si popola (anche con gli esercizi esterni verificati) e arriva lo storico. La verifica dei lotti di esercizi esterni (22) può partire in qualunque momento: i lotti approvati restano come file finché la tabella dell'archivio non esiste.
+3. **Esperienza:** 16 → 13 → 14. Il design arriva quando le funzioni sono stabili.
+4. **AI e insegnanti:** 12 → 17. Si appoggiano a id stabili, passaggi e archivio.
+
+Poi la 15. Le tappe 06-09 si inseriscono dove servono (la 07 dopo la 14, quando il bundle è stabile).

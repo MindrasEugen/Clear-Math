@@ -1,0 +1,32 @@
+# Tappa 22 — Esercizi esterni (AI) verificati per il seme dell'archivio
+
+Ultima modifica: 2026-12-17
+
+## Obiettivo
+Il seme dell'archivio ([Tappa 18](28-tappa-18-archivio-esercizi.md)) arriva da esercizi **scritti da AI esterne**, non dai generatori (decisione dell'utente, 2026-12-17). L'utente li fa generare e li passa a Claude a lotti; Claude li verifica uno per uno; si salvano solo dopo un **okay completo** sul lotto. Così l'archivio porta anche forme di domanda che i generatori non sanno produrre. Vedi [ADR 0015](../ADR/0015-seme-dell-archivio-da-ai-esterne-verificato.md).
+
+## Attività
+- [ ] Formato di consegna dei lotti (JSON), da concordare prima della prima generazione. Proposta: per ogni esercizio grado, argomento (`topicId` del curriculum), difficoltà, tipo (aperta / scelta multipla), domanda, opzioni, risposta, passaggi ([ADR 0010](../ADR/0010-passaggi-scritti-dai-generatori.md)), famiglia di ragionamento (dall'elenco della [Tappa 19](29-tappa-19-identita-esercizi.md))
+- [ ] Prompt per le AI esterne, scritto da Claude, con il formato, il programma del grado e le regole (italiano con accenti, numeri con la virgola, nessuna risposta dentro la domanda, esercizi originali e non copiati da libri)
+- [ ] Controlli automatici su ogni lotto (script, non salvano nulla): formato (Zod), argomento e difficoltà esistenti, accenti e caratteri corrotti, risposta accettata dal validatore ([Tappa 10](19-tappa-10-validatore.md)), risposta non contenuta nella domanda, doppioni dentro il lotto, con l'archivio e con i generatori
+- [ ] Verifica matematica di Claude su **ogni** esercizio: risposta ricalcolata (con codice quando possibile), passaggi coerenti, adatto al grado e alla difficoltà dichiarati, famiglia corretta
+- [ ] Report di verifica per lotto: esercizi approvati, da correggere (con il motivo), scartati. Okay completo = nessun esercizio da correggere nel lotto
+- [ ] Lotti approvati conservati come file nel repository (cronologia in git) finché la tabella dell'archivio non esiste; poi importati con origine "esterna"
+- [ ] Identità degli esercizi esterni: id stabile assegnato all'importazione (non hanno `params` dei generatori), `contentHash` come per gli altri ([ADR 0013](../ADR/0013-identita-degli-esercizi-a-tre-livelli.md)); doppioni riconosciuti con il testo normalizzato prima dell'importazione
+
+## Come verificare
+- Un lotto di prova (10-20 esercizi) passa per tutti i controlli; un errore inserito apposta (risposta sbagliata, doppione, accento mancante) viene trovato.
+- Nessun esercizio entra nell'archivio senza il report di verifica e l'okay dell'utente.
+- Importare due volte lo stesso lotto non crea doppioni.
+
+## Esito
+Da fare.
+
+## Decisioni prese
+- Seme da AI esterne, verifica di Claude, salvataggio solo dopo l'okay completo (utente, 2026-12-17).
+- La verifica è su ogni esercizio, non a campione.
+
+## Problemi aperti
+- Formato e prompt da concordare con l'utente prima della prima generazione.
+- Quali AI esterne: non cambia la procedura, ma va annotato nel lotto (origine) per sapere da dove viene ogni esercizio.
+- Esercizi copiati da libri o siti: un'AI può riprodurli. La regola "esercizi originali" va nel prompt; Claude segnala testi che sembrano noti, ma non può garantirlo.
