@@ -6,4 +6,4 @@ Ultima modifica: 2026-12-17
 
 **Cosa serve dall'utente:**
 1. Via libera per partire.
-2. Scelta sulle dipendenze vulnerabili ([Tappa 06](15-tappa-06-pulizia.md)): aggiornarle subito, prima del Grado 5 (consigliato almeno `react-router-dom`, che è un aggiornamento minimo), oppure lasciarle all'ordine delle tappe.
+2. Una prova a mano: scaricare un PDF dall'app e aprirlo, per confermare l'aggiornamento di jsPDF ([Tappa 06](15-tappa-06-pulizia.md)).

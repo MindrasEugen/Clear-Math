@@ -19,4 +19,4 @@ Ultima modifica: 2026-12-17
 | `pnpm lint` | 0 errori, 7 avvisi (`react-refresh/only-export-components`) |
 | `pnpm build` | ok, ma un blocco JS da 1,27 MB (sopra il limite consigliato di 500 kB) |
 | Testi senza accenti | Gradi 1-4 a posto; 71 righe nei Gradi 5-13 e 64 nel curriculum |
-| `pnpm audit --prod` | 38 vulnerabilità note (2 critiche, 10 alte), quasi tutte da jsPDF 2.5 |
+| `pnpm audit --prod` | 4 avvisi (1 alto) su `react-router`, si chiudono solo con la versione 7; jsPDF aggiornato il 2026-12-17 |
