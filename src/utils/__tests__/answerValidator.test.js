@@ -271,6 +271,25 @@ describe('answerValidator.js', () => {
       });
     });
 
+    describe('Ordine delle soluzioni', () => {
+      const exercise = { answer: { value: 'x = ±1, x = ±5' } };
+
+      it('accetta le soluzioni in ordine diverso anche senza spazi', () => {
+        expect(isAnswerCorrect('x = ±5, x = ±1', exercise)).toBe(true);
+        expect(isAnswerCorrect('x=±5,x=±1', exercise)).toBe(true);
+      });
+
+      it('rifiuta soluzioni mancanti o ripetute', () => {
+        expect(isAnswerCorrect('x = ±1', exercise)).toBe(false);
+        expect(isAnswerCorrect('x = ±1, x = ±5, x = ±5', exercise)).toBe(false);
+      });
+
+      it('mantiene ordinati gli elenchi che non sono soluzioni', () => {
+        expect(isAnswerCorrect('10, 9, 8', { answer: { value: '8, 9, 10' } })).toBe(false);
+        expect(isAnswerCorrect('x1*x2=6, x1+x2=5', { answer: { value: 'x1+x2=5, x1*x2=6' } })).toBe(false);
+      });
+    });
+
     describe('Normalizzazione - accenti e apostrofi', () => {
       it('accetta la risposta con o senza accenti, in tutte e due le direzioni', () => {
         expect(isAnswerCorrect('4 decine e 3 unità', { answer: { value: '4 decine e 3 unita' } })).toBe(true);

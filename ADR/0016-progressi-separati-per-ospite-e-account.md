@@ -2,7 +2,7 @@
 
 **Stato:** accettata
 **Data:** 2026-12-18
-**Commit:** —
+**Commit:** `d7f0cef`
 
 ## Contesto
 La rilettura tecnica esterna ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md), punto 7) ha trovato che i progressi non erano separati tra account. `AppContext.jsx` usava le stesse chiavi del browser per l'ospite e per tutti gli account: se l'utente B, senza progressi sul server, entrava dopo l'utente A sullo stesso browser, riceveva i progressi di A e li salvava come suoi. Inoltre il segnale "sto caricando dal server" (`hydratingRef`) non veniva mai letto: con il server lento, il salvataggio automatico poteva sovrascrivere i dati del server con quelli del browser. Clear-Math è pensato anche per computer condivisi (famiglia, scuola) e per bambini. Tappa: [PLAN/20-tappa-11-backend.md](../PLAN/20-tappa-11-backend.md). Precisa [ADR 0002](0002-progressi-locali-e-sync-cloud.md) e [ADR 0005](0005-backend-express-better-auth.md).

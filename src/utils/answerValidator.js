@@ -86,6 +86,19 @@ function matchesOptionalUnit(actual, expected) {
   return match !== null && actual === match[1];
 }
 
+/** Confronta gli elenchi di soluzioni come insiemi con ripetizioni. */
+function matchesSolutions(actual, expected) {
+  const expectedParts = expected.split(',').map(part => normalize(part));
+  if (expectedParts.length < 2 || !expectedParts.every(part => /^[a-z]=[^=,\s]+$/.test(part))) {
+    return false;
+  }
+  const actualParts = actual.split(',').map(part => normalize(part));
+  if (actualParts.length !== expectedParts.length) return false;
+  actualParts.sort();
+  expectedParts.sort();
+  return actualParts.every((part, index) => part === expectedParts[index]);
+}
+
 /**
  * Verifica se la risposta inserita dallo studente corrisponde alla risposta attesa
  * dell'esercizio. Il confronto è normalizzato e tollera la virgola decimale,
@@ -104,7 +117,9 @@ export function isAnswerCorrect(userAnswer, exercise) {
   }
   const expected = normalize(exercise.answer.value);
   const interpretations = [normalize(userAnswer), normalize(userAnswer, true)];
-  return interpretations.some((actual) => actual === expected || matchesOptionalUnit(actual, expected));
+  return interpretations.some((actual) => actual === expected
+    || matchesOptionalUnit(actual, expected)
+    || matchesSolutions(actual, expected));
 }
 
 export default { isAnswerCorrect };

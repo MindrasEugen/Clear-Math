@@ -8,7 +8,7 @@
  * - Forme geometriche semplici (cerchio, quadrato, rettangolo, triangolo)
  */
 
-import { randomInt, randomChoice } from '../../random.js';
+import { randomInt, randomChoice, shuffleArray } from '../../random.js';
 import { DIFFICULTY } from '../../../data/constants.js';
 
 // ============================================================================
@@ -33,7 +33,39 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
     { pair: ['davanti', 'dietro'], symbol: '↦' }
   ];
 
-  const objects = ['palla', 'libro', 'matita', 'scatola', 'bambino', 'cane', 'sedia', 'tavolo'];
+  const objects = [
+    { name: 'palla', article: 'la' },
+    { name: 'libro', article: 'il' },
+    { name: 'matita', article: 'la' },
+    { name: 'scatola', article: 'la' },
+    { name: 'bambino', article: 'il' },
+    { name: 'cane', article: 'il' },
+    { name: 'sedia', article: 'la' },
+    { name: 'tavolo', article: 'il' }
+  ];
+
+  // La preposizione dipende sia dalla posizione sia dall'articolo dell'oggetto.
+  const describePosition = (position, object, blank = false) => {
+    const word = blank ? '___' : position;
+    const feminine = object.article === 'la';
+    if (position === 'destra' || position === 'sinistra') {
+      return `a ${word} ${feminine ? 'della' : 'del'} ${object.name}`;
+    }
+    if (position === 'fuori') {
+      return `${word} ${feminine ? 'dalla' : 'dal'} ${object.name}`;
+    }
+    if (position === 'davanti') {
+      return `${word} ${feminine ? 'alla' : 'al'} ${object.name}`;
+    }
+    return `${word} ${object.article} ${object.name}`;
+  };
+  const subject = object => `${object.article} ${object.name}`;
+  const subjectAtStart = object => `${object.article[0].toUpperCase()}${object.article.slice(1)} ${object.name}`;
+  const rispetto = object => `${object.article === 'la' ? 'alla' : 'al'} ${object.name}`;
+  const table = objects.find(object => object.name === 'tavolo');
+  const box = objects.find(object => object.name === 'scatola');
+  const smallObjects = objects.filter(object => ['palla', 'libro', 'matita'].includes(object.name));
+  const nonContainerRelations = relations.filter(relation => !relation.pair.includes('dentro'));
 
   for (let i = 0; i < count; i++) {
     let question, answer, hints, options;
@@ -41,20 +73,22 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Identificazione singola
       const variant = randomChoice(['diretto', 'multipla', 'vero_falso']);
-      const rel = randomChoice(relations);
-      const obj1 = randomChoice(objects);
-      const obj2 = randomChoice(objects.filter(o => o !== obj1));
+      const rel = randomChoice(variant === 'diretto' ? nonContainerRelations : relations);
+      const isContainer = rel.pair.includes('dentro');
+      const obj1 = randomChoice(isContainer ? smallObjects : objects);
+      const obj2 = isContainer ? box : randomChoice(objects.filter(o => o !== obj1));
       const position = randomChoice(rel.pair);
 
       switch (variant) {
         case 'diretto': {
-          question = `Dove si trova la ${obj1} rispetto alla ${obj2}? <br /> La ${obj1} è <b>___</b> la ${obj2}.`;
+          const opposite = rel.pair.find(p => p !== position);
+          question = `${subjectAtStart(obj2)} è ${describePosition(opposite, obj1)}. Allora ${subject(obj1)} è ${describePosition(position, obj2, true)}.`;
           answer = position;
           hints = [`Pensa alle posizioni relative: ${rel.pair.join(' o ')}`];
           break;
         }
         case 'multipla': {
-          question = `La ${obj1} è ${position} la ${obj2}. Quale parola descrive questa posizione?`;
+          question = `${subjectAtStart(obj1)} è ${describePosition(position, obj2)}. Quale parola descrive questa posizione?`;
           answer = position;
           options = rel.pair.map(p => ({ id: p, label: p, correct: p === position }));
           hints = [`Scegli tra: ${rel.pair.join(' o ')}`];
@@ -64,7 +98,7 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
           const isTrue = randomInt(0, 1) === 0;
           const opposite = rel.pair.find(p => p !== position);
           const claimed = isTrue ? position : opposite;
-          question = `La ${obj1} è ${position} la ${obj2}. È vero che la ${obj1} è ${claimed} la ${obj2}?`;
+          question = `${subjectAtStart(obj1)} è ${describePosition(position, obj2)}. È vero che ${subject(obj1)} è ${describePosition(claimed, obj2)}?`;
           answer = isTrue ? 'vero' : 'falso';
           options = [
             { id: 'vero', label: 'vero', correct: isTrue },
@@ -78,20 +112,22 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
     } else if (difficulty === DIFFICULTY.MID) {
       // Livello MID: Descrizione di scene e relazione inversa
       const variant = randomChoice(['diretto', 'inverso']);
-      const rel = randomChoice(relations);
-      const obj = randomChoice(objects);
+      const rel = randomChoice(variant === 'inverso' ? nonContainerRelations : relations);
+      const isContainer = rel.pair.includes('dentro');
+      const reference = isContainer ? box : table;
+      const obj = randomChoice(isContainer ? smallObjects : objects.filter(o => o !== table));
       const position = randomChoice(rel.pair);
 
       switch (variant) {
         case 'diretto': {
-          question = `Se la ${obj} è ${position} il tavolo, dove si trova rispetto al tavolo?`;
+          question = `Se ${subject(obj)} è ${describePosition(position, reference)}, dove si trova rispetto ${rispetto(reference)}?`;
           answer = position;
           hints = [`La posizione relativa è ${rel.pair.join(' o ')}`];
           break;
         }
         case 'inverso': {
           const opposite = rel.pair.find(p => p !== position);
-          question = `Se la ${obj} è ${position} il tavolo, il tavolo è ___ la ${obj}.`;
+          question = `Se ${subject(obj)} è ${describePosition(position, table)}, il tavolo è ${describePosition(opposite, obj, true)}.`;
           answer = opposite;
           hints = [`Se A è ${position} B, allora B è ${opposite} A`];
           break;
@@ -101,7 +137,7 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
     } else {
       // Livello HIGH: Catena di due relazioni della stessa coppia (transitiva)
       const variant = randomChoice(['catena_transitiva', 'catena_vero_falso']);
-      const rel = randomChoice(relations);
+      const rel = randomChoice(nonContainerRelations);
       const obj1 = randomChoice(objects);
       const obj2 = randomChoice(objects.filter(o => o !== obj1));
       const obj3 = randomChoice(objects.filter(o => o !== obj1 && o !== obj2));
@@ -110,7 +146,7 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
 
       switch (variant) {
         case 'catena_transitiva': {
-          question = `La ${obj1} è ${direction} la ${obj2}. La ${obj2} è ${direction} la ${obj3}. Dove si trova la ${obj1} rispetto alla ${obj3}?`;
+          question = `${subjectAtStart(obj1)} è ${describePosition(direction, obj2)}. ${subjectAtStart(obj2)} è ${describePosition(direction, obj3)}. Dove si trova ${subject(obj1)} rispetto ${rispetto(obj3)}?`;
           answer = direction;
           hints = [`Se la stessa relazione si ripete due volte nella stessa direzione, vale anche tra il primo e il terzo oggetto`];
           break;
@@ -118,7 +154,7 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
         case 'catena_vero_falso': {
           const isTrue = randomInt(0, 1) === 0;
           const claimed = isTrue ? direction : opposite;
-          question = `La ${obj1} è ${direction} la ${obj2}. La ${obj2} è ${direction} la ${obj3}. È vero che la ${obj1} è ${claimed} la ${obj3}?`;
+          question = `${subjectAtStart(obj1)} è ${describePosition(direction, obj2)}. ${subjectAtStart(obj2)} è ${describePosition(direction, obj3)}. È vero che ${subject(obj1)} è ${describePosition(claimed, obj3)}?`;
           answer = isTrue ? 'vero' : 'falso';
           options = [
             { id: 'vero', label: 'vero', correct: isTrue },
@@ -299,10 +335,10 @@ export function generateFormeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
   const exercises = [];
 
   const shapes = [
-    { id: 'cerchio', name: 'cerchio', sides: 0, description: 'Rotondo, senza angoli' },
-    { id: 'quadrato', name: 'quadrato', sides: 4, description: '4 lati uguali, 4 angoli retti' },
-    { id: 'rettangolo', name: 'rettangolo', sides: 4, description: '4 lati, 4 angoli retti, lati opposti uguali' },
-    { id: 'triangolo', name: 'triangolo', sides: 3, description: '3 lati, 3 angoli' }
+    { id: 'cerchio', name: 'cerchio', sides: 0, description: 'Rotondo, senza angoli', clue: '0 lati ed è rotonda' },
+    { id: 'quadrato', name: 'quadrato', sides: 4, description: '4 lati uguali, 4 angoli retti', clue: '4 lati tutti uguali e 4 angoli retti' },
+    { id: 'rettangolo', name: 'rettangolo', sides: 4, description: '4 lati, due lunghi e due corti, 4 angoli retti', clue: '4 lati, due lunghi e due corti, e 4 angoli retti' },
+    { id: 'triangolo', name: 'triangolo', sides: 3, description: '3 lati, 3 angoli', clue: '3 lati' }
   ];
 
   const colors = ['rosso', 'blu', 'verde', 'giallo', 'arancione', 'viola'];
@@ -335,15 +371,15 @@ export function generateFormeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
       const shape = randomChoice(shapes);
       const allShapes = [...shapes];
 
-      question = `Quale forma ha ${shape.sides} lati?`;
+      question = `Quale forma ha ${shape.clue}?`;
       answer = shape.name;
 
-      options = allShapes.map(s => ({
+      options = shuffleArray(allShapes.map(s => ({
         id: s.id,
         label: s.name,
         correct: s.id === shape.id
-      }));
-      hints = [`Conta i lati di ogni forma`];
+      })));
+      hints = [`Osserva i lati e le altre caratteristiche di ogni forma`];
 
     } else {
       // Livello HIGH: Classificazione e verifica
@@ -353,9 +389,9 @@ export function generateFormeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
       switch (variant) {
         case 'colore_lati': {
           const color = randomChoice(colors);
-          question = `Hai una forma ${color} con ${shape.sides} lati. Che forma è?`;
+          question = `Hai una forma di colore ${color} che ha ${shape.clue}. Che forma è?`;
           answer = shape.name;
-          hints = [`Il colore non è rilevante, conta i lati`];
+          hints = [`Il colore non è rilevante, osserva le caratteristiche della forma`];
           break;
         }
         case 'vero_falso': {
@@ -363,13 +399,13 @@ export function generateFormeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
           const claimedShape = isTrue
             ? shape
             : randomChoice(shapes.filter(s => s.id !== shape.id && s.sides !== shape.sides));
-          question = `Una forma ha ${shape.sides} lati. È vero che si tratta di un ${claimedShape.name}?`;
+          question = `Una forma ha ${shape.clue}. È vero che si tratta di un ${claimedShape.name}?`;
           answer = isTrue ? 'vero' : 'falso';
           options = [
             { id: 'vero', label: 'vero', correct: isTrue },
             { id: 'falso', label: 'falso', correct: !isTrue }
           ];
-          hints = [`Confronta il numero di lati indicato con quello della forma proposta`];
+          hints = [`Confronta le caratteristiche indicate con quelle della forma proposta`];
           break;
         }
       }

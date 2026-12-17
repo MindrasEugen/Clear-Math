@@ -65,7 +65,8 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
           // Contare quantità di oggetti
           const numItems = randomInt(3, 10);
           const objects = randomChoice(['mele', 'palle', 'matite', 'libri', 'bambini']);
-          question = `Quante ${objects} ci sono? <img src="data:image/svg+xml;base64,${generateObjectSvg(numItems, objects)}" alt="${numItems} ${objects}" style="max-width: 200px; max-height: 100px;" />`;
+          const interrogative = ['libri', 'bambini'].includes(objects) ? 'Quanti' : 'Quante';
+          question = `${interrogative} ${objects} ci sono? <img src="data:image/svg+xml;base64,${generateObjectSvg(numItems, objects)}" alt="${numItems} ${objects}" style="max-width: 200px; max-height: 100px;" />`;
           answer = numItems.toString();
           hints = [
             `Conta una ${objects} alla volta`,
@@ -133,7 +134,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
           const startSeq = randomInt(1, 15);
           const seqItems = randomInt(3, 5);
           const fullSequence = Array.from({ length: seqItems }, (_, j) => startSeq + j);
-          question = `Completa: ${startSeq}, ___`;
+          question = `Conta da ${startSeq} fino a ${startSeq + seqItems - 1}: ${startSeq}, ___`;
           answer = fullSequence.join(', ');
           hints = [
             `Aggiungi 1 al numero precedente per ogni passaggio`,
@@ -406,7 +407,7 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
               case '<': otherNum = num1 + randomInt(1, 5); break;
               case '=': otherNum = num1; break;
             }
-            answer = 'true';
+            answer = 'vero';
           } else {
             // Crea un'affermazione falsa
             switch (comparison) {
@@ -414,13 +415,13 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
               case '<': otherNum = num1 - randomInt(1, 5); break;
               case '=': otherNum = num1 + randomInt(1, 5); break;
             }
-            answer = 'false';
+            answer = 'falso';
           }
           
           question = `È vero che ${num1} ${comparison} ${otherNum}?`;
           options = [
-            { id: 'vero', label: 'vero', correct: answer === 'true' },
-            { id: 'falso', label: 'falso', correct: answer === 'false' }
+            { id: 'vero', label: 'vero', correct: answer === 'vero' },
+            { id: 'falso', label: 'falso', correct: answer === 'falso' }
           ];
           hints = [`Verifica se la relazione ${num1} ${comparison} ${otherNum} è corretta`];
           break;
@@ -548,7 +549,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             const correctAnswer = randomInt(0, 1) === 0;
             const z = correctAnswer ? sum : sum + randomInt(1, 3);
             question = `È vero che ${num1} + ${num2} = ${z}?`;
-            answer = correctAnswer.toString();
+            answer = correctAnswer ? 'vero' : 'falso';
             options = [
               { id: 'vero', label: 'vero', correct: correctAnswer },
               { id: 'falso', label: 'falso', correct: !correctAnswer }
@@ -579,7 +580,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             const correctAnswer = randomInt(0, 1) === 0;
             const z = correctAnswer ? diff : diff + randomInt(1, 3);
             question = `È vero che ${num1} - ${num2} = ${z}?`;
-            answer = correctAnswer.toString();
+            answer = correctAnswer ? 'vero' : 'falso';
             options = [
               { id: 'vero', label: 'vero', correct: correctAnswer },
               { id: 'falso', label: 'falso', correct: !correctAnswer }
@@ -615,7 +616,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             const correctAnswer = randomInt(0, 1) === 0;
             const z = correctAnswer ? sum : sum + randomChoice([-3, -2, -1, 1, 2, 3]);
             question = `È vero che ${num1} + ${num2} = ${z}?`;
-            answer = correctAnswer.toString();
+            answer = correctAnswer ? 'vero' : 'falso';
             options = [
               { id: 'vero', label: 'vero', correct: correctAnswer },
               { id: 'falso', label: 'falso', correct: !correctAnswer }
@@ -646,7 +647,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             const correctAnswer = randomInt(0, 1) === 0;
             const z = correctAnswer ? diff : diff + randomChoice([-3, -2, -1, 1, 2, 3]);
             question = `È vero che ${num1} - ${num2} = ${z}?`;
-            answer = correctAnswer.toString();
+            answer = correctAnswer ? 'vero' : 'falso';
             options = [
               { id: 'vero', label: 'vero', correct: correctAnswer },
               { id: 'falso', label: 'falso', correct: !correctAnswer }

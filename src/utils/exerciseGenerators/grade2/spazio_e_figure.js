@@ -9,7 +9,7 @@
  * - Simmetria e assi di simmetria
  */
 
-import { randomInt, randomChoice } from '../../random.js';
+import { randomInt, randomChoice, shuffleArray } from '../../random.js';
 import { DIFFICULTY } from '../../../data/constants.js';
 
 // ============================================================================
@@ -251,7 +251,7 @@ export function generateFigurePianeExercises(topicId, difficulty = DIFFICULTY.LO
 
   const figureInfo = {
     quadrato: { lati: 4, angoli: 4, note: 'tutti i lati uguali e tutti gli angoli retti' },
-    rettangolo: { lati: 4, angoli: 4, note: 'lati opposti uguali e tutti gli angoli retti' },
+    rettangolo: { lati: 4, angoli: 4, note: 'due lati lunghi e due corti, tutti gli angoli retti' },
     triangolo: { lati: 3, angoli: 3, note: 'la figura con meno lati tra i poligoni' },
     cerchio: { lati: 0, angoli: 0, note: 'nessun lato né angolo, è tondo' },
     rombo: { lati: 4, angoli: 4, note: 'tutti i lati uguali ma angoli non retti' },
@@ -274,11 +274,11 @@ export function generateFigurePianeExercises(topicId, difficulty = DIFFICULTY.LO
           break;
         }
         case 'riconosci_nome': {
+          // Ogni nota identifica una sola figura: la domanda ha sempre una sola risposta
           const figura = randomChoice(nomiFigure);
-          const lati = figureInfo[figura].lati;
-          question = `Come si chiama la figura piana con ${lati} lati uguali e tutti gli angoli retti?`;
-          answer = 'quadrato';
-          hints = ['Ha 4 lati tutti uguali e 4 angoli retti'];
+          question = `Come si chiama la figura piana con questa proprietà: ${figureInfo[figura].note}?`;
+          answer = figura;
+          hints = [`Ha ${figureInfo[figura].lati} lati e ${figureInfo[figura].angoli} angoli`];
           break;
         }
       }
@@ -319,13 +319,13 @@ export function generateFigurePianeExercises(topicId, difficulty = DIFFICULTY.LO
 
           question = `Quale di queste figure ha questa proprietà: ${figureInfo[figura].note}?`;
           answer = figura;
-          options = opzioni.map(f => ({ id: f, label: f, correct: f === figura }));
+          options = shuffleArray(opzioni.map(f => ({ id: f, label: f, correct: f === figura })));
           hints = ['Confronta ogni figura con la proprietà descritta'];
           break;
         }
         case 'indovinello': {
           const figura = randomChoice(nomiFigure);
-          question = `Indovinello: ho ${figureInfo[figura].lati} lati e ${figureInfo[figura].angoli} angoli. Sono un ${figura.includes('r') || figura.includes('t') ? '(usa il proprio nome)' : ''}. Chi sono?`;
+          question = `Indovinello: ho ${figureInfo[figura].lati} lati e ${figureInfo[figura].angoli} angoli; ${figureInfo[figura].note}. Chi sono?`;
           answer = figura;
           hints = [`Conta lati e angoli per capire di quale figura si tratta`];
           break;

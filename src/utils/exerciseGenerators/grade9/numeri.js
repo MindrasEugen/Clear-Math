@@ -240,7 +240,18 @@ export function generateScomposizioneExercises(topicId, difficulty = DIFFICULTY.
     if (difficulty === DIFFICULTY.LOW) {
       const fattoreComune = randomInt(2, 9);
       const t1 = randomInt(2, 9);
-      const t2 = randomInt(2, 9);
+      const coprimi = [];
+      for (let candidato = 2; candidato <= 9; candidato++) {
+        let a = t1;
+        let b = candidato;
+        while (b !== 0) {
+          const resto = a % b;
+          a = b;
+          b = resto;
+        }
+        if (a === 1) coprimi.push(candidato);
+      }
+      const t2 = randomChoice(coprimi);
       question = `Scomponi raccogliendo il fattore comune: ${fattoreComune * t1}x² + ${fattoreComune * t2}x = ___`;
       answer = `${fattoreComune}x(${t1}x + ${t2})`;
       hints = ['Cerca il fattore comune a tutti i termini (numerico e letterale) e raccoglilo'];

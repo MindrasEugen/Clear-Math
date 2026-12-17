@@ -99,8 +99,9 @@ export function generateEquazioniBiquadraticheExercises(topicId, difficulty = DI
     const b_coeff = -(t1 + t2), c_coeff = t1 * t2;
     const sqrtT1 = Math.sqrt(t1), sqrtT2 = Math.sqrt(t2);
     let question, answer;
-    question = `Risolvi: x⁴ ${b_coeff >= 0 ? '+' : ''} ${b_coeff}x² ${c_coeff >= 0 ? '+' : ''} ${c_coeff} = 0`;
-    answer = t1 === t2 ? `x = ±${sqrtT1}` : `x = ±${sqrtT1}, x = ±${sqrtT2}`;
+    question = `Risolvi: x⁴ - ${-b_coeff}x² + ${c_coeff} = 0`;
+    const radici = [sqrtT1, sqrtT2].sort((a, b) => a - b);
+    answer = t1 === t2 ? `x = ±${radici[0]}` : `x = ±${radici[0]}, x = ±${radici[1]}`;
     const hints = ['Sostituisci t=x², risolvi in t, poi ricava x=±√t'];
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateEquazioniBiquadraticheExercises' }));
   }

@@ -12,7 +12,7 @@
  * - Divisione come ripartizione e contenenza
  */
 
-import { randomInt, randomChoice } from '../../random.js';
+import { randomInt, randomChoice, shuffleArray } from '../../random.js';
 import { DIFFICULTY } from '../../../data/constants.js';
 
 // ============================================================================
@@ -732,18 +732,19 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           const tableM = randomChoice([1, 2, 5, 10]);
           const multiplierM = randomInt(1, 10);
           const resultM = tableM * multiplierM;
-          const wrong1 = resultM + randomInt(1, 3);
-          const wrong2 = resultM - randomInt(1, 3);
-          const wrong3 = randomInt(1, 20);
+          const distractors = [];
+          for (let distance = 1; distractors.length < 3; distance++) {
+            if (resultM - distance > 0) distractors.push(resultM - distance);
+            if (distractors.length < 3) distractors.push(resultM + distance);
+          }
 
           question = `Quanto fa ${tableM} x ${multiplierM}?`;
           answer = resultM.toString();
-          options = [
-            { id: 'correct', label: resultM.toString(), correct: true },
-            { id: 'wrong1', label: wrong1.toString(), correct: false },
-            { id: 'wrong2', label: wrong2.toString(), correct: false },
-            { id: 'wrong3', label: wrong3.toString(), correct: false }
-          ];
+          options = shuffleArray([resultM, ...distractors].map(value => ({
+            id: value.toString(),
+            label: value.toString(),
+            correct: value === resultM
+          })));
           hints = [`Calcola: ${tableM} + ${tableM} + ... (${multiplierM} volte)`];
           break;
         }

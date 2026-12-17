@@ -27,9 +27,9 @@ Ultima modifica: 2026-12-18
 | 20 | [Monitoraggio della copertura didattica](30-tappa-20-copertura-didattica.md) | ☐ |
 | 21 | [Storico individuale e selezione degli esercizi](31-tappa-21-storico-e-selezione.md) | ☐ |
 | 22 | [Esercizi esterni (AI) verificati per il seme dell'archivio](32-tappa-22-esercizi-esterni.md) | ☐ |
-| 23 | [Correzioni didattiche urgenti](33-tappa-23-correzioni-didattiche.md) | ☐ |
+| 23 | [Correzioni didattiche urgenti](33-tappa-23-correzioni-didattiche.md) | ☑ |
 
-**Ordine di lavoro** (aggiornato il 2026-12-17, quattro fasi approvate dall'utente; motivazioni nel [report](../audit/2026-12-17-stato-e-sviluppo-futuro-audit.md)). Già fatto: Tappa 04 fino al Grado 5, Tappa 10, Tappa 11 in locale (Supabase rimandato dall'utente il 2026-12-18).
+**Ordine di lavoro** (aggiornato il 2026-12-17, quattro fasi approvate dall'utente; motivazioni nel [report](../audit/2026-12-17-stato-e-sviluppo-futuro-audit.md)). Già fatto: Tappa 04 fino al Grado 5, Tappa 10, Tappa 11 in locale (Supabase rimandato dall'utente il 2026-12-18), Tappa 23.
 
 1. **Fondamenta sicure:** 11 (con l'isolamento dei progressi tra account) → 23 → 11.1 → 19. Le soluzioni escono davvero dal browser; ogni esercizio ha un'identità stabile.
 2. **Qualità degli esercizi:** 20 → ripresa della 04 con la 05 (Gradi 6-13, con i `params` della 19) → 18 → 22 → 21. Prima si misura, poi si arricchiscono i generatori grado per grado, poi l'archivio si popola (anche con gli esercizi esterni verificati) e arriva lo storico. La verifica dei lotti di esercizi esterni (22) può partire in qualunque momento: i lotti approvati restano come file finché la tabella dell'archivio non esiste.

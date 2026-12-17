@@ -30,6 +30,9 @@ export function generateClassificazioneExercises(topicId, difficulty = DIFFICULT
   const shapes = ['cerchio', 'quadrato', 'triangolo', 'rettangolo'];
   // Allineate al genere femminile gia' usato nei dati HIGH (es. "palla rossa piccola")
   const sizes = ['piccola', 'medio', 'grande'];
+  const feminineColor = color => ({ rosso: 'rossa', giallo: 'gialla' }[color] || color);
+  const pluralColor = color => ({ rosso: 'rosse', blu: 'blu', verde: 'verdi', giallo: 'gialle', arancione: 'arancioni' }[color]);
+  const pluralShape = shape => ({ cerchio: 'cerchi', quadrato: 'quadrati', triangolo: 'triangoli', rettangolo: 'rettangoli' }[shape]);
 
   for (let i = 0; i < count; i++) {
     let question, answer, hints;
@@ -44,16 +47,17 @@ export function generateClassificazioneExercises(topicId, difficulty = DIFFICULT
         { name: 'libro', color: randomChoice(colors) },
         { name: 'scatola', color: color }
       ];
+      const describedObjects = objects.map(o => `${o.name} ${o.name === 'libro' ? o.color : feminineColor(o.color)}`).join(', ');
 
       switch (variant) {
         case 'quali_sono': {
-          question = `Quali oggetti sono di colore ${color}? <br /> ${objects.map(o => o.name).join(', ')}`;
+          question = `Quali oggetti sono di colore ${color}? <br /> ${describedObjects}`;
           answer = objects.filter(o => o.color === color).map(o => o.name).join(', ');
           hints = [`Guarda il colore di ogni oggetto`];
           break;
         }
         case 'quanti_non_sono': {
-          question = `Quanti oggetti NON sono di colore ${color}? <br /> ${objects.map(o => o.name).join(', ')}`;
+          question = `Quanti oggetti NON sono di colore ${color}? <br /> ${describedObjects}`;
           answer = objects.filter(o => o.color !== color).length.toString();
           hints = [`Conta gli oggetti che hanno un colore diverso da ${color}`];
           break;
@@ -66,24 +70,25 @@ export function generateClassificazioneExercises(topicId, difficulty = DIFFICULT
       const criteria = randomChoice(['colore', 'forma']);
       const value = criteria === 'colore' ? randomChoice(colors) : randomChoice(shapes);
 
-      const objects = [
-        { name: 'palla', color: randomChoice(colors), shape: randomChoice(shapes) },
-        { name: 'cubo', color: randomChoice(colors), shape: randomChoice(shapes) },
-        { name: 'cerchio', color: randomChoice(colors), shape: 'cerchio' },
-        { name: 'quadrato', color: randomChoice(colors), shape: 'quadrato' }
-      ];
+      const objects = Array.from({ length: 4 }, () => ({
+        color: randomChoice(colors),
+        shape: randomChoice(shapes)
+      }));
+      const describedObjects = objects.map(o => `${o.shape} ${o.color}`).join(', ');
+      const matchingObjects = objects.filter(o => o[criteria === 'colore' ? 'color' : 'shape'] === value);
+      const criterion = criteria === 'colore' ? pluralColor(value) : pluralShape(value);
 
       switch (variant) {
         case 'quali_hanno': {
-          question = `Quali oggetti hanno ${criteria} ${value}? <br /> ${objects.map(o => o.name).join(', ')}`;
-          answer = objects.filter(o => o[criteria] === value).map(o => o.name).join(', ') || 'nessuno';
-          hints = [`Controlla il ${criteria} di ogni oggetto`];
+          question = `Quali figure sono ${criterion}? <br /> ${describedObjects}`;
+          answer = matchingObjects.map(o => `${o.shape} ${o.color}`).join(', ') || 'nessuna';
+          hints = [`Controlla il ${criteria} di ogni figura`];
           break;
         }
         case 'quanti_hanno': {
-          question = `Quanti oggetti hanno ${criteria} ${value}? <br /> ${objects.map(o => o.name).join(', ')}`;
-          answer = objects.filter(o => o[criteria] === value).length.toString();
-          hints = [`Conta quanti oggetti hanno ${criteria} ${value}`];
+          question = `Quante figure sono ${criterion}? <br /> ${describedObjects}`;
+          answer = matchingObjects.length.toString();
+          hints = [`Conta le figure che hanno ${criteria} ${value}`];
           break;
         }
       }
@@ -93,6 +98,8 @@ export function generateClassificazioneExercises(topicId, difficulty = DIFFICULT
       const variant = randomChoice(['quali_sono', 'quanti_sono']);
       const color = randomChoice(colors);
       const size = randomChoice(sizes);
+      const objectColor = { rosso: 'rossi', blu: 'blu', verde: 'verdi', giallo: 'gialli', arancione: 'arancioni' }[color];
+      const objectSize = { piccola: 'piccoli', medio: 'medi', grande: 'grandi' }[size];
 
       const objects = [
         { name: 'palla rossa piccola', color: 'rosso', size: 'piccola' },
@@ -103,13 +110,13 @@ export function generateClassificazioneExercises(topicId, difficulty = DIFFICULT
 
       switch (variant) {
         case 'quali_sono': {
-          question = `Quali oggetti sono ${color} e ${size}? <br /> ${objects.map(o => o.name).join(', ')}`;
+          question = `Quali oggetti sono ${objectColor} e ${objectSize}? <br /> ${objects.map(o => o.name).join(', ')}`;
           answer = objects.filter(o => o.color === color && o.size === size).map(o => o.name).join(', ') || 'nessuno';
           hints = [`L'oggetto deve soddisfare ENTRAMBI i criteri`];
           break;
         }
         case 'quanti_sono': {
-          question = `Quanti oggetti sono ${color} e ${size}? <br /> ${objects.map(o => o.name).join(', ')}`;
+          question = `Quanti oggetti sono ${objectColor} e ${objectSize}? <br /> ${objects.map(o => o.name).join(', ')}`;
           answer = objects.filter(o => o.color === color && o.size === size).length.toString();
           hints = [`Conta gli oggetti che soddisfano ENTRAMBI i criteri`];
           break;
