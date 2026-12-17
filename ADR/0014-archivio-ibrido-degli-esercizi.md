@@ -19,7 +19,7 @@ Decisioni dell'utente del 2026-12-17:
 - Database: progetto Supabase dedicato, se sostenibile.
 
 ## Conseguenze
-- Le schede restano generabili anche con il database spento; PDF e verifica delle risposte non cambiano.
+- Le schede restano generabili anche con il database spento; PDF e verifica delle risposte non cambiano. Precisazione (2026-12-17, rilettura esterna): dopo la Tappa 11.1 i generatori girano sul server, quindi funzionano senza archivio ma **non senza server**.
 - Solo il server legge e scrive archivio e storico (RLS attiva senza policy); le soluzioni non arrivano mai agli studenti ([ADR 0009](0009-esercizi-generati-e-controllati-dal-server.md)).
 - Due fonti da tenere coerenti (archivio e generatori): il versionamento delle varianti decide quali righe ritirare.
 - Lo storico contiene dati di minori: va tenuto al minimo e cancellato con l'account.

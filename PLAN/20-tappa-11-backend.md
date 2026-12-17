@@ -24,6 +24,7 @@ Aggiungere un backend (cartella `server/`) con lo stack standard: Node + Express
 - [x] Frontend: `src/services/progressService.js` con `loading`, `try/catch` e `response.ok`; `AppContext.jsx` usa il servizio invece di chiamare Supabase direttamente (il context tiene solo lo stato)
 - [x] RLS attiva sulle tabelle come difesa in più (il controllo vero resta nel backend)
 - [x] Test del server: senza sessione → 401; con la sessione di un utente → vede solo i suoi progressi
+- [ ] Isolamento dei progressi tra account ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md), punto 7): stato dell'ospite separato da quello degli utenti (chiavi del browser legate all'utente), nessun salvataggio finché il caricamento dal server non è finito (oggi `hydratingRef` non viene letto), dati dell'ospite trasferiti a un account solo con una scelta esplicita
 
 ## Come verificare
 - `pnpm exec prisma validate` ok; `pnpm test` nel server e nel frontend verdi; `pnpm lint` 0 errori.
@@ -33,6 +34,7 @@ Aggiungere un backend (cartella `server/`) con lo stack standard: Node + Express
 - Un utente studente che chiama una rotta riservata agli insegnanti riceve 403.
 - Registrazione con età 12: messaggio e casella visibili; senza la casella la registrazione viene rifiutata anche chiamando l'API direttamente.
 - `curl` senza cookie di sessione su `/api/progress` → 401.
+- Isolamento tra account: accesso A → salvataggio → logout → accesso B sullo stesso browser: B non riceve i dati di A; server lento (risposta ritardata) → nessun salvataggio prima del caricamento; errore di rete al primo caricamento → nessuna perdita di dati.
 
 ## Esito
 **Parte locale completata il 2026-12-17** (manca il collegamento a Supabase, vedi Problemi aperti).
@@ -58,6 +60,7 @@ File tolti: `src/services/supabaseClient.js`, `src/pages/ResetPasswordPage.jsx`.
 - Dati di prova del browser: account "Bimbo Prova" solo nel database locale `clearmath_dev`.
 
 ## Problemi aperti
+- **Progressi non isolati tra account** (trovato nella rilettura esterna, [audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md)): un utente B senza progressi riceve quelli lasciati nel browser dall'utente A; con il server lento lo stato locale può sovrascrivere quello salvato. Logica portata dalla versione con Supabase senza correggerla. La tappa non si chiude senza questa correzione.
 - **Supabase non ancora collegato**: serve un utente del database dedicato e l'indirizzo del pooler in `server/.env` (azione dell'utente), poi `pnpm db:deploy`. Finché non c'è, la tappa resta in corso.
 - Recupero della password assente: chi la dimentica non può rientrare ([ADR 0012](../ADR/0012-regole-della-registrazione.md)).
 - Limite dei tentativi di login: Better Auth lo attiva da solo solo in produzione e in memoria; da rivedere quando si sceglie l'hosting.

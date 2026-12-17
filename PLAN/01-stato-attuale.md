@@ -2,9 +2,9 @@
 
 Ultima modifica: 2026-12-17
 
-**Tappa in corso:** [Tappa 11 — Backend Express, Better Auth e ruoli](20-tappa-11-backend.md) (iniziata il 2026-12-17): parte locale finita e provata; manca il collegamento a Supabase. [Tappa 04](13-tappa-04-varieta-gradi-5-13.md) in pausa dopo il Grado 5.
+**Tappa in corso:** [Tappa 11 — Backend Express, Better Auth e ruoli](20-tappa-11-backend.md) (iniziata il 2026-12-17): parte locale finita e provata; mancano l'isolamento dei progressi tra account e il collegamento a Supabase. Rilettura tecnica esterna verificata: 10 combinazioni con domande ambigue e opzioni doppie nelle tabelline, da correggere nella [Tappa 23](33-tappa-23-correzioni-didattiche.md) ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md)). [Tappa 04](13-tappa-04-varieta-gradi-5-13.md) in pausa dopo il Grado 5.
 
-**Avanzamento:** 4 tappe su 23 completate; in corso o in parte: 04, 05, 06.
+**Avanzamento:** 4 tappe su 24 completate; in corso o in parte: 04, 05, 06.
 
 - Curriculum e generatori di esercizi completi per tutti i 13 gradi e i 4 nuclei (programma coperto al 100%).
 - Account facoltativo con Better Auth sul nuovo server Express (cartella `server/`), ruoli studente/insegnante, età e conferma del genitore sotto i 14 anni; progressi salvati dal server. Per ora il database è il Postgres locale in Docker.

@@ -2,7 +2,7 @@
 
 Ultima modifica: 2026-12-17
 
-**Azione successiva:** chiudere la [Tappa 11](20-tappa-11-backend.md) collegando il server al database online; poi [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md) (prima fase, vedi [02-tappe.md](02-tappe.md)).
+**Azione successiva:** nella [Tappa 11](20-tappa-11-backend.md) correggere l'isolamento dei progressi tra account (non serve nulla dall'utente), poi collegare il server al database online; poi [Tappa 23](33-tappa-23-correzioni-didattiche.md) (correzioni didattiche) e [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md) (prima fase, vedi [02-tappe.md](02-tappe.md)).
 
 **Cosa serve dall'utente:**
 1. Decidere se Clear-Math va su un progetto Supabase dedicato (da verificare: progetti gratuiti disponibili sull'account) o resta su `cinema-vicino-app` con lo schema `aaa1`. Poi i passi dell'[audit](../audit/2026-12-17-supabase-collegamento-audit.md): password dell'utente del database e indirizzo in `server/.env`, mai in chat.

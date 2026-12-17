@@ -15,6 +15,7 @@ Ogni esercizio deve sapere **chi è**: da quale modello nasce, quale istanza mat
 - [ ] Id dell'esercizio ricavato da `instanceFingerprint` (stabile); le varianti senza `params` restano con un id provvisorio e non entrano nell'archivio
 - [ ] Via `Math.random` dai generatori dei Gradi 6 e 8 (seme unico per tutti)
 - [ ] Regola per i generatori futuri (Tappa 04): ogni variante nuova nasce con `templateKey`, `family`, `templateVersion` e `params`
+- [ ] Modalità di validazione per famiglia di risposta (numero, frazione, insieme di soluzioni, espressione, scelta multipla, unità di misura): gli insiemi si confrontano senza ordine; nessun sistema di algebra completo ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md), punto 5)
 
 ## Come verificare
 - Test: stesso `templateKey` + stessi `params` → stesso id e stessa `instanceFingerprint`; correggere un accento cambia solo `contentHash`.

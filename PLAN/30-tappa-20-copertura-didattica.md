@@ -11,6 +11,7 @@ Uno strumento interno, sempre disponibile, che misura in modo oggettivo la varie
 - [ ] Dopo la [Tappa 21](31-tappa-21-storico-e-selezione.md): percentuale di esercizi riproposti agli studenti (dati aggregati, mai per singolo utente)
 - [ ] Report leggibile (tabella Markdown o pagina interna) ordinato dalle combinazioni più povere: guida le priorità della [Tappa 04](13-tappa-04-varieta-gradi-5-13.md)
 - [ ] Soglie minime come test (es. ogni combinazione ha almeno 2 famiglie e 3 modelli), attivate grado per grado quando il grado è consolidato
+- [ ] Tra le misure permanenti anche la qualità: domande ambigue (stessa domanda, risposte attese diverse), opzioni doppie, risposta attesa rifiutata dal validatore ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md); prima versione nella [Tappa 23](33-tappa-23-correzioni-didattiche.md))
 
 ## Come verificare
 - Il comando gira su tutti i gradi e riproduce i numeri del 2026-12-17 (stesso campione, stesso seme).

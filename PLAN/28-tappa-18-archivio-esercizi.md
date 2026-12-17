@@ -15,6 +15,8 @@ Prerequisiti: [Tappa 19](29-tappa-19-identita-esercizi.md) (identità stabile), 
 - [ ] Crescita con l'uso: gli esercizi serviti agli studenti entrano nell'archivio
 - [ ] Popolamento iniziale con gli esercizi delle AI esterne verificati nella [Tappa 22](32-tappa-22-esercizi-esterni.md) ([ADR 0015](../ADR/0015-seme-dell-archivio-da-ai-esterne-verificato.md)), **bilanciato per copertura didattica**, un grado alla volta e solo dopo il suo consolidamento: rappresentanza di ogni famiglia, modello e difficoltà (quota per modello da decidere), a lotti che si possono riprendere dopo un'interruzione, con limite di tentativi per non girare a vuoto
 - [ ] Solo il server scrive e legge l'archivio; RLS attiva senza policy; soluzioni mai inviate agli studenti ([ADR 0009](../ADR/0009-esercizi-generati-e-controllati-dal-server.md))
+- [ ] Prima di implementare, regole scritte ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md), punto 10): id della singola presentazione all'utente distinto dall'identità dell'esercizio; come convivono due versioni matematiche dello stesso modello con l'indice unico; schede in corso separate da archivio e storico; database spento (i generatori lavorano) distinto da server spento (dopo la Tappa 11.1 non lavora niente)
+- [ ] Controllo che suggerimenti, opzioni e metadati pubblici non contengano la soluzione
 
 ## Come verificare
 - Inserire due volte lo stesso esercizio (anche in parallelo) → una sola riga.

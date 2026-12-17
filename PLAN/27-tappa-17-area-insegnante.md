@@ -13,6 +13,7 @@ L'insegnante genera schede con la soluzione e i passaggi per arrivarci, a scherm
 - [ ] Passaggi nei generatori: prima un grado pilota (Grado 5, il più recente), poi gli altri grado per grado insieme alla ripresa della [Tappa 04](13-tappa-04-varieta-gradi-5-13.md)
 - [ ] Gli esercizi senza passaggi mostrano solo la soluzione, con la scritta "passaggi in arrivo"
 - [ ] Se l'archivio ([Tappa 18](28-tappa-18-archivio-esercizi.md)) è già pronto: l'insegnante sceglie gli esercizi della scheda dall'archivio, filtrando per famiglia e modello
+- [ ] Prima di aprire l'app a utenti reali: approvazione degli insegnanti o codice di invito, prima di rendere disponibili le soluzioni ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md), punto 9)
 
 ## Come verificare
 - Da insegnante: scheda e PDF con soluzioni e passaggi; da studente la stessa rotta risponde 403.

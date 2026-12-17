@@ -13,6 +13,9 @@ Il seme dell'archivio ([Tappa 18](28-tappa-18-archivio-esercizi.md)) arriva da e
 - [ ] Report di verifica per lotto: esercizi approvati, da correggere (con il motivo), scartati. Okay completo = nessun esercizio da correggere nel lotto
 - [ ] Lotti approvati conservati come file nel repository (cronologia in git) finché la tabella dell'archivio non esiste; poi importati con origine "esterna"
 - [ ] Identità degli esercizi esterni: id stabile assegnato all'importazione (non hanno `params` dei generatori), `contentHash` come per gli altri ([ADR 0013](../ADR/0013-identita-degli-esercizi-a-tre-livelli.md)); doppioni riconosciuti con il testo normalizzato prima dell'importazione
+- [ ] Formato di importazione sicuro: HTML solo con l'elenco di tag ammessi, pulito al salvataggio ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md), punto 8)
+- [ ] Rifiutati gli esercizi con dati insufficienti, risposte ambigue, opzioni doppie o soluzione non verificata
+- [ ] Doppioni cercati anche tra esercizi esterni ed esercizi dei generatori, con la stessa forma normalizzata (punto 10)
 
 ## Come verificare
 - Un lotto di prova (10-20 esercizi) passa per tutti i controlli; un errore inserito apposta (risposta sbagliata, doppione, accento mancante) viene trovato.

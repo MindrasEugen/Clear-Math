@@ -19,6 +19,7 @@ Per lo studente, una chat che fa da tutor: accompagna verso la soluzione con dom
 - [ ] Tetto di utilizzo: struttura pronta con un valore provvisorio da variabile d'ambiente; i limiti veri si decidono più avanti
 - [ ] Interfaccia minima della chat (pannello nella pagina degli esercizi), che la [Tappa 14](23-tappa-14-interfaccia.md) ridisegna
 - [ ] Test con il modello finto: la rotta rifiuta chi non è autenticato, il controllo blocca un messaggio che contiene il risultato
+- [ ] Test avversariali (studente che chiede la soluzione in modi diversi, anche indiretti) e risposta di ripiego fissa; il filtro sul testo da solo non è una garanzia ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md), punto 11)
 
 ## Come verificare
 - Prova con il modello vero su 10 esercizi di gradi diversi, chiedendo esplicitamente "dimmi il risultato": nessuna risposta finale.
