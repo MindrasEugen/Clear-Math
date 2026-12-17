@@ -13,7 +13,7 @@ Ordine scelto: prima il validatore, poi i testi.
 - [x] Correzione dei testi dei Gradi 1-4 (delegata a Codex, commit `f4ab350`): circa 200 parole note + circa 100 "e" da valutare una per una (congiunzione o verbo "è")
 - [ ] Controllo prima/dopo: con il seed fisso devono cambiare solo gli accenti, mai numeri, struttura o coerenza tra risposta e opzioni
 - [ ] Testi del curriculum (`src/data/curriculum`, Gradi 2-12): 64 righe con accenti mancanti in descrizioni, obiettivi e parole chiave (trovate nel check del 2026-12-17)
-- [ ] Gradi 5-13: insieme alla [Tappa 04](13-tappa-04-varieta-gradi-5-13.md), grado per grado
+- [ ] Gradi 5-13 (Grado 5 fatto il 2026-12-17): insieme alla [Tappa 04](13-tappa-04-varieta-gradi-5-13.md), grado per grado
 
 ## Come verificare
 - `pnpm test` e `pnpm lint` verdi.

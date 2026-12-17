@@ -12,3 +12,5 @@ Ultima modifica: 2026-12-17
 - 2026-11-15 — Check del progetto (test, lint, build, testi). `PLAN.md` diviso nella cartella `PLAN/`; create `ADR/` e `audit/`; README riscritto. Nuove tappe 05-09 dai risultati del check.
 - 2026-12-17 — Nuovo check del progetto ([audit](../audit/2026-12-17-progetto-audit.md)): test, lint, build ok; accenti Gradi 1-4 registrati come fatti; aggiunti alle tappe 05 e 06 testi del curriculum, dipendenze vulnerabili e sourcemap.
 - 2026-12-17 — Dipendenze aggiornate: react-router-dom 6.30.6, jspdf 4.2.1; avvisi di sicurezza da 38 a 4. PDF identico al precedente.
+- 2026-12-17 — Nuova direzione: backend, chat tutor Mistral, stile proprio senza Bootstrap. Nuove tappe 10-15 e ADR 0005-0007 (proposte); Tappa 04 in pausa dopo il Grado 5.
+- 2026-12-17 — Grado 5 completato (varianti e accenti, 4 giri di Codex); Tappa 04 in pausa.
