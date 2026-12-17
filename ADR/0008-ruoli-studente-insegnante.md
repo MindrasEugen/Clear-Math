@@ -15,4 +15,4 @@ Visione dell'utente (2026-12-17): lo studente non vede mai le soluzioni e l'AI g
 
 ## Conseguenze
 - Il ruolo dichiarato alla registrazione non è verificato: uno studente può dichiararsi insegnante e vedere le soluzioni. Accettato per ora; se diventa un problema, si aggiunge un'approvazione o un codice di invito.
-- Chiedere l'età apre la questione dei minori: in Italia sotto i 14 anni il consenso al trattamento dei dati per i servizi online lo dà il genitore. Va deciso come gestirlo prima di aprire la registrazione a utenti veri (vedi la Tappa 11, problemi aperti).
+- Minori: in Italia sotto i 14 anni il consenso al trattamento dei dati per i servizi online lo dà il genitore. Decisione (2026-12-17): sotto i 14 anni la registrazione mostra un messaggio chiaro e chiede la conferma del genitore con una casella obbligatoria, controllata anche dal server. È una dichiarazione, non una verifica: se servirà di più, si passa alla conferma via email del genitore.

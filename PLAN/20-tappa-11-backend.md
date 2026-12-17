@@ -15,6 +15,7 @@ Aggiungere un backend (cartella `server/`) con lo stack standard: Node + Express
 - [ ] Model `Progress` legato all'utente di Better Auth (sostituisce la tabella `AAA1_user_progress`: nessun utente reale, niente da migrare)
 - [ ] Middleware che legge la sessione di Better Auth: 401 senza sessione (vedi [ADR 0005](../ADR/0005-backend-express-better-auth.md))
 - [ ] Ruolo dell'utente (`student` / `teacher`) ed età nel model dell'utente; registrazione con le domande su età e ruolo; middleware `requireRole` (403) ([ADR 0008](../ADR/0008-ruoli-studente-insegnante.md))
+- [ ] Sotto i 14 anni: alla registrazione compare un messaggio chiaro che serve la conferma di un genitore, con una casella obbligatoria che il genitore spunta ("Sono il genitore o il tutore e acconsento"); il server rifiuta la registrazione senza conferma (400) e salva la data della conferma
 - [ ] Frontend: login, registrazione e logout con il client di Better Auth; `AuthContext.jsx` riscritto con il ruolo; `@supabase/supabase-js` rimosso
 - [ ] Recupero password: da decidere se in questa tappa (serve l'invio di email) o più avanti
 - [ ] Rotte `GET /api/progress` e `PUT /api/progress`: ogni query filtrata per l'utente della sessione; errori con `next(err)`, 404 e gestore degli errori in fondo
@@ -29,6 +30,7 @@ Aggiungere un backend (cartella `server/`) con lo stack standard: Node + Express
 - Senza login l'app funziona come oggi (progressi solo in `localStorage`).
 - Registrazione, login e logout nel browser; dopo il logout `/api/progress` risponde 401.
 - Un utente studente che chiama una rotta riservata agli insegnanti riceve 403.
+- Registrazione con età 12: messaggio e casella visibili; senza la casella la registrazione viene rifiutata anche chiamando l'API direttamente.
 - `curl` senza cookie di sessione su `/api/progress` → 401.
 
 ## Esito
@@ -41,5 +43,5 @@ Da fare.
 
 ## Problemi aperti
 - Hosting del backend da scegliere prima del primo rilascio.
-- Utenti sotto i 14 anni: in Italia serve il consenso del genitore per il trattamento dei dati. Da decidere prima di aprire la registrazione a utenti veri (per esempio: sotto i 14 anni solo come ospite, oppure email del genitore che conferma).
+- Utenti sotto i 14 anni (deciso il 2026-12-17): messaggio e conferma del genitore con una casella. È una dichiarazione, non una verifica: se servirà di più, conferma via email del genitore.
 - Il ruolo insegnante è dichiarato e non verificato ([ADR 0008](../ADR/0008-ruoli-studente-insegnante.md)).

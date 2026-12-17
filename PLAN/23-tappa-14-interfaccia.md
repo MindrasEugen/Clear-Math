@@ -9,6 +9,7 @@ Ridisegnare le pagine con lo stile della [Tappa 13](22-tappa-13-design-system.md
 Una pagina per giro, con controllo visivo prima della successiva:
 - [ ] Layout, Header, Sidebar, Footer
 - [ ] Dashboard
+- [ ] Selettore del grado in due passi: prima il tipo di scuola (Elementare / Media / Superiore), poi l'anno (1ª-5ª, 1ª-3ª, 1ª-5ª). Usa il campo `schoolType` già presente nei dati del curriculum; stesso componente in Dashboard, Sidebar e Centro ripasso
 - [ ] Pagina degli esercizi (WorkspacePage) con il pannello della chat
 - [ ] Ripasso (ReviewPage)
 - [ ] Login, registrazione, recupero password
@@ -19,6 +20,7 @@ Una pagina per giro, con controllo visivo prima della successiva:
 ## Come verificare
 - `grep -r "react-bootstrap\|bootstrap" src` → nessun risultato.
 - Screenshot di ogni pagina a 375 e 1280 px, con le azioni principali (generare una scheda, rispondere, scaricare il PDF, usare la chat).
+- Selettore del grado: tutti i 13 gradi raggiungibili in due scelte, da tastiera e sul telefono.
 - `pnpm test`, `pnpm lint`, `pnpm build` verdi; il CSS finale molto sotto i 244 kB di oggi.
 
 ## Esito
