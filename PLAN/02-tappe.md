@@ -13,7 +13,7 @@ Ultima modifica: 2026-12-17
 | 07 | [Bundle più leggero (code-splitting)](16-tappa-07-code-splitting.md) | ☐ |
 | 08 | [Test dedicati per i gradi scoperti](17-tappa-08-test-gradi-scoperti.md) | ☐ |
 | 09 | [PDF con simboli matematici veri](18-tappa-09-pdf-font-unicode.md) | ☐ |
-| 10 | [Validatore delle risposte più tollerante](19-tappa-10-validatore.md) | ☐ |
+| 10 | [Validatore delle risposte più tollerante](19-tappa-10-validatore.md) | ☑ |
 | 11 | [Backend Express e progressi dal server](20-tappa-11-backend.md) | ☐ |
 | 12 | [Chat tutor con Mistral](21-tappa-12-chat-tutor.md) | ☐ |
 | 13 | [Stile proprio (design system)](22-tappa-13-design-system.md) | ☐ |

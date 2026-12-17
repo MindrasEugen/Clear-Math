@@ -6,7 +6,9 @@ Ultima modifica: 2026-12-17
 Aggiungere un backend (cartella `server/`) con lo stack standard: Node + Express, Prisma 7 su Supabase Postgres. Login con Better Auth al posto di Supabase Auth. Il backend diventa il solo punto che legge e scrive i progressi nel cloud, e prepara il terreno per la chat della [Tappa 12](21-tappa-12-chat-tutor.md).
 
 ## Attività
-- [ ] Con l'utente: dettagli di connessione Supabase (stringa del pooler per l'app, connessione diretta per le migrazioni, shadow database)
+- [ ] Con l'utente: dettagli di connessione Supabase (stringa del pooler per l'app, connessione diretta per le migrazioni, shadow database). Stesso progetto Supabase di oggi (deciso il 2026-12-17)
+- [ ] Schema Postgres dedicato `aaa1`, tabelle `AAA1_clearmath_<Nome>` con `@@map` (deciso il 2026-12-17): il progetto è condiviso con altre app
+- [ ] A fine tappa: tolta la vecchia tabella `public.AAA1_user_progress` (vuota)
 - [ ] `server/` con il suo `package.json` (`"type": "module"`, `node --watch`), cartelle `routers/`, `middleware/`, `services/`, `models/`; `import 'dotenv/config'` per primo; `.env` nel `.gitignore`
 - [ ] Prisma 7: `schema.prisma` con `provider = "postgresql"`, `prisma.config.ts`, `prisma-client.js` con l'adapter Postgres; ciclo `validate` → `migrate dev` → `generate`
 - [ ] Better Auth come nella dispensa 46: adapter Prisma (`postgresql`), `emailAndPassword`, `trustedOrigins`, cors con credenziali; tabelle di Better Auth create con la migrazione
@@ -32,7 +34,7 @@ Da fare.
 
 ## Decisioni prese
 - Backend nella sottocartella `server/`, frontend dove sta oggi: nessuno spostamento dei file esistenti.
-- Login con Better Auth invece di Supabase Auth, per allineare il progetto allo stack del corso; possibile perché non ci sono utenti reali (proposta, [ADR 0005](../ADR/0005-backend-express-better-auth.md)).
+- Login con Better Auth invece di Supabase Auth, per allineare il progetto allo stack del corso; possibile perché non ci sono utenti reali ([ADR 0005](../ADR/0005-backend-express-better-auth.md)).
 - Lavoro fatto da Claude, non delegato: introduce un pezzo nuovo nell'architettura.
 
 ## Problemi aperti

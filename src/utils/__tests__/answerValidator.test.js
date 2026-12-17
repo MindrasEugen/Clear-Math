@@ -1,6 +1,5 @@
 /**
  * Test per src/utils/answerValidator.js
- * Test basati sull'interfaccia esatta del codice - NON modificare il sorgente
  */
 
 import { describe, it, expect } from 'vitest';
@@ -133,7 +132,8 @@ describe('answerValidator.js', () => {
         const exercise = { answer: { value: '15' } };
         expect(isAnswerCorrect('15', exercise)).toBe(true);
         expect(isAnswerCorrect(' 15 ', exercise)).toBe(true);
-        expect(isAnswerCorrect('15.0', exercise)).toBe(false); // Diverso
+        // 15.0 e 15 sono lo stesso numero (regola degli zeri finali)
+        expect(isAnswerCorrect('15.0', exercise)).toBe(true);
       });
 
       it('deve validare risposte stringhe con spazi', () => {
@@ -153,6 +153,121 @@ describe('answerValidator.js', () => {
         expect(isAnswerCorrect('1,2,3', exercise)).toBe(true);
         expect(isAnswerCorrect('1, 2, 3', exercise)).toBe(true);
         expect(isAnswerCorrect('3,2,1', exercise)).toBe(false); // Ordine diverso
+      });
+    });
+
+    describe('Regola 1 - circa', () => {
+      it.each([
+        ['circa 43%', '43%', true],
+        ['circa 43%', 'circa 43%', true],
+        ['circa 43%', '43', true],
+        ['circa 43%', '44%', false],
+        ['valore circa 3', 'valore 3', true],
+        ['circa 3', '4', false],
+      ])('%s confrontato con %s', (expected, actual, correct) => {
+        expect(isAnswerCorrect(actual, { answer: { value: expected } })).toBe(correct);
+      });
+    });
+
+    describe('Regola 2 - unità uniformate', () => {
+      it.each([
+        ['16 cm2', '16 cm²', true],
+        ['16 cm²', '16 cm2', true],
+        ['16 cm2', '16 cm', false],
+        ['12 litri', '12 l', true],
+        ['1000 l', '1000 litri', true],
+        ['5 euro', '5€', true],
+        ['5 euro', '€ 5', true],
+        ['5 euro', '5 €', true],
+        ['5 euro', '5 l', false],
+        ['F1(-7, 0), F2(7, 0)', 'F1(-7,0), F2(7,0)', true],
+        ['x^2', 'x2', false],
+        ['1 km3', '1 km³', true],
+      ])('%s confrontato con %s', (expected, actual, correct) => {
+        expect(isAnswerCorrect(actual, { answer: { value: expected } })).toBe(correct);
+      });
+    });
+
+    describe('Regola 3 - virgola decimale ed elenchi', () => {
+      it.each([
+        ['11.5', '11,5', true],
+        ['11.5', '11.6', false],
+        ['11.5', '11, 5', false],
+        ['1, 2, 3', '1,2,3', true],
+        ['2.5, 3.5', '2,5, 3,5', true],
+        ['2.5, 3.5', '2,5, 3,6', false],
+      ])('%s confrontato con %s', (expected, actual, correct) => {
+        expect(isAnswerCorrect(actual, { answer: { value: expected } })).toBe(correct);
+      });
+    });
+
+    describe('Regola 4 - zeri decimali finali', () => {
+      it.each([
+        ['9.2 euro', '9,20 euro', true],
+        ['9.2 euro', '9,20 €', true],
+        ['3.10', '3.1', true],
+        ['15.0', '15', true],
+        ['100', '10', false],
+        ['123', '0123', false],
+      ])('%s confrontato con %s', (expected, actual, correct) => {
+        expect(isAnswerCorrect(actual, { answer: { value: expected } })).toBe(correct);
+      });
+    });
+
+    describe('Regola 5 - spazi intorno ai simboli', () => {
+      it.each([
+        ['x = 2', 'x=2', true],
+        ['x = -2', 'x=-2', true],
+        ['x=-2', 'x = -2', true],
+        ['x = -2', 'x = 2', false],
+        ['-6 < x < 4', '-6<x<4', true],
+        ['-6<x<4', '-6 < x < 4', true],
+        ['64x² - 36', '64x²-36', true],
+        ['64x²-36', '64x² - 36', true],
+        ['-5', '-5', true],
+        ['-5', '5', false],
+      ])('%s confrontato con %s', (expected, actual, correct) => {
+        expect(isAnswerCorrect(actual, { answer: { value: expected } })).toBe(correct);
+      });
+    });
+
+    describe('Regola 6 - moltiplicazione', () => {
+      it.each([
+        ['2 x 3 x 3', '2×3×3', true],
+        ['2 x 3 x 3', '2*3*3', true],
+        ['2 x 3', '2x3', true],
+        ['2 x 3 x 3', '2x3x3', true],
+        ['16x^4', '16x^4', true],
+        ['3x(7x + 3)', '3x(7x+3)', true],
+        ['2 x 3', '23', false],
+        ['2 x 3 x 3', '2 x 3', false],
+        ['2 x 3', '2×4', false],
+      ])('%s confrontato con %s', (expected, actual, correct) => {
+        expect(isAnswerCorrect(actual, { answer: { value: expected } })).toBe(correct);
+      });
+    });
+
+    describe('Regola 7 - unità facoltativa', () => {
+      it.each([
+        ['9.2 euro', '9,2', true],
+        ['9.2 euro', '9,3', false],
+        ['9 cm', '9', true],
+        ['9 cm', '9cm', true],
+        ['9 cm', '9 m', false],
+        ['9 cm', '90', false],
+        ['16 cm2', '16', true],
+        ['251.2 cm³', '251,2', true],
+        ['1 km³', '1', true],
+        ['46°', '46', true],
+        ['-3°C', '-3', true],
+        ['-3°C', '3', false],
+        ['1 m (con 489 mm rimanenti)', '1', false],
+        ['62°4\'', '62', false],
+        ['2/5 e 40%', '2/5 e 40%', true],
+        ['2/5 e 40%', '2/5', false],
+        ['x = 2', '2', false],
+      ])('%s confrontato con %s', (expected, actual, correct) => {
+        expect(isAnswerCorrect(actual, { answer: { value: expected } })).toBe(correct);
       });
     });
 

@@ -22,6 +22,8 @@ Togliere piccole incoerenze trovate nei check del 2026-11-15 e del 2026-12-17.
 ## Esito
 In parte. 2026-12-17, dipendenze: `react-router-dom` 6.30.4 → 6.30.6 e `jspdf` 2.5.2 → 4.2.1 (`package.json`, `pnpm-lock.yaml`). `pnpm audit --prod` passa da 38 avvisi (2 critici, 10 alti) a 4 (1 alto), tutti su `react-router`. Verifica del PDF: la stessa scheda di prova (13 gradi, 52 esercizi, 4 pagine) generata con la versione vecchia e con quella nuova ha testi e comandi di disegno identici (1079 su 1079). Test 233/233, lint 0 errori, build ok; il file JS principale cresce di 10 kB compressi (dompurify più recente).
 
+Prova a mano dell'utente (2026-12-17): il PDF si scarica e si apre correttamente.
+
 Le altre attività restano da fare.
 
 ## Decisioni prese
@@ -30,4 +32,3 @@ Le altre attività restano da fare.
 
 ## Problemi aperti
 - 4 avvisi di `react-router` (1 alto) che richiedono la versione 7: da rivalutare.
-- Il PDF non è stato ancora scaricato dal browser e aperto a mano: il confronto è stato fatto generandolo con Node.
