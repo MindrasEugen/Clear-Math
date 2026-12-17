@@ -1,6 +1,6 @@
 # Clear-Math — Matematica per i Gradi 1-13
 
-> React 18 · Vite 5 · Bootstrap 5 · jsPDF · Supabase (login opzionale)
+> React 18 · Vite 5 · Bootstrap 5 · jsPDF · Express 5 · Better Auth · Prisma 7 · Postgres
 
 Clear-Math è un'app web educativa che copre l'intero **programma nazionale di matematica italiano**, dalla prima elementare alla quinta superiore (Gradi 1-13), seguendo le **Indicazioni Nazionali del MIM** e i **Quadri di riferimento INVALSI**.
 
@@ -10,12 +10,12 @@ Lo studente sceglie grado, argomenti e difficoltà: l'app genera una scheda di e
 
 - **13 gradi, 4 nuclei fondanti**: Numeri, Spazio e figure, Relazioni e funzioni, Dati e previsioni (Grado 13: Analisi matematica).
 - **Esercizi generati al momento**, con numeri casuali e 3 livelli di difficoltà (Basso, Medio, Avanzato) per argomento.
-- **Più forme di domanda** per lo stesso argomento (Gradi 1-4; gli altri gradi sono in lavorazione).
+- **Più forme di domanda** per lo stesso argomento (Gradi 1-5; gli altri gradi sono in lavorazione).
 - **Area di Lavoro**: risoluzione della scheda, verifica delle risposte con feedback immediato, barra di avanzamento.
 - **Centro di Ripasso**: sfida quotidiana e statistiche dei progressi.
 - **Esportazione PDF** della scheda (domande, scelte multiple, risposte).
 - **Progressi salvati** nel browser (`localStorage`) anche senza account.
-- **Login opzionale** (email e password, Supabase Auth) per sincronizzare i progressi tra dispositivi.
+- **Account facoltativo** (email e password) con due ruoli, **studente** e **insegnante**: alla registrazione si indicano ruolo ed età; sotto i 14 anni serve la conferma di un genitore. Con l'account i progressi si salvano sul server e si ritrovano su ogni dispositivo.
 
 ## Tecnologie
 
@@ -25,30 +25,44 @@ Lo studente sceglie grado, argomenti e difficoltà: l'app genera una scheda di e
 | Build | Vite 5 |
 | Stato | Context API (`AppContext`, `AuthContext`) |
 | PDF | jsPDF |
-| Login e cloud | Supabase Auth + Postgres (tabella `AAA1_user_progress`, Row Level Security) |
-| Qualità | Vitest (test), ESLint 9 (lint) |
+| Server | Node 24 + Express 5 (cartella `server/`) |
+| Login | Better Auth (email e password, sessione in un cookie) |
+| Database | Postgres con Prisma 7: Docker in locale, Supabase (schema `aaa1`) online |
+| Qualità | Vitest e Supertest (test), ESLint 9 (lint) |
 | Font e icone | Quicksand, Lexend (adatto a chi ha DSA), Material Symbols, Remix Icon |
 
 ## Avvio in locale
 
-Prerequisiti: Node.js 18+ e [pnpm](https://pnpm.io/).
+Prerequisiti: Node.js 24+, [pnpm](https://pnpm.io/) e, per il server, Docker Desktop.
+
+### Solo il frontend (senza account)
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-L'app si apre su `http://localhost:3000`.
+L'app si apre su `http://localhost:3000` e funziona già: i progressi restano nel browser. Login e registrazione
+mostrano "servizio non raggiungibile" finché il server non è acceso.
 
-### Login e sync cloud (facoltativo)
+### Con il server (account e progressi salvati)
 
-Senza configurazione l'app funziona già, con i progressi salvati solo nel browser. Per attivare il login:
+In un secondo terminale, nella cartella `server/`:
 
-1. copiare `.env.example` in `.env` (già escluso da git);
-2. inserire `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` del progetto Supabase;
-3. creare la tabella con `supabase/schema/AAA1_user_progress.sql`.
+```bash
+pnpm install
+cp .env.example .env      # poi scegli le due password del Postgres locale e il segreto (istruzioni nel file)
+pnpm db:up                # avvia Postgres in Docker (porta 54331)
+pnpm db:migrate           # crea le tabelle nel database locale
+pnpm dev                  # server su http://localhost:4000
+```
 
-Dopo la registrazione bisogna confermare l'indirizzo email prima di poter accedere.
+Vite inoltra le chiamate `/api` al server (proxy in `vite.config.js`), quindi il frontend non ha bisogno di
+variabili d'ambiente. Nessun segreto sta nel frontend.
+
+Online le tabelle stanno nello schema `aaa1` del progetto Supabase, con il prefisso `AAA1_clearmath_`. Le
+migrazioni si applicano lì con `pnpm db:deploy`, dopo aver impostato gli indirizzi di Supabase al posto di quelli
+locali (mai `pnpm db:migrate` su Supabase: il comando si rifiuta se l'indirizzo non è locale).
 
 ## Comandi
 
@@ -61,20 +75,31 @@ Dopo la registrazione bisogna confermare l'indirizzo email prima di poter accede
 | `pnpm test:watch` | test in modalità watch |
 | `pnpm lint` / `pnpm lint:fix` | controllo (e correzione automatica) con ESLint |
 
+Nella cartella `server/`:
+
+| Comando | Cosa fa |
+|---|---|
+| `pnpm dev` | server Express con riavvio automatico |
+| `pnpm test` | test del server sul database `clearmath_test` (Docker) |
+| `pnpm lint` | ESLint del server |
+| `pnpm db:up` | avvia il Postgres locale in Docker |
+| `pnpm db:migrate` | nuova migrazione sul database locale (solo sviluppo) |
+| `pnpm db:deploy` | applica le migrazioni esistenti (Supabase) |
+
 ## Struttura del progetto
 
 ```
 src/
-├── App.jsx                 # rotte: /, /dashboard, /workspace, /review, /login, /signup, /reset-password
+├── App.jsx                 # rotte: /, /dashboard, /workspace, /review, /login, /signup
 ├── main.jsx
 ├── components/             # Header, Sidebar, Footer, Layout, AuthLayout, GradeSelector,
 │   │                       # TopicCard, DifficultySelector, TopicDifficultySelector
 │   ├── common/             # Button, Card, Modal
 │   └── navigation/         # Breadcrumb
-├── pages/                  # Dashboard, Workspace, Review, Login, Signup, ResetPassword
+├── pages/                  # Dashboard, Workspace, Review, Login, Signup
 ├── context/
 │   ├── AppContext.jsx      # grado, argomenti, esercizi, risposte, progressi
-│   └── AuthContext.jsx     # sessione Supabase
+│   └── AuthContext.jsx     # sessione Better Auth (utente con ruolo ed età)
 ├── data/
 │   ├── constants.js        # difficoltà, numero di esercizi per grado
 │   └── curriculum/         # grade1/ ... grade13/: un file per nucleo + index.js
@@ -86,10 +111,21 @@ src/
 │   └── random.js           # numeri casuali con seed
 ├── services/
 │   ├── pdfService.js       # esportazione PDF
-│   └── supabaseClient.js
+│   ├── authClient.js       # client di Better Auth
+│   └── progressService.js  # GET/PUT /api/progress
 ├── styles/index.css        # variabili CSS e stili personalizzati
 └── types/index.d.ts
-supabase/schema/            # SQL della tabella dei progressi
+server/
+├── prisma/                 # schema.prisma e migrazioni (tabelle AAA1_clearmath_*)
+├── src/
+│   ├── app.js              # Express: cors, Better Auth su /api/auth, rotte, 404, errori
+│   ├── lib/auth.js         # Better Auth: ruolo, età, conferma del genitore
+│   ├── middleware/         # requireLogin (401), requireRole (403), notFound, errorHandler
+│   ├── routers/            # /api/me, /api/progress
+│   └── services/           # accesso al database con Prisma
+├── test/                   # test con Supertest
+└── docker-compose.yml      # Postgres locale
+supabase/schema/            # SQL della vecchia tabella dei progressi (da togliere)
 ```
 
 ## Come si usa
@@ -114,7 +150,7 @@ supabase/schema/            # SQL della tabella dei progressi
 - **[CHANGELOG.md](CHANGELOG.md)** — storico dettagliato dello sviluppo.
 - **[Programma_Matematica_Italia_Gradi_1_13.md](Programma_Matematica_Italia_Gradi_1_13.md)** — programma ministeriale per grado e nucleo.
 
-Limiti noti: le risposte sono confrontate in modo esatto (dopo la normalizzazione), quindi "1/2" e "0.5" sono considerate diverse; nel PDF alcuni simboli matematici (√, π, ∞…) sono scritti a parole.
+Limiti noti: "1/2" e "0.5" sono ancora considerate risposte diverse; nel PDF alcuni simboli matematici (√, π, ∞…) sono scritti a parole; il recupero della password non c'è ancora (serve un servizio per inviare email).
 
 ## Licenza
 

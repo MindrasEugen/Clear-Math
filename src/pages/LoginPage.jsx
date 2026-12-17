@@ -28,7 +28,7 @@ export default function LoginPage() {
 
       {!isAuthAvailable && (
         <Alert variant="warning">
-          Il servizio di login non è al momento disponibile. Puoi comunque usare l’app senza account: i tuoi progressi resteranno salvati su questo dispositivo.
+          Il servizio di login non è raggiungibile al momento. Puoi comunque usare l’app senza account: i tuoi progressi resteranno salvati su questo dispositivo.
         </Alert>
       )}
 
@@ -62,14 +62,10 @@ export default function LoginPage() {
         </Button>
       </Form>
 
-      <div className="d-flex justify-content-between">
-        <Button variant="link" className="p-0" onClick={() => navigate('/signup')}>
-          Non hai un account? Registrati
-        </Button>
-        <Button variant="link" className="p-0" onClick={() => navigate('/reset-password')}>
-          Password dimenticata?
-        </Button>
-      </div>
+      {/* Recupero della password: non ancora disponibile (serve un servizio per inviare email, Tappa 11) */}
+      <Button variant="link" className="p-0" onClick={() => navigate('/signup')}>
+        Non hai un account? Registrati
+      </Button>
     </Card>
   );
 }

@@ -2,10 +2,10 @@ import React, { createContext, useState, useContext, useEffect, useRef } from 'r
 import { getGradeTopics } from '../data/curriculum/index.js';
 import { DIFFICULTY, VIEWS } from '../data/constants.js';
 import { useAuthContext } from './AuthContext.jsx';
-import { supabase, isSupabaseConfigured } from '../services/supabaseClient.js';
-import { toCloudRow, fromCloudRow } from '../utils/cloudProgressMapper.js';
+import { toProgressPayload, fromProgressPayload } from '../utils/cloudProgressMapper.js';
+import { fetchProgress, saveProgress } from '../services/progressService.js';
 
-// Ritardo di debounce prima di salvare i progressi su Supabase dopo un cambiamento
+// Ritardo di debounce prima di salvare i progressi sul server dopo un cambiamento
 const CLOUD_SYNC_DEBOUNCE_MS = 1500;
 
 /**
@@ -134,7 +134,7 @@ export function AppProvider({ children }) {
     localStorage.setItem('progressStats', JSON.stringify(progressStats));
   }, [progressStats]);
 
-  // --- Sincronizzazione cloud opzionale (Supabase Auth) ---
+  // --- Sincronizzazione opzionale dei progressi sul server (Better Auth, ADR 0005) ---
   // Il login e' opzionale: senza utente autenticato tutto continua a funzionare
   // solo con gli useEffect di localStorage sopra, invariati.
   const { user, authLoading } = useAuthContext();
@@ -147,7 +147,7 @@ export function AppProvider({ children }) {
   // locale con quella (il cloud vince); altrimenti crea la riga cloud a partire
   // dallo stato locale corrente, per non perdere il lavoro fatto da anonimo.
   useEffect(() => {
-    if (authLoading || !user || !isSupabaseConfigured) return;
+    if (authLoading || !user) return;
     if (hydratedUserIdRef.current === user.id) return;
 
     let cancelled = false;
@@ -155,21 +155,12 @@ export function AppProvider({ children }) {
 
     (async () => {
       try {
-        const { data, error } = await supabase
-          .from('AAA1_user_progress')
-          .select('*')
-          .eq('user_id', user.id)
-          .maybeSingle();
+        const data = await fetchProgress();
 
         if (cancelled) return;
 
-        if (error) {
-          console.error('Errore nel caricamento dei progressi cloud:', error);
-          return;
-        }
-
         if (data) {
-          const cloudState = fromCloudRow(data);
+          const cloudState = fromProgressPayload(data);
           const today = new Date().toLocaleDateString('it-IT');
           const stats = cloudState.progressStats.lastActiveDate !== today
             ? { ...cloudState.progressStats, completedToday: 0, correctToday: 0, lastActiveDate: today }
@@ -184,8 +175,7 @@ export function AppProvider({ children }) {
           setRecordedExerciseIds(cloudState.recordedExerciseIds);
           setProgressStats(stats);
         } else {
-          const { error: insertError } = await supabase.from('AAA1_user_progress').insert(toCloudRow({
-            userId: user.id,
+          await saveProgress(toProgressPayload({
             selectedGrade,
             selectedTopics,
             globalDiff,
@@ -194,7 +184,6 @@ export function AppProvider({ children }) {
             recordedExerciseIds,
             progressStats
           }));
-          if (insertError) console.error('Errore nella creazione dei progressi cloud:', insertError);
         }
       } catch (err) {
         console.error('Errore nella sincronizzazione cloud:', err);
@@ -219,7 +208,7 @@ export function AppProvider({ children }) {
   // solo se un utente e' autenticato. "Ultimo salvataggio vince" tra dispositivi:
   // nessun merge, scelta adeguata per un'app personale usata da un device alla volta.
   useEffect(() => {
-    if (authLoading || !user || !isSupabaseConfigured) return;
+    if (authLoading || !user) return;
     if (skipNextSaveRef.current) {
       skipNextSaveRef.current = false;
       return;
@@ -227,8 +216,7 @@ export function AppProvider({ children }) {
 
     if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
     saveTimeoutRef.current = setTimeout(() => {
-      supabase.from('AAA1_user_progress').upsert(toCloudRow({
-        userId: user.id,
+      saveProgress(toProgressPayload({
         selectedGrade,
         selectedTopics,
         globalDiff,
@@ -236,8 +224,8 @@ export function AppProvider({ children }) {
         studentAnswers,
         recordedExerciseIds,
         progressStats
-      })).then(({ error }) => {
-        if (error) console.error('Errore nel salvataggio dei progressi cloud:', error);
+      })).catch((err) => {
+        console.error('Errore nel salvataggio dei progressi sul server:', err);
       });
     }, CLOUD_SYNC_DEBOUNCE_MS);
 

@@ -1,0 +1,39 @@
+{
+  "name": "clear-math-server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Backend di Clear-Math: autenticazione (Better Auth), ruoli e progressi",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "db:up": "docker compose up -d",
+    "db:generate": "prisma generate",
+    "db:migrate": "node scripts/local-db.js && prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "better-auth": "^1.7.30",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "auth": "1.7.30",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prisma": "7.10.1",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}

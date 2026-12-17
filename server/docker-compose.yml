@@ -1,0 +1,17 @@
+# Postgres locale per sviluppo, migrazioni e test automatici (solo dati inventati).
+# Le password arrivano da server/.env (vedi .env.example). Porta 54331: le altre app usano 54322 e 54329.
+name: clear-math
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${LOCAL_PG_SUPERUSER_PASSWORD:?imposta LOCAL_PG_SUPERUSER_PASSWORD in server/.env}
+      PRISMA_DB_PASSWORD: ${LOCAL_PG_PRISMA_PASSWORD:?imposta LOCAL_PG_PRISMA_PASSWORD in server/.env}
+    ports:
+      - '127.0.0.1:54331:5432'
+    volumes:
+      - ./docker/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+      - clear-math-pg:/var/lib/postgresql/data
+
+volumes:
+  clear-math-pg:

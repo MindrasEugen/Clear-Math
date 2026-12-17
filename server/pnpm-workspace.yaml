@@ -1,0 +1,4 @@
+# Il server è un progetto pnpm separato dal frontend (cartella radice).
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true

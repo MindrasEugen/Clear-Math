@@ -1,105 +1,66 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
-import { supabase, isSupabaseConfigured } from '../services/supabaseClient.js';
+import React, { createContext, useState, useContext } from 'react';
+import { authClient } from '../services/authClient.js';
 
 /**
- * Contesto di autenticazione ClearMath.
- * Gestisce identita (utente/sessione) tramite Supabase Auth (email/password).
- * Il login e' opzionale: se Supabase non e' configurato, tutte le funzioni
- * restituiscono un errore leggibile senza mai lanciare eccezioni.
+ * Contesto di autenticazione di Clear-Math (Better Auth, ADR 0005).
+ * user contiene anche role ('student' | 'teacher') ed age: servono all'interfaccia
+ * per mostrare o nascondere parti, ma il controllo vero lo fa sempre il server.
+ * Il login resta facoltativo: senza account l'app funziona come ospite (studente).
  */
 
 const AuthContext = createContext();
 
-const NOT_CONFIGURED_ERROR = 'Servizio di autenticazione non disponibile al momento.';
+const SERVER_DOWN_ERROR = 'Servizio di autenticazione non raggiungibile. Riprova tra poco.';
+
+/** Traduce gli errori di Better Auth più comuni; per gli altri usa il messaggio del server. */
+function toItalian(error) {
+  if (!error) return null;
+  const byCode = {
+    INVALID_EMAIL_OR_PASSWORD: 'Email o password non corretti.',
+    USER_ALREADY_EXISTS: 'Esiste già un account con questa email.',
+    USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: 'Esiste già un account con questa email.',
+    PASSWORD_TOO_SHORT: 'La password è troppo corta (almeno 8 caratteri).',
+    INVALID_EMAIL: 'Email non valida.'
+  };
+  if (error.status === 429) return 'Troppi tentativi: aspetta qualche minuto e riprova.';
+  return byCode[error.code] ?? error.message ?? SERVER_DOWN_ERROR;
+}
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [session, setSession] = useState(null);
-  const [authLoading, setAuthLoading] = useState(isSupabaseConfigured);
+  const { data: session, isPending, error: sessionError } = authClient.useSession();
   const [authError, setAuthError] = useState(null);
 
-  useEffect(() => {
-    if (!isSupabaseConfigured) return;
-
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setUser(data.session?.user ?? null);
-      setAuthLoading(false);
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setSession(newSession);
-      setUser(newSession?.user ?? null);
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
-
-  const signUp = async (email, password) => {
+  // Esegue una chiamata a Better Auth e restituisce { error } con un messaggio leggibile
+  const run = async (call) => {
     setAuthError(null);
-    if (!isSupabaseConfigured) {
-      setAuthError(NOT_CONFIGURED_ERROR);
-      return { error: NOT_CONFIGURED_ERROR };
+    try {
+      const { error } = await call();
+      const message = toItalian(error);
+      if (message) setAuthError(message);
+      return { error: message };
+    } catch {
+      setAuthError(SERVER_DOWN_ERROR);
+      return { error: SERVER_DOWN_ERROR };
     }
-    const { error } = await supabase.auth.signUp({ email, password });
-    if (error) setAuthError(error.message);
-    return { error: error?.message ?? null };
   };
 
-  const signIn = async (email, password) => {
-    setAuthError(null);
-    if (!isSupabaseConfigured) {
-      setAuthError(NOT_CONFIGURED_ERROR);
-      return { error: NOT_CONFIGURED_ERROR };
-    }
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) setAuthError(error.message);
-    return { error: error?.message ?? null };
-  };
+  /** Registrazione: ruolo, età e conferma del genitore vengono controllati anche dal server. */
+  const signUp = ({ name, email, password, role, age, parentalConsent }) =>
+    run(() => authClient.signUp.email({ name, email, password, role, age, parentalConsent }));
 
-  const signOut = async () => {
-    setAuthError(null);
-    if (!isSupabaseConfigured) return { error: NOT_CONFIGURED_ERROR };
-    const { error } = await supabase.auth.signOut();
-    if (error) setAuthError(error.message);
-    return { error: error?.message ?? null };
-  };
+  const signIn = (email, password) => run(() => authClient.signIn.email({ email, password }));
 
-  const resetPasswordForEmail = async (email) => {
-    setAuthError(null);
-    if (!isSupabaseConfigured) {
-      setAuthError(NOT_CONFIGURED_ERROR);
-      return { error: NOT_CONFIGURED_ERROR };
-    }
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`
-    });
-    if (error) setAuthError(error.message);
-    return { error: error?.message ?? null };
-  };
-
-  const updatePassword = async (newPassword) => {
-    setAuthError(null);
-    if (!isSupabaseConfigured) {
-      setAuthError(NOT_CONFIGURED_ERROR);
-      return { error: NOT_CONFIGURED_ERROR };
-    }
-    const { error } = await supabase.auth.updateUser({ password: newPassword });
-    if (error) setAuthError(error.message);
-    return { error: error?.message ?? null };
-  };
+  const signOut = () => run(() => authClient.signOut());
 
   const value = {
-    user,
-    session,
-    authLoading,
+    user: session?.user ?? null,
+    authLoading: isPending,
     authError,
-    isAuthAvailable: isSupabaseConfigured,
+    // false solo se il server non risponde
+    isAuthAvailable: !sessionError,
     signUp,
     signIn,
-    signOut,
-    resetPasswordForEmail,
-    updatePassword
+    signOut
   };
 
   return (

@@ -14,7 +14,7 @@ Ultima modifica: 2026-12-17
 | 08 | [Test dedicati per i gradi scoperti](17-tappa-08-test-gradi-scoperti.md) | ☐ |
 | 09 | [PDF con simboli matematici veri](18-tappa-09-pdf-font-unicode.md) | ☐ |
 | 10 | [Validatore delle risposte più tollerante](19-tappa-10-validatore.md) | ☑ |
-| 11 | [Backend Express e progressi dal server](20-tappa-11-backend.md) | ☐ |
+| 11 | [Backend Express e progressi dal server](20-tappa-11-backend.md) | ◐ |
 | 12 | [Chat tutor con Mistral](21-tappa-12-chat-tutor.md) | ☐ |
 | 13 | [Stile proprio (design system)](22-tappa-13-design-system.md) | ☐ |
 | 14 | [Nuova interfaccia, via Bootstrap](23-tappa-14-interfaccia.md) | ☐ |
@@ -22,5 +22,6 @@ Ultima modifica: 2026-12-17
 | 11.1 | [Esercizi generati e controllati dal server](25-tappa-11-1-esercizi-dal-server.md) | ☐ |
 | 16 | [Centro ripasso legato al grado](26-tappa-16-ripasso-per-grado.md) | ☐ |
 | 17 | [Area insegnante: soluzioni e passaggi](27-tappa-17-area-insegnante.md) | ☐ |
+| 18 | [Archivio degli esercizi senza duplicati (procedimento da definire)](28-tappa-18-archivio-esercizi.md) | ☐ |
 
-**Ordine di lavoro** (aggiornato il 2026-12-17 con i ruoli studente/insegnante): Tappa 04 fino al Grado 5, poi pausa → 10 → 11 → 11.1 → 16 → 12 → 17 (grado pilota) → 13 → 14 → ripresa della Tappa 04 (Gradi 6-13, con la 05 e i passaggi della 17) → 15. Le tappe 06-09 si inseriscono dove servono (la 07 dopo la 14, quando il bundle è stabile).
+**Ordine di lavoro** (aggiornato il 2026-12-17 con i ruoli studente/insegnante): Tappa 04 fino al Grado 5, poi pausa → 10 → 11 → 11.1 → 16 → 12 → 17 (grado pilota) → 13 → 14 → ripresa della Tappa 04 (Gradi 6-13, con la 05 e i passaggi della 17) → 15. La 18 (archivio degli esercizi) si colloca quando l'utente avrà definito il procedimento, probabilmente insieme o subito dopo la 11.1. Le tappe 06-09 si inseriscono dove servono (la 07 dopo la 14, quando il bundle è stabile).

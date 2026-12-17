@@ -19,4 +19,5 @@ Alternativa considerata: tenere Supabase Auth e verificarne il token nel backend
 - Progetto allineato allo stack standard: le stesse regole e gli stessi esempi delle dispense valgono anche qui.
 - Da riscrivere: pagine di login, registrazione e recupero password, `AuthContext.jsx`. Il recupero password per email va configurato a mano (con Supabase Auth era già pronto).
 - La tabella `AAA1_user_progress` (legata agli utenti di Supabase Auth) si sostituisce con un model Prisma legato all'utente di Better Auth: nessun dato reale da migrare.
-- Quando sarà accettata, l'ADR 0001 passa a "sostituita da ADR 0005".
+- L'ADR 0001 è passata a "sostituita da ADR 0005" con la Tappa 11 (2026-12-17).
+- In locale si lavora su un Postgres in Docker, non su Supabase ([ADR 0011](0011-postgres-locale-in-docker.md)).

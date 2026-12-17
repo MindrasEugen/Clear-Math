@@ -1,6 +1,6 @@
 # 0001 — Supabase Auth dal frontend, senza backend Express
 
-**Stato:** accettata
+**Stato:** sostituita da [ADR 0005](0005-backend-express-better-auth.md) (2026-12-17)
 **Data:** 2026-09-02
 **Commit:** `5519176`
 

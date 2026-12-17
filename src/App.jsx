@@ -10,7 +10,6 @@ import WorkspacePage from './pages/WorkspacePage';
 import ReviewPage from './pages/ReviewPage';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
-import ResetPasswordPage from './pages/ResetPasswordPage';
 
 /**
  * Applicazione principale ClearMath
@@ -50,11 +49,6 @@ function App() {
             <Route path="/signup" element={
               <AuthLayout>
                 <SignupPage />
-              </AuthLayout>
-            } />
-            <Route path="/reset-password" element={
-              <AuthLayout>
-                <ResetPasswordPage />
               </AuthLayout>
             } />
             {/* Fallback per route sconosciute */}

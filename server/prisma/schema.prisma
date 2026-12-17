@@ -1,0 +1,105 @@
+// Clear-Math — modello dati del server.
+// Tutte le tabelle hanno il prefisso AAA1_clearmath_ e stanno nello schema aaa1 (ADR 0005):
+// il progetto Supabase è condiviso con altre app.
+// Il controllo degli accessi sta nelle rotte Express (filtro per userId, ruolo): la RLS è solo una difesa in più.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Better Auth (generati con `pnpm exec auth generate`, poi rinominati con @@map) ───
+
+model User {
+  id              String    @id
+  name            String
+  email           String
+  emailVerified   Boolean   @default(false)
+  image           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  role            String    @default("student")
+  age             Int
+  // Ruolo, età e conferma del genitore: controllati in src/lib/auth.js (ADR 0008)
+  parentalConsent Boolean   @default(false)
+  sessions        Session[]
+  accounts        Account[]
+  progress        Progress?
+
+  @@unique([email])
+  @@map("AAA1_clearmath_User")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("AAA1_clearmath_Session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("AAA1_clearmath_Account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("AAA1_clearmath_Verification")
+}
+
+// ─── Clear-Math ─────────────────────────────────────────────────────
+
+// Progressi di un utente: una riga per utente, salvata dal frontend (ultimo salvataggio vince, ADR 0002).
+// Sostituisce la vecchia tabella public.AAA1_user_progress legata a Supabase Auth.
+model Progress {
+  userId              String   @id
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  selectedGrade       Int      @default(1)
+  selectedTopics      Json     @default("[]")
+  globalDiff          String   @default("low")
+  topicDiffs          Json     @default("{}")
+  studentAnswers      Json     @default("{}")
+  recordedExerciseIds Json     @default("[]")
+  progressStats       Json     @default("{}")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@map("AAA1_clearmath_Progress")
+}

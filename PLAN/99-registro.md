@@ -17,3 +17,5 @@ Ultima modifica: 2026-12-17
 - 2026-12-17 — Tappa 10 completata: validatore tollerante (virgola, unità facoltativa, "circa", spazi intorno ai simboli). PDF provato dall'utente: ok.
 - 2026-12-17 — Visione dell'utente: ruoli studente/insegnante, soluzioni solo sul server, Centro ripasso per grado. Nuove tappe 11.1, 16, 17 e ADR 0008-0010.
 - 2026-12-17 — Decisi: selettore del grado in due passi (scuola, poi anno) nella Tappa 14; conferma del genitore sotto i 14 anni nella Tappa 11.
+- 2026-12-17 — Tappa 11, parte locale: server Express + Prisma 7 + Better Auth in `server/`, Postgres in Docker, ruoli ed età, conferma del genitore, progressi dal server, Supabase tolto dal frontend. 22 test del server; prova nel browser riuscita.
+- 2026-12-17 — Nuova Tappa 18: archivio degli esercizi senza duplicati (idea dell'utente, procedimento da definire).

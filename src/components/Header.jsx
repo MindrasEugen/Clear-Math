@@ -164,7 +164,7 @@ export default function Header() {
             user ? (
               <div className="d-none d-md-flex align-items-center gap-2 ms-2 ps-2 border-start">
                 <span className="text-secondary" style={{ fontSize: '13px' }} title={user.email}>
-                  {user.email}
+                  {user.name} · {user.role === 'teacher' ? 'Insegnante' : 'Studente'}
                 </span>
                 <Button variant="outline-secondary" size="sm" onClick={handleSignOut}>
                   Esci

@@ -1,7 +1,7 @@
 /**
- * Conversioni pure tra lo stato di AppContext (in memoria, con Set) e la riga
- * Postgres di "AAA1_user_progress" (JSON-serializzabile, con array).
- * Isolate qui per essere testabili senza mockare il client Supabase.
+ * Conversioni pure tra lo stato di AppContext (in memoria, con Set) e i progressi
+ * scambiati con il server (GET/PUT /api/progress, JSON con array).
+ * Isolate qui per essere testabili senza server.
  */
 
 const DEFAULT_PROGRESS_STATS = {
@@ -14,7 +14,6 @@ const DEFAULT_PROGRESS_STATS = {
 
 /**
  * @param {{
- *   userId: string,
  *   selectedGrade: number,
  *   selectedTopics: Set<string>,
  *   globalDiff: string,
@@ -24,31 +23,30 @@ const DEFAULT_PROGRESS_STATS = {
  *   progressStats: object
  * }} appState
  */
-export function toCloudRow(appState) {
+export function toProgressPayload(appState) {
   return {
-    user_id: appState.userId,
-    selected_grade: appState.selectedGrade,
-    selected_topics: Array.from(appState.selectedTopics ?? []),
-    global_diff: appState.globalDiff,
-    topic_diffs: appState.topicDiffs ?? {},
-    student_answers: appState.studentAnswers ?? {},
-    recorded_exercise_ids: Array.from(appState.recordedExerciseIds ?? []),
-    progress_stats: appState.progressStats ?? DEFAULT_PROGRESS_STATS
+    selectedGrade: appState.selectedGrade,
+    selectedTopics: Array.from(appState.selectedTopics ?? []),
+    globalDiff: appState.globalDiff,
+    topicDiffs: appState.topicDiffs ?? {},
+    studentAnswers: appState.studentAnswers ?? {},
+    recordedExerciseIds: Array.from(appState.recordedExerciseIds ?? []),
+    progressStats: { ...DEFAULT_PROGRESS_STATS, ...appState.progressStats }
   };
 }
 
 /**
- * @param {object} row Riga letta da "AAA1_user_progress"
+ * @param {object} saved Progressi restituiti dal server
  */
-export function fromCloudRow(row) {
-  if (!row) return null;
+export function fromProgressPayload(saved) {
+  if (!saved) return null;
   return {
-    selectedGrade: row.selected_grade ?? 1,
-    selectedTopics: new Set(row.selected_topics ?? []),
-    globalDiff: row.global_diff ?? 'low',
-    topicDiffs: row.topic_diffs ?? {},
-    studentAnswers: row.student_answers ?? {},
-    recordedExerciseIds: new Set(row.recorded_exercise_ids ?? []),
-    progressStats: row.progress_stats ?? DEFAULT_PROGRESS_STATS
+    selectedGrade: saved.selectedGrade ?? 1,
+    selectedTopics: new Set(saved.selectedTopics ?? []),
+    globalDiff: saved.globalDiff ?? 'low',
+    topicDiffs: saved.topicDiffs ?? {},
+    studentAnswers: saved.studentAnswers ?? {},
+    recordedExerciseIds: new Set(saved.recordedExerciseIds ?? []),
+    progressStats: { ...DEFAULT_PROGRESS_STATS, ...saved.progressStats }
   };
 }
