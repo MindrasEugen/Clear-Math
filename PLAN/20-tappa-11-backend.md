@@ -9,7 +9,7 @@ Aggiungere un backend (cartella `server/`) con lo stack standard: Node + Express
 - [ ] Con l'utente: utente del database dedicato su Supabase e indirizzo del pooler scritti dall'utente in `server/.env` (mai in chat); `pnpm db:deploy` crea le tabelle in `aaa1`. Stesso progetto Supabase di oggi (deciso il 2026-12-17)
 - [x] Postgres locale in Docker per sviluppo, migrazioni e test (porta 54331, database `clearmath_dev` e `clearmath_test`), come in luxur-servce; su Supabase le migrazioni si applicano con `prisma migrate deploy` (deciso il 2026-12-17)
 - [x] Schema Postgres dedicato `aaa1`, tabelle `AAA1_clearmath_<Nome>` con `@@map` (deciso il 2026-12-17): il progetto è condiviso con altre app
-- [ ] A fine tappa: tolta la vecchia tabella `public.AAA1_user_progress` (vuota)
+- [x] A fine tappa: tolta la vecchia tabella `public.AAA1_user_progress` (vuota) con la sua funzione `AAA1_set_updated_at`, e la cartella `supabase/schema/` (2026-12-17, con il via dell'utente)
 - [x] `server/` con il suo `package.json` (`"type": "module"`, `node --watch`), cartelle `routers/`, `middleware/`, `services/`, `models/`; `import 'dotenv/config'` per primo; `.env` nel `.gitignore`
 - [x] Prisma 7: `schema.prisma` con `provider = "postgresql"`, `prisma.config.js`, `src/lib/prisma.js` con l'adapter Postgres; ciclo `validate` → `migrate dev` → `generate`
 - [x] Better Auth come nella dispensa 46: adapter Prisma (`postgresql`), `emailAndPassword`, `trustedOrigins`, cors con credenziali; tabelle di Better Auth create con la migrazione
@@ -54,11 +54,11 @@ File tolti: `src/services/supabaseClient.js`, `src/pages/ResetPasswordPage.jsx`.
 - Postgres locale in Docker per sviluppo e test, Supabase solo con `migrate deploy` (scelta dell'utente, [ADR 0011](../ADR/0011-postgres-locale-in-docker.md)).
 - Regole della registrazione: ruolo ed età controllati dal server in un hook di Better Auth, non modificabili dopo; insegnante solo da 18 anni; recupero password rimandato ([ADR 0012](../ADR/0012-regole-della-registrazione.md)).
 - Nei test il controllo dell'origine di Better Auth resta acceso (`disableOriginCheck: false`): da solo si spegnerebbe con `NODE_ENV=test` e i test non proverebbero la protezione vera.
+- Cancellazione su Supabase fatta solo dopo un controllo: 0 righe, nessuna vista o chiave esterna collegata, funzione `AAA1_set_updated_at` usata solo dal trigger della tabella. `drop` senza `CASCADE`, per fermarsi se qualcosa di imprevisto ne dipendeva. Dopo: nessun oggetto "AAA1" rimasto, tabelle delle altre app intatte.
 - Dati di prova del browser: account "Bimbo Prova" solo nel database locale `clearmath_dev`.
 
 ## Problemi aperti
 - **Supabase non ancora collegato**: serve un utente del database dedicato e l'indirizzo del pooler in `server/.env` (azione dell'utente), poi `pnpm db:deploy`. Finché non c'è, la tappa resta in corso.
-- Vecchia tabella `public.AAA1_user_progress` ancora su Supabase (vuota): da cancellare con la conferma dell'utente, insieme alla cartella `supabase/schema/`.
 - Recupero della password assente: chi la dimentica non può rientrare ([ADR 0012](../ADR/0012-regole-della-registrazione.md)).
 - Limite dei tentativi di login: Better Auth lo attiva da solo solo in produzione e in memoria; da rivedere quando si sceglie l'hosting.
 - Hosting del backend da scegliere prima del primo rilascio.

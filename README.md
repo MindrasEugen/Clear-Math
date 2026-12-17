@@ -125,7 +125,6 @@ server/
 │   └── services/           # accesso al database con Prisma
 ├── test/                   # test con Supertest
 └── docker-compose.yml      # Postgres locale
-supabase/schema/            # SQL della vecchia tabella dei progressi (da togliere)
 ```
 
 ## Come si usa
