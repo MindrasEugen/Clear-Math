@@ -16,7 +16,7 @@ Ultima modifica: 2026-12-17
 | 10 | [Validatore delle risposte più tollerante](19-tappa-10-validatore.md) | ☑ |
 | 11 | [Backend Express e progressi dal server](20-tappa-11-backend.md) | ◐ |
 | 12 | [Chat tutor con Mistral](21-tappa-12-chat-tutor.md) | ☐ |
-| 13 | [Stile proprio (design system)](22-tappa-13-design-system.md) | ☐ |
+| 13 | [Stile proprio (design system)](22-tappa-13-design-system.md) | ◐ |
 | 14 | [Nuova interfaccia, via Bootstrap](23-tappa-14-interfaccia.md) | ☐ |
 | 15 | [Riordino dei generatori](24-tappa-15-riordino-generatori.md) | ☐ |
 | 11.1 | [Esercizi generati e controllati dal server](25-tappa-11-1-esercizi-dal-server.md) | ☐ |
