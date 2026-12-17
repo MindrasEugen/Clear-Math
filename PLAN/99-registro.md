@@ -1,6 +1,6 @@
 # Registro
 
-Ultima modifica: 2026-11-15
+Ultima modifica: 2026-12-17
 
 - 2026-08-05 — Progetto avviato, programma ministeriale e primo `PLAN.md`.
 - 2026-08-06 — Fondamenta (componenti comuni, curriculum e generatori del Grado 1).
@@ -10,3 +10,4 @@ Ultima modifica: 2026-11-15
 - 2026-09-01 — Gradi 11-13 completi.
 - 2026-09-02 — Login Supabase e sync cloud; varietà degli enunciati Gradi 1-4.
 - 2026-11-15 — Check del progetto (test, lint, build, testi). `PLAN.md` diviso nella cartella `PLAN/`; create `ADR/` e `audit/`; README riscritto. Nuove tappe 05-09 dai risultati del check.
+- 2026-12-17 — Nuovo check del progetto ([audit](../audit/2026-12-17-progetto-audit.md)): test, lint, build ok; accenti Gradi 1-4 registrati come fatti; aggiunti alle tappe 05 e 06 testi del curriculum, dipendenze vulnerabili e sourcemap.
