@@ -22,7 +22,7 @@ function makeExercise(topicId, i, { question, answer, difficulty, hints, generat
     points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
     estimatedTime: 4,
     hints: hints || [],
-    solution: `La risposta corretta e: ${answer}`,
+    solution: `La risposta corretta è: ${answer}`,
     metadata: {
       author: 'ClearMath Generator',
       createdAt: new Date().toISOString(),
@@ -44,25 +44,65 @@ export function generateAnalisiStatisticaExercises(topicId, difficulty = DIFFICU
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
-      const intervistati = randomInt(10, 30);
-      const campioneScuola = randomInt(300, 1000);
-      question = `Un'indagine su ${intervistati} alunni di una scuola di ${campioneScuola} alunni e rappresentativa dell'intera scuola? Perche?`;
-      answer = intervistati / campioneScuola < 0.1 ? 'probabilmente no, il campione e troppo piccolo' : 'potrebbe esserlo, dipende da come e stato scelto il campione';
-      hints = ['Un campione troppo piccolo o non scelto a caso puo non rappresentare bene la popolazione'];
+      const variant = randomChoice(['campione', 'campione_inverso']);
+      const scuola = 1000;
+      const grande = randomChoice([true, false]);
+      const intervistati = grande ? randomInt(410, 600) : randomInt(10, 40);
+      switch (variant) {
+        case 'campione': {
+          question = `In una scuola di ${scuola} alunni, ${intervistati} sono intervistati. ` +
+            'Il campione supera il 40% della scuola? Rispondi sì o no.';
+          answer = grande ? 'sì' : 'no';
+          hints = ['Calcola il 40% degli alunni e confrontalo con il campione'];
+          break;
+        }
+        case 'campione_inverso': {
+          question = `In una scuola di ${scuola} alunni, ${intervistati} sono intervistati. ` +
+            'Il campione è inferiore al 5% della scuola? Rispondi sì o no.';
+          answer = grande ? 'no' : 'sì';
+          hints = ['Calcola il 5% degli alunni e confrontalo con il campione'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      const si = randomInt(10, 40);
-      const no = randomInt(10, 40);
-      const totale = si + no;
-      const percSi = Math.round((si / totale) * 100);
-      question = `In un sondaggio, ${si} alunni su ${totale} preferiscono la matematica. Che percentuale rappresenta?`;
-      answer = `circa ${percSi}%`;
-      hints = [`Calcola ${si}/${totale} x 100`];
+      const variant = randomChoice(['percentuale', 'numero_alunni']);
+      const totale = randomChoice([20, 25, 50]);
+      const si = randomInt(1, totale - 1);
+      const percSi = (si * 100) / totale;
+      switch (variant) {
+        case 'percentuale': {
+          question = `In un sondaggio, ${si} alunni su ${totale} preferiscono la matematica. Che percentuale è?`;
+          answer = `${percSi}%`;
+          hints = [`Calcola ${si}/${totale} x 100`];
+          break;
+        }
+        case 'numero_alunni': {
+          question = `Il ${percSi}% di ${totale} alunni preferisce la matematica. Quanti alunni sono?`;
+          answer = si.toString();
+          hints = ['Moltiplica il totale per la percentuale e dividi per 100'];
+          break;
+        }
+      }
 
     } else {
-      question = 'Perche e importante che il campione di un\'indagine statistica sia scelto in modo casuale e rappresentativo?';
-      answer = 'Per evitare distorsioni (bias) che renderebbero i risultati non generalizzabili a tutta la popolazione';
-      hints = ['Un campione non casuale puo favorire certe risposte e falsare i risultati'];
+      const variant = randomChoice(['scelta_campione', 'distorsione']);
+      switch (variant) {
+        case 'scelta_campione': {
+          question = 'Per conoscere le preferenze di tutta la scuola, è meglio intervistare solo una classe ' +
+            'o alunni scelti a caso da tutte le classi? Rispondi: una classe oppure tutte le classi.';
+          answer = 'tutte le classi';
+          hints = ['Un campione scelto tra tutte le classi può rappresentare meglio la scuola'];
+          break;
+        }
+        case 'distorsione': {
+          question = 'Intervistare solo gli iscritti alla squadra di calcio può falsare ' +
+            'un sondaggio sullo sport preferito della scuola? Rispondi sì o no.';
+          answer = 'sì';
+          hints = ['Gli iscritti alla squadra condividono già un interesse'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateAnalisiStatisticaExercises' }));
@@ -79,6 +119,7 @@ export function generateTabelleIncrociateExercises(topicId, difficulty = DIFFICU
   const exercises = [];
   const righe = ['maschi', 'femmine'];
   const colonne = ['calcio', 'danza', 'nuoto'];
+  const conArticolo = { maschi: 'i maschi', femmine: 'le femmine' };
 
   for (let i = 0; i < count; i++) {
     let question, answer, hints;
@@ -93,27 +134,67 @@ export function generateTabelleIncrociateExercises(topicId, difficulty = DIFFICU
     const tabellaTesto = righe.map(r => `${r}: ` + colonne.map(c => `${c}=${valori[r][c]}`).join(', ')).join(' | ');
 
     if (difficulty === DIFFICULTY.LOW) {
-      const riga = randomChoice(righe);
+      const variant = randomChoice(['cella', 'differenza']);
       const colonna = randomChoice(colonne);
-      question = `Tabella incrociata sport-genere: ${tabellaTesto}. Quanti "${riga}" praticano "${colonna}"?`;
-      answer = valori[riga][colonna].toString();
-      hints = ['Trova la cella dove riga e colonna si incrociano'];
+      switch (variant) {
+        case 'cella': {
+          const riga = randomChoice(righe);
+          question = `Tabella incrociata sport-genere: ${tabellaTesto}. Quante persone tra ${conArticolo[riga]} praticano ${colonna}?`;
+          answer = valori[riga][colonna].toString();
+          hints = ['Trova la cella dove riga e colonna si incrociano'];
+          break;
+        }
+        case 'differenza': {
+          question = `Tabella: ${tabellaTesto}. Qual è la differenza tra maschi e femmine che praticano ${colonna}?`;
+          answer = Math.abs(valori.maschi[colonna] - valori.femmine[colonna]).toString();
+          hints = ['Sottrai il valore minore da quello maggiore'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      const colonna = randomChoice(colonne);
-      const totaleColonna = righe.reduce((sum, r) => sum + valori[r][colonna], 0);
-      question = `Tabella incrociata: ${tabellaTesto}. Quanti alunni in totale praticano "${colonna}" (maschi + femmine)?`;
-      answer = totaleColonna.toString();
-      hints = [`Somma i valori della colonna "${colonna}" per tutte le righe`];
+      const variant = randomChoice(['totale_colonna', 'totale_riga']);
+      switch (variant) {
+        case 'totale_colonna': {
+          const colonna = randomChoice(colonne);
+          const totaleColonna = righe.reduce((sum, r) => sum + valori[r][colonna], 0);
+          question = `Tabella: ${tabellaTesto}. Quanti alunni in totale praticano ${colonna}?`;
+          answer = totaleColonna.toString();
+          hints = [`Somma i valori della colonna ${colonna}`];
+          break;
+        }
+        case 'totale_riga': {
+          const riga = randomChoice(righe);
+          question = `Tabella: ${tabellaTesto}. Quanti sono in totale ${conArticolo[riga]} nei tre sport?`;
+          answer = colonne.reduce((sum, c) => sum + valori[riga][c], 0).toString();
+          hints = ['Somma i tre valori della riga'];
+          break;
+        }
+      }
 
     } else {
-      const totaleGenerale = righe.reduce((sum, r) => sum + colonne.reduce((s, c) => s + valori[r][c], 0), 0);
-      const riga = randomChoice(righe);
-      const totaleRiga = colonne.reduce((s, c) => s + valori[riga][c], 0);
-      const perc = Math.round((totaleRiga / totaleGenerale) * 100);
-      question = `Tabella incrociata: ${tabellaTesto}. Che percentuale del totale rappresentano i "${riga}"?`;
-      answer = `circa ${perc}%`;
-      hints = [`Calcola il totale dei "${riga}" diviso il totale generale, x 100`];
+      const variant = randomChoice(['frazione_totale', 'totale_escluso']);
+      switch (variant) {
+        case 'frazione_totale': {
+          const totale = righe.reduce((sum, r) => sum + colonne.reduce((s, c) => s + valori[r][c], 0), 0);
+          const riga = randomChoice(righe);
+          const parziale = colonne.reduce((sum, c) => sum + valori[riga][c], 0);
+          question = `Tabella: ${tabellaTesto}. Quale frazione del totale rappresentano ${conArticolo[riga]}? ` +
+            'Scrivi la frazione senza semplificarla.';
+          answer = `${parziale}/${totale}`;
+          hints = ['Somma la riga e dividi per il totale di tutte le celle'];
+          break;
+        }
+        case 'totale_escluso': {
+          const colonna = randomChoice(colonne);
+          const totale = righe.reduce((sum, r) => sum + colonne.reduce((s, c) => s + valori[r][c], 0), 0);
+          const esclusi = righe.reduce((sum, r) => sum + valori[r][colonna], 0);
+          question = `Tabella: ${tabellaTesto}. Quanti alunni praticano uno sport diverso da ${colonna}?`;
+          answer = (totale - esclusi).toString();
+          hints = ['Dal totale sottrai gli alunni della colonna indicata'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateTabelleIncrociateExercises' }));
@@ -133,26 +214,71 @@ export function generateProbabilitaFrazionePercentualeExercises(topicId, difficu
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
-      const totale = randomChoice([4, 5, 10, 20]);
-      const favorevoli = randomInt(1, totale - 1);
-      question = `Probabilita di ${favorevoli}/${totale}: esprimila come numero decimale`;
-      answer = (favorevoli / totale).toString();
-      hints = ['Dividi il numeratore per il denominatore'];
+      const variant = randomChoice(['decimale', 'decimale_da_percentuale']);
+
+      switch (variant) {
+        case 'decimale': {
+          const totale = randomChoice([4, 5, 10, 20]);
+          const favorevoli = randomInt(1, totale - 1);
+          question = `Probabilità di ${favorevoli}/${totale}: esprimila come numero decimale`;
+          answer = (favorevoli / totale).toString();
+          hints = ['Dividi il numeratore per il denominatore'];
+          break;
+        }
+        case 'decimale_da_percentuale': {
+          const percentuale = randomInt(1, 9) * 10;
+          question = `Una probabilità è del ${percentuale}%. Esprimila come numero decimale.`;
+          answer = (percentuale / 100).toString();
+          hints = ['Dividi la percentuale per 100'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      const totale = randomChoice([4, 5, 10, 20, 25]);
-      const favorevoli = randomInt(1, totale - 1);
-      const perc = (favorevoli / totale) * 100;
-      question = `Probabilita di ${favorevoli}/${totale}: esprimila come percentuale`;
-      answer = perc.toString() + '%';
-      hints = ['Moltiplica la frazione per 100'];
+      const variant = randomChoice(['percentuale', 'palline']);
+
+      switch (variant) {
+        case 'percentuale': {
+          const totale = randomChoice([4, 5, 10, 20, 25]);
+          const favorevoli = randomInt(1, totale - 1);
+          const perc = (favorevoli * 100) / totale;
+          question = `Probabilità di ${favorevoli}/${totale}: esprimila come percentuale`;
+          answer = perc.toString() + '%';
+          hints = ['Moltiplica la frazione per 100'];
+          break;
+        }
+        case 'palline': {
+          const rosse = randomInt(1, 9);
+          question = `In un sacchetto ci sono ${rosse} palline rosse e ${10 - rosse} blu. ` +
+            'Qual è la probabilità percentuale di estrarre una pallina rossa?';
+          answer = `${rosse * 10}%`;
+          hints = ['Dividi le palline rosse per il totale e moltiplica per 100'];
+          break;
+        }
+      }
 
     } else {
-      const decimale = randomChoice([0.25, 0.5, 0.75, 0.2, 0.4, 0.1]);
-      question = `Una probabilita e ${decimale} in forma decimale. Esprimila sia come frazione (ridotta) che come percentuale`;
-      const frazioni = { 0.25: '1/4', 0.5: '1/2', 0.75: '3/4', 0.2: '1/5', 0.4: '2/5', 0.1: '1/10' };
-      answer = `${frazioni[decimale]} e ${decimale * 100}%`;
-      hints = ['Moltiplica per 100 per la percentuale, semplifica la frazione ai minimi termini'];
+      const variant = randomChoice(['frazione_e_percentuale', 'percentuale_da_decimale']);
+
+      switch (variant) {
+        case 'frazione_e_percentuale': {
+          const decimale = randomChoice([0.25, 0.5, 0.75, 0.2, 0.4, 0.1]);
+          question = `Una probabilità è ${decimale} in forma decimale. ` +
+            'Esprimila sia come frazione (ridotta) che come percentuale';
+          const frazioni = { 0.25: '1/4', 0.5: '1/2', 0.75: '3/4', 0.2: '1/5', 0.4: '2/5', 0.1: '1/10' };
+          answer = `${frazioni[decimale]} e ${decimale * 100}%`;
+          hints = ['Moltiplica per 100 per la percentuale, semplifica la frazione ai minimi termini'];
+          break;
+        }
+        case 'percentuale_da_decimale': {
+          const percentuale = randomInt(1, 99);
+          question = `La probabilità di vincere è ${percentuale / 100}. ` +
+            'Qual è la probabilità percentuale di non vincere?';
+          answer = `${100 - percentuale}%`;
+          hints = ['Converti in percentuale e sottrai da 100%'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateProbabilitaFrazionePercentualeExercises' }));

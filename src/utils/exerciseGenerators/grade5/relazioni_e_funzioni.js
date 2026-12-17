@@ -23,7 +23,7 @@ function makeExercise(topicId, i, { question, answer, difficulty, hints, generat
     points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
     estimatedTime: 4,
     hints: hints || [],
-    solution: `La risposta corretta e: ${answer}`,
+    solution: `La risposta corretta è: ${answer}`,
     metadata: {
       author: 'ClearMath Generator',
       createdAt: new Date().toISOString(),
@@ -45,22 +45,58 @@ export function generateEquivalenzeAvanzateExercises(topicId, difficulty = DIFFI
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
+      const variant = randomChoice(['metri_in_centimetri', 'centimetri_in_metri']);
       const m2 = randomInt(1, 20);
-      question = `Converti in cm2: ${m2} m2`;
-      answer = (m2 * 10000).toString() + ' cm2';
-      hints = ['1 m2 = 10.000 cm2'];
+      switch (variant) {
+        case 'metri_in_centimetri': {
+          question = `Converti in cm2: ${m2} m2`;
+          answer = (m2 * 10000).toString() + ' cm2';
+          hints = ['1 m2 = 10.000 cm2'];
+          break;
+        }
+        case 'centimetri_in_metri': {
+          question = `Converti in m2: ${m2 * 10000} cm2`;
+          answer = m2.toString() + ' m2';
+          hints = ['1 m2 = 10.000 cm2'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
+      const variant = randomChoice(['metri_cubi', 'decimetri_cubi']);
       const m3 = randomInt(1, 10);
-      question = `Converti in cm3: ${m3} m3`;
-      answer = (m3 * 1000000).toString() + ' cm3';
-      hints = ['1 m3 = 1.000.000 cm3'];
+      switch (variant) {
+        case 'metri_cubi': {
+          question = `Converti in cm3: ${m3} m3`;
+          answer = (m3 * 1000000).toString() + ' cm3';
+          hints = ['1 m3 = 1.000.000 cm3'];
+          break;
+        }
+        case 'decimetri_cubi': {
+          question = `Converti in dm3: ${m3 * 1000000} cm3`;
+          answer = (m3 * 1000).toString() + ' dm3';
+          hints = ['1 dm3 = 1.000 cm3'];
+          break;
+        }
+      }
 
     } else {
+      const variant = randomChoice(['ettari_in_metri', 'metri_in_ettari']);
       const ha = randomInt(1, 20);
-      question = `Converti in m2: ${ha} ettari (1 ettaro = 10.000 m2)`;
-      answer = (ha * 10000).toString() + ' m2';
-      hints = ['1 ettaro = 10.000 m2 (un quadrato di 100m x 100m)'];
+      switch (variant) {
+        case 'ettari_in_metri': {
+          question = `Converti in m2: ${ha} ettari (1 ettaro = 10.000 m2)`;
+          answer = (ha * 10000).toString() + ' m2';
+          hints = ['1 ettaro = 10.000 m2 (un quadrato di 100 m x 100 m)'];
+          break;
+        }
+        case 'metri_in_ettari': {
+          question = `Converti in ettari: ${ha * 10000} m2 (1 ettaro = 10.000 m2)`;
+          answer = ha.toString() + ' ettari';
+          hints = ['Dividi i metri quadrati per 10.000'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateEquivalenzeAvanzateExercises' }));
@@ -80,25 +116,64 @@ export function generatePesoLordoNettoExercises(topicId, difficulty = DIFFICULTY
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
+      const variant = randomChoice(['lordo', 'lordo_piu_contenitori']);
       const netto = randomInt(500, 5000);
       const tara = randomInt(50, 500);
-      question = `Un pacco ha peso netto ${netto} g e tara ${tara} g. Qual e il peso lordo?`;
-      answer = (netto + tara).toString() + ' g';
-      hints = ['Peso lordo = peso netto + tara'];
+      switch (variant) {
+        case 'lordo': {
+          question = `Un pacco ha peso netto ${netto} g e tara ${tara} g. Qual è il peso lordo?`;
+          answer = (netto + tara).toString() + ' g';
+          hints = ['Peso lordo = peso netto + tara'];
+          break;
+        }
+        case 'lordo_piu_contenitori': {
+          question = `Due pacchi identici hanno ciascuno peso netto ${netto} g e tara ${tara} g. ` +
+            'Quanto pesano in tutto?';
+          answer = ((netto + tara) * 2).toString() + ' g';
+          hints = ['Somma netto e tara, poi moltiplica per due'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
+      const variant = randomChoice(['netto', 'netto_piu_pacchi']);
       const lordo = randomInt(1000, 6000);
       const tara = randomInt(50, 500);
-      question = `Un pacco ha peso lordo ${lordo} g e tara ${tara} g. Qual e il peso netto?`;
-      answer = (lordo - tara).toString() + ' g';
-      hints = ['Peso netto = peso lordo - tara'];
+      switch (variant) {
+        case 'netto': {
+          question = `Un pacco ha peso lordo ${lordo} g e tara ${tara} g. Qual è il peso netto?`;
+          answer = (lordo - tara).toString() + ' g';
+          hints = ['Peso netto = peso lordo - tara'];
+          break;
+        }
+        case 'netto_piu_pacchi': {
+          question = `Tre pacchi identici pesano ciascuno ${lordo} g lordi e hanno ciascuno tara ${tara} g. ` +
+            'Qual è il peso netto totale?';
+          answer = ((lordo - tara) * 3).toString() + ' g';
+          hints = ['Trova il netto di un pacco e moltiplica per tre'];
+          break;
+        }
+      }
 
     } else {
+      const variant = randomChoice(['tara', 'tara_singola']);
       const lordo = randomInt(1000, 6000);
       const netto = randomInt(500, lordo - 100);
-      question = `Un pacco ha peso lordo ${lordo} g e peso netto ${netto} g. Qual e la tara?`;
-      answer = (lordo - netto).toString() + ' g';
-      hints = ['Tara = peso lordo - peso netto'];
+      switch (variant) {
+        case 'tara': {
+          question = `Un pacco ha peso lordo ${lordo} g e peso netto ${netto} g. Qual è la tara?`;
+          answer = (lordo - netto).toString() + ' g';
+          hints = ['Tara = peso lordo - peso netto'];
+          break;
+        }
+        case 'tara_singola': {
+          question = `Due pacchi identici pesano insieme ${lordo * 2} g lordi e ${netto * 2} g netti. ` +
+            'Qual è la tara di un pacco?';
+          answer = (lordo - netto).toString() + ' g';
+          hints = ['Sottrai il netto totale dal lordo totale e dividi per due'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generatePesoLordoNettoExercises' }));
@@ -118,28 +193,70 @@ export function generateScalaExercises(topicId, difficulty = DIFFICULTY.LOW, cou
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
+      const variant = randomChoice(['distanza_reale_cm', 'distanza_mappa_cm']);
       const scala = randomChoice([100, 1000, 10000]);
       const cmMappa = randomInt(2, 20);
       const distanzaRealeCm = cmMappa * scala;
-      question = `Su una mappa in scala 1:${scala}, una distanza misura ${cmMappa} cm. Quanti cm rappresenta nella realta?`;
-      answer = distanzaRealeCm.toString() + ' cm';
-      hints = [`Moltiplica ${cmMappa} per ${scala}`];
+      switch (variant) {
+        case 'distanza_reale_cm': {
+          question = `Su una mappa in scala 1:${scala}, una distanza misura ${cmMappa} cm. ` +
+            'Quanti cm rappresenta nella realtà?';
+          answer = distanzaRealeCm.toString() + ' cm';
+          hints = [`Moltiplica ${cmMappa} per ${scala}`];
+          break;
+        }
+        case 'distanza_mappa_cm': {
+          question = `Una distanza reale di ${distanzaRealeCm} cm è disegnata in scala 1:${scala}. ` +
+            'Quanti cm misura sulla mappa?';
+          answer = cmMappa.toString() + ' cm';
+          hints = [`Dividi la distanza reale per ${scala}`];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
+      const variant = randomChoice(['distanza_reale_m', 'distanza_mappa_m']);
       const scala = randomChoice([1000, 5000, 10000, 100000]);
       const cmMappa = randomInt(2, 20);
       const distanzaRealeM = (cmMappa * scala) / 100;
-      question = `Su una mappa in scala 1:${scala}, una distanza misura ${cmMappa} cm. Quanti metri rappresenta nella realta?`;
-      answer = distanzaRealeM.toString() + ' m';
-      hints = [`Calcola prima i cm reali (${cmMappa} x ${scala}), poi converti in metri dividendo per 100`];
+      switch (variant) {
+        case 'distanza_reale_m': {
+          question = `Su una mappa in scala 1:${scala}, una distanza misura ${cmMappa} cm. ` +
+            'Quanti metri rappresenta nella realtà?';
+          answer = distanzaRealeM.toString() + ' m';
+          hints = [`Calcola ${cmMappa} x ${scala}, poi converti in metri dividendo per 100`];
+          break;
+        }
+        case 'distanza_mappa_m': {
+          question = `Una distanza reale di ${distanzaRealeM} m è rappresentata in scala 1:${scala}. ` +
+            'Quanti cm misura sulla mappa?';
+          answer = cmMappa.toString() + ' cm';
+          hints = ['Converti i metri in centimetri e dividi per il denominatore della scala'];
+          break;
+        }
+      }
 
     } else {
+      const variant = randomChoice(['distanza_mappa_km', 'scala_da_distanze']);
       const scala = randomChoice([25000, 50000, 100000]);
       const distanzaRealeKm = randomInt(1, 20);
       const cmMappa = (distanzaRealeKm * 100000) / scala;
-      question = `Su una mappa in scala 1:${scala}, quanti cm rappresentano una distanza reale di ${distanzaRealeKm} km?`;
-      answer = cmMappa.toString() + ' cm';
-      hints = [`Converti ${distanzaRealeKm} km in cm (x 100.000), poi dividi per ${scala}`];
+      switch (variant) {
+        case 'distanza_mappa_km': {
+          question = `Su una mappa in scala 1:${scala}, quanti cm rappresentano ` +
+            `una distanza reale di ${distanzaRealeKm} km?`;
+          answer = cmMappa.toString() + ' cm';
+          hints = [`Converti ${distanzaRealeKm} km in cm (x 100.000), poi dividi per ${scala}`];
+          break;
+        }
+        case 'scala_da_distanze': {
+          question = `Su una mappa ${cmMappa} cm rappresentano ${distanzaRealeKm} km reali. ` +
+            'Qual è la scala? Scrivila nella forma 1:n.';
+          answer = `1:${scala}`;
+          hints = ['Converti i km in cm e dividi per i cm sulla mappa'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateScalaExercises' }));
@@ -161,27 +278,67 @@ export function generateProblemiComplessiExercises(topicId, difficulty = DIFFICU
     const nome = randomChoice(nomi);
 
     if (difficulty === DIFFICULTY.LOW) {
+      const variant = randomChoice(['divisione', 'totale']);
       const parti = randomInt(2, 4);
       const totale = parti * randomInt(5, 20);
-      question = `${nome} deve dividere ${totale} euro in ${parti} parti uguali per i suoi amici. Quanto riceve ciascuno?`;
-      answer = (totale / parti).toString() + ' euro';
-      hints = [`Dividi ${totale} per ${parti}`];
+      switch (variant) {
+        case 'divisione': {
+          question = `${nome} divide ${totale} euro in ${parti} parti uguali per i suoi amici. ` +
+            'Quanto riceve ciascuno?';
+          answer = (totale / parti).toString() + ' euro';
+          hints = [`Dividi ${totale} per ${parti}`];
+          break;
+        }
+        case 'totale': {
+          question = `${nome} dà ${totale / parti} euro a ciascuno di ${parti} amici. ` +
+            'Quanti euro dà in tutto?';
+          answer = totale.toString() + ' euro';
+          hints = ['Moltiplica la quota di ciascuno per il numero di amici'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
+      const variant = randomChoice(['distanza', 'durata']);
       const velocita = randomInt(40, 100);
       const tempo = randomInt(2, 6);
-      question = `${nome} viaggia a ${velocita} km/h per ${tempo} ore. Quanti km percorre?`;
-      answer = (velocita * tempo).toString() + ' km';
-      hints = ['Distanza = velocita x tempo'];
+      switch (variant) {
+        case 'distanza': {
+          question = `${nome} viaggia a ${velocita} km/h per ${tempo} ore. Quanti km percorre?`;
+          answer = (velocita * tempo).toString() + ' km';
+          hints = ['Distanza = velocità x tempo'];
+          break;
+        }
+        case 'durata': {
+          question = `${nome} percorre ${velocita * tempo} km a ${velocita} km/h costanti. Quante ore impiega?`;
+          answer = tempo.toString() + ' ore';
+          hints = ['Dividi la distanza per la velocità'];
+          break;
+        }
+      }
 
     } else {
+      const variant = randomChoice(['acconto', 'rata']);
       const partenza = randomInt(50, 200);
       const rate = randomInt(3, 8);
       const importoRata = randomInt(10, 30);
       const totalePagato = rate * importoRata;
-      question = `${nome} deve pagare un debito di ${partenza + totalePagato} euro in ${rate} rate da ${importoRata} euro l'una piu un acconto iniziale. Quanto vale l'acconto iniziale?`;
-      answer = partenza.toString() + ' euro';
-      hints = [`Il totale meno le rate pagate (${rate} x ${importoRata}) da l'acconto`];
+      switch (variant) {
+        case 'acconto': {
+          question = `${nome} paga un debito di ${partenza + totalePagato} euro con ${rate} rate ` +
+            `da ${importoRata} euro e un acconto iniziale. Quanto vale l'acconto?`;
+          answer = partenza.toString() + ' euro';
+          hints = [`Il totale meno le rate (${rate} x ${importoRata}) dà l'acconto`];
+          break;
+        }
+        case 'rata': {
+          question = `${nome} paga ${partenza + totalePagato} euro con un acconto di ${partenza} euro ` +
+            `e ${rate} rate uguali. Quanto vale ciascuna rata?`;
+          answer = importoRata.toString() + ' euro';
+          hints = ['Sottrai l’acconto dal totale e dividi per il numero di rate'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateProblemiComplessiExercises' }));

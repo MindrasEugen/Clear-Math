@@ -24,7 +24,7 @@ function makeExercise(topicId, i, { question, answer, difficulty, hints, type = 
     points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
     estimatedTime: 4,
     hints: hints || [],
-    solution: `La risposta corretta e: ${answer}`,
+    solution: `La risposta corretta è: ${answer}`,
     metadata: {
       author: 'ClearMath Generator',
       createdAt: new Date().toISOString(),
@@ -46,26 +46,73 @@ export function generateTriangoliAreaExercises(topicId, difficulty = DIFFICULTY.
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
-      const base = randomInt(4, 20);
-      const altezza = randomInt(3, 15);
-      question = `Un triangolo ha base ${base} cm e altezza ${altezza} cm. Qual e la sua area?`;
-      answer = ((base * altezza) / 2).toString() + ' cm2';
-      hints = ['Area del triangolo = (base x altezza) / 2'];
+      const variant = randomChoice(['area_triangolo', 'base_triangolo']);
+      switch (variant) {
+        case 'area_triangolo': {
+          const base = randomInt(4, 20);
+          const altezza = randomInt(3, 15);
+          question = `Un triangolo ha base ${base} cm e altezza ${altezza} cm. Qual è la sua area?`;
+          answer = ((base * altezza) / 2).toString() + ' cm2';
+          hints = ['Area del triangolo = (base x altezza) / 2'];
+          break;
+        }
+        case 'base_triangolo': {
+          const base = randomInt(4, 20);
+          const altezza = randomInt(3, 15);
+          question = `Un triangolo ha area ${(base * altezza) / 2} cm2 e altezza ${altezza} cm. ` +
+            'Quanto misura la base?';
+          answer = `${base} cm`;
+          hints = ['Moltiplica l’area per 2 e dividi per l’altezza'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      const b1 = randomInt(4, 15);
-      const b2 = randomInt(4, 15);
-      const altezza = randomInt(3, 12);
-      question = `Un trapezio ha base maggiore ${Math.max(b1, b2)} cm, base minore ${Math.min(b1, b2)} cm e altezza ${altezza} cm. Qual e la sua area?`;
-      answer = (((b1 + b2) * altezza) / 2).toString() + ' cm2';
-      hints = ['Area del trapezio = (base maggiore + base minore) x altezza / 2'];
+      const variant = randomChoice(['area_trapezio', 'altezza_trapezio']);
+      switch (variant) {
+        case 'area_trapezio': {
+          const b1 = randomInt(5, 15);
+          const b2 = randomInt(4, b1 - 1);
+          const altezza = randomInt(3, 12);
+          question = `Un trapezio ha base maggiore ${b1} cm, base minore ${b2} cm ` +
+            `e altezza ${altezza} cm. Qual è la sua area?`;
+          answer = (((b1 + b2) * altezza) / 2).toString() + ' cm2';
+          hints = ['Area del trapezio = (base maggiore + base minore) x altezza / 2'];
+          break;
+        }
+        case 'altezza_trapezio': {
+          const b1 = randomInt(6, 15);
+          const b2 = randomInt(3, b1 - 1);
+          const altezza = randomInt(3, 12);
+          question = `Un trapezio ha basi di ${b1} cm e ${b2} cm e area ${(b1 + b2) * altezza / 2} cm2. ` +
+            'Quanto misura la sua altezza?';
+          answer = `${altezza} cm`;
+          hints = ['Moltiplica l’area per 2 e dividi per la somma delle basi'];
+          break;
+        }
+      }
 
     } else {
-      const d1 = randomInt(4, 20);
-      const d2 = randomInt(4, 20);
-      question = `Un rombo ha diagonali di ${d1} cm e ${d2} cm. Qual e la sua area?`;
-      answer = ((d1 * d2) / 2).toString() + ' cm2';
-      hints = ['Area del rombo = (diagonale maggiore x diagonale minore) / 2'];
+      const variant = randomChoice(['area_rombo', 'diagonale_rombo']);
+      switch (variant) {
+        case 'area_rombo': {
+          const d1 = randomInt(4, 20);
+          const d2 = randomInt(4, 20);
+          question = `Un rombo ha diagonali di ${d1} cm e ${d2} cm. Qual è la sua area?`;
+          answer = ((d1 * d2) / 2).toString() + ' cm2';
+          hints = ['Area del rombo = (diagonale maggiore x diagonale minore) / 2'];
+          break;
+        }
+        case 'diagonale_rombo': {
+          const d1 = randomInt(4, 20);
+          const d2 = randomInt(4, 20);
+          question = `Un rombo ha area ${d1 * d2 / 2} cm2 e una diagonale di ${d1} cm. ` +
+            'Quanto misura l’altra diagonale?';
+          answer = `${d2} cm`;
+          hints = ['Moltiplica l’area per 2 e dividi per la diagonale nota'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateTriangoliAreaExercises' }));
@@ -86,24 +133,67 @@ export function generateCerchioExercises(topicId, difficulty = DIFFICULTY.LOW, c
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
-      const raggio = randomInt(2, 15);
-      question = `Un cerchio ha raggio ${raggio} cm. Quanto misura il diametro?`;
-      answer = (raggio * 2).toString() + ' cm';
-      hints = ['Il diametro e il doppio del raggio'];
+      const variant = randomChoice(['diametro', 'raggio']);
+      switch (variant) {
+        case 'diametro': {
+          const raggio = randomInt(2, 15);
+          question = `Un cerchio ha raggio ${raggio} cm. Quanto misura il diametro?`;
+          answer = (raggio * 2).toString() + ' cm';
+          hints = ['Il diametro è il doppio del raggio'];
+          break;
+        }
+        case 'raggio': {
+          const raggio = randomInt(2, 15);
+          question = `Un cerchio ha diametro ${raggio * 2} cm. Quanto misura il raggio?`;
+          answer = `${raggio} cm`;
+          hints = ['Il raggio è la metà del diametro'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      const raggio = randomInt(2, 15);
-      const circonferenza = (2 * PI_GRECO * raggio).toFixed(2);
-      question = `Un cerchio ha raggio ${raggio} cm. Qual e la sua circonferenza (usa pi greco = 3,14)?`;
-      answer = circonferenza + ' cm';
-      hints = ['Circonferenza = 2 x pi greco x raggio'];
+      const variant = randomChoice(['circonferenza_raggio', 'raggio_da_circonferenza']);
+      switch (variant) {
+        case 'circonferenza_raggio': {
+          const raggio = randomInt(2, 15);
+          const circonferenza = (2 * PI_GRECO * raggio).toFixed(2);
+          question = `Un cerchio ha raggio ${raggio} cm. Qual è la sua circonferenza (usa pi greco = 3,14)?`;
+          answer = circonferenza + ' cm';
+          hints = ['Circonferenza = 2 x pi greco x raggio'];
+          break;
+        }
+        case 'raggio_da_circonferenza': {
+          const raggio = randomInt(2, 15);
+          const circonferenza = (2 * PI_GRECO * raggio).toFixed(2);
+          question = `Una circonferenza misura ${circonferenza} cm. Quanto misura il raggio ` +
+            '(usa pi greco = 3,14)?';
+          answer = `${raggio} cm`;
+          hints = ['Dividi la circonferenza per 2 x pi greco'];
+          break;
+        }
+      }
 
     } else {
-      const raggio = randomInt(2, 15);
-      const area = (PI_GRECO * raggio * raggio).toFixed(2);
-      question = `Un cerchio ha raggio ${raggio} cm. Qual e la sua area (usa pi greco = 3,14)?`;
-      answer = area + ' cm2';
-      hints = ['Area del cerchio = pi greco x raggio x raggio'];
+      const variant = randomChoice(['area_cerchio', 'raggio_da_area']);
+      switch (variant) {
+        case 'area_cerchio': {
+          const raggio = randomInt(2, 15);
+          const area = (PI_GRECO * raggio * raggio).toFixed(2);
+          question = `Un cerchio ha raggio ${raggio} cm. Qual è la sua area (usa pi greco = 3,14)?`;
+          answer = area + ' cm2';
+          hints = ['Area del cerchio = pi greco x raggio x raggio'];
+          break;
+        }
+        case 'raggio_da_area': {
+          const raggio = randomInt(2, 15);
+          const area = (PI_GRECO * raggio * raggio).toFixed(2);
+          question = `Un cerchio ha area ${area} cm2. Quanto misura il suo raggio ` +
+            '(usa pi greco = 3,14)?';
+          answer = `${raggio} cm`;
+          hints = ['Dividi l’area per pi greco e cerca il numero che moltiplicato per sé stesso dà il risultato'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateCerchioExercises' }));
@@ -125,28 +215,76 @@ export function generatePoligoniRegolariExercises(topicId, difficulty = DIFFICUL
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
-      const nome = randomChoice(nomi);
-      const lati = poligoni[nome];
-      const lato = randomInt(3, 12);
-      question = `Un ${nome} regolare ha lato ${lato} cm. Qual e il suo perimetro?`;
-      answer = (lati * lato).toString() + ' cm';
-      hints = [`Il perimetro e il lato moltiplicato per il numero di lati (${lati})`];
+      const variant = randomChoice(['perimetro', 'lato_da_perimetro']);
+      switch (variant) {
+        case 'perimetro': {
+          const nome = randomChoice(nomi);
+          const lati = poligoni[nome];
+          const lato = randomInt(3, 12);
+          question = `Un ${nome} regolare ha lato ${lato} cm. Qual è il suo perimetro?`;
+          answer = (lati * lato).toString() + ' cm';
+          hints = [`Il perimetro è il lato moltiplicato per il numero di lati (${lati})`];
+          break;
+        }
+        case 'lato_da_perimetro': {
+          const nome = randomChoice(nomi);
+          const lati = poligoni[nome];
+          const lato = randomInt(3, 12);
+          question = `Un ${nome} regolare ha perimetro ${lati * lato} cm. Quanto misura un lato?`;
+          answer = `${lato} cm`;
+          hints = [`Dividi il perimetro per il numero di lati (${lati})`];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      question = 'Cosa rappresenta l\'apotema di un poligono regolare?';
-      answer = 'La distanza dal centro del poligono al punto medio di un lato';
-      hints = ['E il segmento perpendicolare da centro a lato'];
+      const variant = randomChoice(['apotema', 'numero_lati']);
+      switch (variant) {
+        case 'apotema': {
+          question = 'Come si chiama il segmento perpendicolare dal centro al punto medio di un lato ' +
+            'di un poligono regolare?';
+          answer = 'apotema';
+          hints = ['È la distanza dal centro a un lato'];
+          break;
+        }
+        case 'numero_lati': {
+          // Il nome del poligono non va nella domanda: rivelerebbe la risposta
+          const nome = randomChoice(nomi);
+          const lato = randomInt(2, 9);
+          question = `Un poligono regolare ha lato ${lato} cm e perimetro ${poligoni[nome] * lato} cm. ` +
+            'Quanti lati ha?';
+          answer = poligoni[nome].toString();
+          hints = ['Dividi il perimetro per la lunghezza di un lato'];
+          break;
+        }
+      }
 
     } else {
-      const nome = randomChoice(nomi);
-      const lati = poligoni[nome];
-      const lato = randomInt(4, 10);
-      const apotema = randomInt(3, 8);
-      const perimetro = lati * lato;
-      const area = (perimetro * apotema) / 2;
-      question = `Un ${nome} regolare ha lato ${lato} cm e apotema ${apotema} cm. Qual e la sua area? (formula: perimetro x apotema / 2)`;
-      answer = area.toString() + ' cm2';
-      hints = [`Perimetro = ${lati} x ${lato} = ${perimetro}, poi area = ${perimetro} x ${apotema} / 2`];
+      const variant = randomChoice(['area_poligono', 'apotema_da_area']);
+      switch (variant) {
+        case 'area_poligono': {
+          const nome = randomChoice(nomi);
+          const lati = poligoni[nome];
+          const lato = randomInt(4, 10);
+          const apotema = randomInt(3, 8);
+          const perimetro = lati * lato;
+          const area = (perimetro * apotema) / 2;
+          question = `Un ${nome} regolare ha lato ${lato} cm e apotema ${apotema} cm. ` +
+            'Qual è la sua area? (formula: perimetro x apotema / 2)';
+          answer = area.toString() + ' cm2';
+          hints = [`Perimetro = ${lati} x ${lato} = ${perimetro}, poi area = ${perimetro} x ${apotema} / 2`];
+          break;
+        }
+        case 'apotema_da_area': {
+          const apotema = randomInt(3, 8);
+          const perimetro = apotema * 8;
+          question = `Un poligono regolare ha perimetro ${perimetro} cm e area ${perimetro * apotema / 2} cm2. ` +
+            'Quanto misura l’apotema?';
+          answer = `${apotema} cm`;
+          hints = ['Moltiplica l’area per 2 e dividi per il perimetro'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generatePoligoniRegolariExercises' }));
@@ -163,7 +301,7 @@ export function generateGeometriaSolidaExercises(topicId, difficulty = DIFFICULT
   const exercises = [];
   const solidi = {
     cubo: '6 facce quadrate uguali, 12 spigoli, 8 vertici',
-    parallelepipedo: '6 facce rettangolari, 12 spigoli, 8 vertici',
+    parallelepipedo: '6 facce rettangolari, di cui almeno una non quadrata, 12 spigoli, 8 vertici',
     piramide: 'una base poligonale e facce triangolari che si uniscono in un vertice',
     cilindro: 'due basi circolari uguali e una superficie laterale curva',
     sfera: 'tutti i punti della superficie equidistanti dal centro'
@@ -174,21 +312,58 @@ export function generateGeometriaSolidaExercises(topicId, difficulty = DIFFICULT
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
-      const nome = randomChoice(nomi);
-      question = `Quale solido ha ${solidi[nome]}?`;
-      answer = nome;
-      hints = ['Pensa a facce, spigoli, vertici e forma della base'];
+      const variant = randomChoice(['riconosci_solido', 'basi_cilindro']);
+      switch (variant) {
+        case 'riconosci_solido': {
+          const nome = randomChoice(nomi);
+          question = `Quale solido ha ${solidi[nome]}?`;
+          answer = nome;
+          hints = ['Pensa a facce, spigoli, vertici e forma della base'];
+          break;
+        }
+        case 'basi_cilindro': {
+          question = 'Che forma hanno le basi di un cilindro?';
+          answer = 'cerchi';
+          hints = ['Le due basi sono uguali e rotonde'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      question = 'Quanti vertici, spigoli e facce ha un cubo?';
-      answer = '8 vertici, 12 spigoli, 6 facce';
-      hints = ['Immagina un dado da gioco'];
+      const variant = randomChoice(['elementi_cubo', 'spigoli_piramide']);
+      switch (variant) {
+        case 'elementi_cubo': {
+          question = 'Quanti vertici, spigoli e facce ha un cubo?';
+          answer = '8 vertici, 12 spigoli, 6 facce';
+          hints = ['Immagina un dado da gioco'];
+          break;
+        }
+        case 'spigoli_piramide': {
+          const lati = randomChoice([3, 4, 5, 6]);
+          question = `Una piramide ha una base con ${lati} lati. Quanti spigoli ha in tutto?`;
+          answer = (2 * lati).toString();
+          hints = ['Conta gli spigoli della base e quelli che arrivano al vertice'];
+          break;
+        }
+      }
 
     } else {
-      const nome = randomChoice(['cubo', 'parallelepipedo']);
-      question = `Descrivi come si presenta lo sviluppo piano (la "rete") di un ${nome}.`;
-      answer = nome === 'cubo' ? '6 quadrati uguali disposti a croce o in altre configurazioni' : '6 rettangoli (a coppie uguali) disposti a croce';
-      hints = ['Immagina di "aprire" il solido lungo gli spigoli e stenderlo su un piano'];
+      const variant = randomChoice(['sviluppo_piano', 'facce_prisma']);
+      switch (variant) {
+        case 'sviluppo_piano': {
+          question = 'Quanti quadrati uguali compongono lo sviluppo piano di un cubo?';
+          answer = '6';
+          hints = ['Ogni faccia del cubo diventa un quadrato'];
+          break;
+        }
+        case 'facce_prisma': {
+          const lati = randomChoice([3, 4, 5, 6]);
+          question = `Un prisma ha una base con ${lati} lati. Quante facce ha in tutto, incluse le basi?`;
+          answer = (lati + 2).toString();
+          hints = ['Conta una faccia laterale per lato e aggiungi le due basi'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, type: 'aperta', generator: 'generateGeometriaSolidaExercises' }));
@@ -208,24 +383,65 @@ export function generateVolumeExercises(topicId, difficulty = DIFFICULTY.LOW, co
     let question, answer, hints;
 
     if (difficulty === DIFFICULTY.LOW) {
-      const lato = randomInt(2, 10);
-      question = `Un cubo ha lo spigolo di ${lato} cm. Qual e il suo volume?`;
-      answer = (lato * lato * lato).toString() + ' cm3';
-      hints = ['Volume del cubo = lato x lato x lato'];
+      const variant = randomChoice(['volume_cubo', 'spigolo_cubo']);
+      switch (variant) {
+        case 'volume_cubo': {
+          const lato = randomInt(2, 10);
+          question = `Un cubo ha lo spigolo di ${lato} cm. Qual è il suo volume?`;
+          answer = (lato * lato * lato).toString() + ' cm3';
+          hints = ['Volume del cubo = lato x lato x lato'];
+          break;
+        }
+        case 'spigolo_cubo': {
+          const lato = randomInt(2, 10);
+          question = `Un cubo ha volume ${lato ** 3} cm3. Quanto misura il suo spigolo?`;
+          answer = `${lato} cm`;
+          hints = ['Cerca il numero che moltiplicato per se stesso tre volte dà il volume'];
+          break;
+        }
+      }
 
     } else if (difficulty === DIFFICULTY.MID) {
-      const l = randomInt(2, 10);
-      const larg = randomInt(2, 10);
-      const h = randomInt(2, 10);
-      question = `Un parallelepipedo ha dimensioni ${l} cm x ${larg} cm x ${h} cm. Qual e il suo volume?`;
-      answer = (l * larg * h).toString() + ' cm3';
-      hints = ['Volume del parallelepipedo = lunghezza x larghezza x altezza'];
+      const variant = randomChoice(['volume_parallelepipedo', 'altezza_parallelepipedo']);
+      switch (variant) {
+        case 'volume_parallelepipedo': {
+          const l = randomInt(2, 10);
+          const larg = randomInt(2, 10);
+          const h = randomInt(2, 10);
+          question = `Un parallelepipedo ha dimensioni ${l} cm x ${larg} cm x ${h} cm. Qual è il suo volume?`;
+          answer = (l * larg * h).toString() + ' cm3';
+          hints = ['Volume del parallelepipedo = lunghezza x larghezza x altezza'];
+          break;
+        }
+        case 'altezza_parallelepipedo': {
+          const areaBase = randomInt(4, 50);
+          const altezza = randomInt(2, 10);
+          question = `Un parallelepipedo ha area di base ${areaBase} cm2 e volume ${areaBase * altezza} cm3. ` +
+            'Quanto misura la sua altezza?';
+          answer = `${altezza} cm`;
+          hints = ['Dividi il volume per l’area di base'];
+          break;
+        }
+      }
 
     } else {
-      const litri = randomInt(1, 20);
-      question = `Un contenitore ha una capacita di ${litri} litri. A quanti cm3 (o ml) corrisponde?`;
-      answer = (litri * 1000).toString() + ' cm3 (ml)';
-      hints = ['1 litro = 1000 cm3 = 1000 ml'];
+      const variant = randomChoice(['litri_in_cm3', 'cm3_in_litri']);
+      switch (variant) {
+        case 'litri_in_cm3': {
+          const litri = randomInt(1, 20);
+          question = `Un contenitore ha una capacità di ${litri} litri. A quanti cm3 corrisponde?`;
+          answer = (litri * 1000).toString() + ' cm3';
+          hints = ['1 litro = 1000 cm3 = 1000 ml'];
+          break;
+        }
+        case 'cm3_in_litri': {
+          const litri = randomInt(1, 20);
+          question = `Un recipiente ha capacità ${litri * 1000} cm3. Quanti litri contiene?`;
+          answer = `${litri} litri`;
+          hints = ['1000 cm3 equivalgono a 1 litro'];
+          break;
+        }
+      }
     }
 
     exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateVolumeExercises' }));
