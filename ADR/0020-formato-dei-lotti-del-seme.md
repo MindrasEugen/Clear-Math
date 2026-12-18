@@ -2,7 +2,7 @@
 
 **Stato:** accettata
 **Data:** 2026-12-18
-**Commit:** —
+**Commit:** `da7b6b9`
 
 ## Contesto
 L'[ADR 0015](0015-seme-dell-archivio-da-ai-esterne-verificato.md) ha deciso che il seme dell'archivio arriva da AI esterne, a lotti verificati da Claude. Prima della prima generazione servivano una cartella dedicata, il formato dei lotti e il prompt (richiesta dell'utente, 2026-12-18). Tappa: [PLAN/32-tappa-22-esercizi-esterni.md](../PLAN/32-tappa-22-esercizi-esterni.md).
