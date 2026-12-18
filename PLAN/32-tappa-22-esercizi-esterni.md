@@ -10,8 +10,8 @@ Il seme dell'archivio ([Tappa 18](28-tappa-18-archivio-esercizi.md)) arriva da e
 - [x] Formato di consegna dei lotti (JSON), deciso il 2026-12-18 ([ADR 0020](../ADR/0020-formato-dei-lotti-del-seme.md)); la famiglia la assegna Claude, non l'AI. Proposta iniziale: per ogni esercizio grado, argomento (`topicId` del curriculum), difficoltà, tipo (aperta / scelta multipla), domanda, opzioni, risposta, passaggi ([ADR 0010](../ADR/0010-passaggi-scritti-dai-generatori.md)), famiglia di ragionamento (dall'elenco della [Tappa 19](29-tappa-19-identita-esercizi.md))
 - [x] Prompt per le AI esterne (2026-12-18): modello unico `seme-esercizi/prompt/modello.md` e un prompt pronto per grado creato da `strumenti/genera-prompt.js`; scritto da Claude, con il formato, il programma del grado e le regole (italiano con accenti, numeri con la virgola, nessuna risposta dentro la domanda, esercizi originali e non copiati da libri)
 - [x] Controlli automatici su ogni lotto (2026-12-18: `server/src/seed/checkBatch.js`, comando `node scripts/controlla-lotto.js <lotto>` dalla cartella `server/`, 8 test; manca solo il controllo di "risposta accettata" sulle frazioni equivalenti, non previsto dal validatore) (script, non salvano nulla): formato (Zod), argomento e difficoltà esistenti, accenti e caratteri corrotti, risposta accettata dal validatore ([Tappa 10](19-tappa-10-validatore.md)), risposta non contenuta nella domanda, doppioni dentro il lotto, con l'archivio e con i generatori
-- [ ] Verifica matematica di Claude su **ogni** esercizio: risposta ricalcolata (con codice quando possibile), passaggi coerenti, adatto al grado e alla difficoltà dichiarati, famiglia corretta
-- [ ] Report di verifica per lotto: esercizi approvati, da correggere (con il motivo), scartati. Okay completo = nessun esercizio da correggere nel lotto
+- [x] Verifica matematica di Claude su **ogni** esercizio (primi 13 lotti, 260 esercizi, 2026-12-18): risposta ricalcolata (con codice quando possibile), passaggi coerenti, adatto al grado e alla difficoltà dichiarati, famiglia corretta
+- [x] Report di verifica per lotto (primi 13 lotti in `seme-esercizi/report/`, 2026-12-18): esercizi approvati, da correggere (con il motivo), scartati. Okay completo = nessun esercizio da correggere nel lotto
 - [ ] Lotti approvati conservati come file nel repository (cronologia in git) finché la tabella dell'archivio non esiste; poi importati con origine "esterna"
 - [ ] Identità degli esercizi esterni: id stabile assegnato all'importazione (non hanno `params` dei generatori), `contentHash` come per gli altri ([ADR 0013](../ADR/0013-identita-degli-esercizi-a-tre-livelli.md)); doppioni riconosciuti con il testo normalizzato prima dell'importazione
 - [ ] Formato di importazione sicuro: HTML solo con l'elenco di tag ammessi, pulito al salvataggio ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md), punto 8)
@@ -26,6 +26,8 @@ Il seme dell'archivio ([Tappa 18](28-tappa-18-archivio-esercizi.md)) arriva da e
 ## Esito
 In corso. 2026-12-18: cartella, formato e prompt pronti (richiesta dell'utente prima della Tappa 19). Creati `seme-esercizi/README.md`, `prompt/modello.md`, `prompt/grado-01.md` … `grado-13.md` (182 argomenti in tutto, accenti delle descrizioni corretti dallo script), `strumenti/genera-prompt.js`, cartelle vuote `in-arrivo/`, `report/`, `approvati/`. Mancano gli script dei controlli automatici e il primo lotto di prova.
 
+2026-12-18, primi lotti: 13 lotti (Gradi 1-13, 260 esercizi) scritti da opencode / big-pickle e già ripassati dall'agente. Perimetro ok (solo i 13 file in `in-arrivo/`); controlli automatici 0 errori, 23 avvisi tutti valutati a mano. Verifica matematica di Claude su ogni esercizio: **okay completo solo per i Gradi 3 e 6**; negli altri 11 lotti 25 esercizi da correggere, nessuno scartato. Motivi: argomento sbagliato (9), due risposte giuste o opzioni dello stesso valore (4), passaggi sbagliati (3), frazioni non ridotte (3), domanda che rivela la risposta (2), testo ambiguo (2), forma della risposta (1), formato `x^2` invece di `<sup>` (3, alcuni insieme ad altri motivi). Dettaglio nei report `seme-esercizi/report/2026-12-18-gradoNN-opencode.md`.
+
 ## Decisioni prese
 - Seme da AI esterne, verifica di Claude, salvataggio solo dopo l'okay completo (utente, 2026-12-17).
 - La verifica è su ogni esercizio, non a campione.
@@ -34,6 +36,8 @@ In corso. 2026-12-18: cartella, formato e prompt pronti (richiesta dell'utente p
 - Un lotto = un grado, 20 esercizi; solo testo, niente figure; risposte nella forma del validatore; chiavi JSON in inglese come nel codice ([ADR 0020](../ADR/0020-formato-dei-lotti-del-seme.md)).
 
 ## Problemi aperti
+- Il controllo automatico non trova: frazioni non ridotte nelle risposte, opzioni con lo stesso valore (1/2 e 2/4, insiemi con elementi ripetuti), `^` al posto di `<sup>`, argomento non coerente con il testo. I primi tre si possono aggiungere allo script; l'ultimo resta alla verifica di Claude.
+- 25 esercizi da correggere nei lotti dei Gradi 1, 2, 4, 5, 7-13 (nuovo giro dell'agente con i report, oppure a mano).
 - Il primo lotto di prova dirà se il prompt va ritoccato (forme di risposta, lunghezza dei passaggi, varietà).
 - Quali AI esterne: non cambia la procedura, ma va annotato nel lotto (origine) per sapere da dove viene ogni esercizio.
 - Esercizi copiati da libri o siti: un'AI può riprodurli. La regola "esercizi originali" va nel prompt; Claude segnala testi che sembrano noti, ma non può garantirlo.

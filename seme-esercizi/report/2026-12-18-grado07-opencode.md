@@ -1,0 +1,45 @@
+# Report di verifica: 2026-12-18-grado07-opencode.json
+
+Ultima modifica: 2026-12-18
+
+- Grado 7, origine: opencode / big-pickle
+- Perimetro: `git status` con solo i 13 lotti nuovi in `in-arrivo/`, nessun altro file toccato: ok.
+- Esito: **da correggere** — approvati 17, da correggere 3, scartati 0 su 20.
+
+## Controlli automatici
+
+### Controlli automatici: 2026-12-18-grado07-opencode.json
+
+- Grado 7, origine: opencode / big-pickle
+- Esercizi: 20 (validi per il formato: 20)
+- Difficoltà: {"low":4,"mid":8,"high":8}; tipo: {"aperta":11,"multipla":9}
+- Argomenti coperti: 11; mancanti: grado7_dati_eventi_spazio_campionario
+- Errori: 0; avvisi: 1
+
+### Avvisi (da guardare a mano)
+
+| # | Problema |
+|---|---|
+| 8 | la risposta "-3" compare nella domanda: la rivela? |
+
+Gli avvisi "la risposta compare nella domanda" sugli esercizi approvati sono domande di confronto o di scelta in cui le alternative stanno per forza nel testo (chi ha di più, quale numero è maggiore, aperta o chiusa…): non rivelano la risposta. Le risposte "con più forme" o "lunghe" sono state controllate a mano.
+
+## Verifica matematica
+
+Ogni esercizio letto e ricalcolato da Claude (i calcoli con i decimali, π = 3,14, la varianza e i criteri di divisibilità anche con codice).
+
+### Da correggere
+
+| n | Problema e suggerimento |
+|---|---|
+| 8 | Argomento sbagliato: il confronto tra numeri negativi non riguarda le frazioni generatrici (`grado7_numeri_decimali_frazioni`). Sostituire, per esempio con la frazione generatrice di un decimale periodico (0,3 periodico = 1/3). |
+| 19 | Frazione non ridotta: la risposta "3/6" va ai minimi termini, "1/2" (regola del prompt). Con "3/6" chi scrive 1/2 viene segnato sbagliato. |
+| 20 | Frazioni non ridotte: risposta e opzioni vanno ai minimi termini (6/10 → 3/5, 5/10 → 1/2, 4/10 → 2/5). Togliere "Scrivi la risposta come frazione", che in una scelta multipla non serve. |
+
+### Scartati
+
+Nessuno.
+
+### Approvati
+
+1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18.
