@@ -13,6 +13,7 @@ import { createWorksheet, createChallenge, checkWorksheet } from '../services/wo
  *   POST /api/worksheets            genera una scheda      → 201 { id, expiresAt, exercises: { [topicId]: [...] } }
  *   POST /api/worksheets/challenge  genera una sfida       → 201 { id, expiresAt, exercise }
  *   POST /api/worksheets/:id/check  controlla le risposte  → 200 { results: { [exerciseId]: true|false } }
+ *                                   (429 oltre il tetto di controlli della scheda, ADR 0019)
  */
 
 const DIFFICULTIES = ['low', 'mid', 'high']
@@ -74,11 +75,17 @@ worksheetsRouter.post('/:id/check', checkLimit, async (req, res) => {
     return res.status(400).json({ error: 'Troppe risposte' })
   }
   // Id con un formato sbagliato: come una scheda che non esiste
-  const results = worksheetId.success
+  const outcome = worksheetId.success
     ? await checkWorksheet({ worksheetId: worksheetId.data, userId: req.user?.id ?? null, answers: parsed.data.answers })
-    : null
-  if (!results) {
+    : { status: 'notFound' }
+  if (outcome.status === 'notFound') {
     return res.status(404).json({ error: 'Scheda non trovata o scaduta' })
   }
-  res.json({ results })
+  if (outcome.status === 'tooManyChecks') {
+    const error = outcome.kind === 'challenge'
+      ? 'Hai finito i tentativi per questa sfida: chiedine una nuova.'
+      : 'Hai controllato questa scheda troppe volte: generane una nuova.'
+    return res.status(429).json({ error })
+  }
+  res.json({ results: outcome.results })
 })

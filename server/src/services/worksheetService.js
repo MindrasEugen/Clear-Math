@@ -8,6 +8,10 @@ import { isAnswerCorrect } from '../exercises/answerValidator.js'
 // Una scheda resta controllabile per 7 giorni, poi viene cancellata
 export const WORKSHEET_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
+// Tetto di controlli per scheda (ADR 0019): senza, chi ha una scheda potrebbe provare
+// tutti i numeri finché non trova la risposta. Una sfida ha una sola domanda: meno tentativi.
+export const MAX_CHECKS = { worksheet: 20, challenge: 5 }
+
 function expiryDate() {
   return new Date(Date.now() + WORKSHEET_TTL_MS)
 }
@@ -65,14 +69,25 @@ export async function createChallenge({ userId }) {
  * mai la risposta attesa. Le risposte vuote e gli id sconosciuti vengono ignorati.
  *
  * @param {{ worksheetId: string, userId: string|null, answers: Record<string, string> }} input
- * @returns {Promise<Record<string, boolean>|null>} null se la scheda non esiste, è scaduta
- *   o appartiene a un altro utente (stessa risposta nei tre casi: non si rivela nulla)
+ * @returns {Promise<{ status: 'notFound' } | { status: 'tooManyChecks', kind: string }
+ *   | { status: 'ok', results: Record<string, boolean> }>}
+ *   notFound se la scheda non esiste, è scaduta o appartiene a un altro utente
+ *   (stessa risposta nei tre casi: non si rivela nulla)
  */
 export async function checkWorksheet({ worksheetId, userId, answers }) {
   const worksheet = await prisma.worksheet.findUnique({ where: { id: worksheetId } })
-  if (!worksheet || worksheet.expiresAt < new Date()) return null
+  if (!worksheet || worksheet.expiresAt < new Date()) return { status: 'notFound' }
   // La scheda di un utente la controlla solo lui; quella di un ospite chi ne conosce l'id
-  if (worksheet.userId && worksheet.userId !== userId) return null
+  if (worksheet.userId && worksheet.userId !== userId) return { status: 'notFound' }
+
+  // Conta il tentativo in un'unica query: anche con due richieste in contemporanea
+  // il tetto non si supera (l'aggiornamento avviene solo se il conteggio è sotto il tetto)
+  const max = MAX_CHECKS[worksheet.kind] ?? MAX_CHECKS.worksheet
+  const counted = await prisma.worksheet.updateMany({
+    where: { id: worksheet.id, checkCount: { lt: max } },
+    data: { checkCount: { increment: 1 } },
+  })
+  if (counted.count === 0) return { status: 'tooManyChecks', kind: worksheet.kind }
 
   const results = {}
   for (const exercise of worksheet.exercises) {
@@ -81,5 +96,5 @@ export async function checkWorksheet({ worksheetId, userId, answers }) {
       results[exercise.id] = isAnswerCorrect(answer, exercise)
     }
   }
-  return results
+  return { status: 'ok', results }
 }

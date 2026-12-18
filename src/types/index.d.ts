@@ -194,23 +194,39 @@ export interface Diagram {
 // ============================================================================
 
 /**
- * Esercizio
+ * Esercizio come lo riceve il browser (formato pubblico, ADR 0009 e 0018).
+ * Non contiene MAI la risposta: i campi ammessi sono elencati in
+ * server/src/exercises/publicExercise.js. Se aggiungi un campo qui, aggiungilo anche lì.
  */
 export interface Exercise {
-  id: string; // Identificatore univoco
-  topicId: string; // ID dell'argomento associato
+  id: string; // Identificatore univoco (UUID assegnato dal server)
+  topicId: string; // ID dell'argomento associato ('sfida' per il Centro Ripasso)
   type: ExerciseType; // Tipo di esercizio
-  title: string; // Titolo
-  question: string; // Domanda in Markdown/HTML
-  mathQuestion?: string; // Domanda matematica (LaTeX/MathJax)
+  question: string; // Domanda in HTML, già ripulita (tag ammessi: b, i, br, pre, sup, sub, img)
   difficulty: DifficultyLevel;
   points: number; // Punti assegnati
   estimatedTime: number; // Tempo stimato (minuti)
+  options?: PublicOption[]; // Solo per le scelte multiple: testo delle opzioni, senza quale è giusta
+}
+
+/**
+ * Opzione di una scelta multipla, come la riceve il browser: solo il testo.
+ */
+export interface PublicOption {
+  label: string;
+}
+
+/**
+ * Esercizio completo, come lo crea un generatore e lo salva il server nella scheda.
+ * Esiste SOLO nel server (server/src/exercises/): non arriva mai al browser.
+ * Descritto qui solo come documentazione.
+ */
+export interface ServerExercise extends Omit<Exercise, 'options'> {
   answer: ExerciseAnswer; // Risposta corretta
-  solution?: string; // Soluzione completa in Markdown
-  hints: Hint[]; // Suggerimenti progressivi
-  validationRules: ValidationRule[]; // Regole di validazione
-  metadata: ExerciseMetadata;
+  solution?: string; // Soluzione completa
+  hints?: string[]; // Suggerimenti (oggi non mostrati)
+  options?: MultipleChoiceOption[]; // Opzioni con il flag correct
+  metadata?: Record<string, unknown>;
 }
 
 /**
@@ -253,7 +269,7 @@ export type AnswerType =
   | 'ordering'; // Ordine corretto
 
 /**
- * Opzione per scelta multipla
+ * Opzione per scelta multipla, completa (solo nel server: vedi PublicOption per il browser)
  */
 export interface MultipleChoiceOption {
   id: string;

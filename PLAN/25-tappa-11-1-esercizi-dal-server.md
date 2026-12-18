@@ -46,7 +46,10 @@ Completata il 2026-12-18.
 - Generatori e validatore spostati in `server/` (scelta dell'utente, 2026-12-18): il frontend non può più includerli per sbaglio e il server si pubblica da solo ([ADR 0018](../ADR/0018-schede-nel-database-e-generatori-nel-server.md)).
 
 ## Problemi aperti
-- `src/types/index.d.ts` descrive ancora gli esercizi con `answer`, `solution`, `hints`, `correct`: da allineare al formato pubblico.
-- Nel PDF, per gli esercizi a scelta multipla, non compare la risposta scritta dallo studente (era così anche prima): da decidere in una tappa successiva.
-- Chi conosce l'id di una scheda da ospite può controllarla molte volte, entro il limite di richieste ([ADR 0018](../ADR/0018-schede-nel-database-e-generatori-nel-server.md)).
-- Il limite di richieste è in memoria: da rivedere con l'hosting (`trust proxy`).
+Sistemati il 2026-12-18, su richiesta dell'utente, prima della Tappa 19:
+- ~~`src/types/index.d.ts` con `answer`, `solution`, `hints`, `correct`~~: ora `Exercise` è il formato pubblico; il formato completo è `ServerExercise`, documentato come "solo nel server".
+- ~~Nel PDF manca la risposta dello studente nelle scelte multiple~~: la riga "Risposta:" c'è sempre, anche dopo le opzioni (provato generando un PDF di prova).
+- ~~Controlli illimitati di una scheda~~: tetto di 20 controlli per scheda e 5 per sfida, contati nel database ([ADR 0019](../ADR/0019-tetto-di-controlli-per-scheda.md)). 3 test nuovi, anche con richieste in contemporanea.
+- ~~`trust proxy`~~: impostazione `TRUST_PROXY` nel `server/.env` ([ADR 0019](../ADR/0019-tetto-di-controlli-per-scheda.md)).
+
+Resta aperto: il limite di richieste per IP è in memoria e vale per una sola istanza del server: da rivedere quando si sceglie l'hosting.

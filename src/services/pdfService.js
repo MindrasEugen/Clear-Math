@@ -156,7 +156,8 @@ export function generateWorksheetPdf({ studentData, gradeLabel, selectedTopicIds
       const lineHeight = 13;
 
       const hasOptions = Array.isArray(exercise.options) && exercise.options.length > 0;
-      const answerBlockHeight = hasOptions ? exercise.options.length * 13 + 10 : 24;
+      // Riga "Risposta:" sempre presente (anche dopo le opzioni): 24 punti
+      const answerBlockHeight = (hasOptions ? exercise.options.length * 13 + 4 : 0) + 24;
       const blockHeight = lines.length * lineHeight + 8 + answerBlockHeight;
 
       ensureSpace(blockHeight);
@@ -178,21 +179,22 @@ export function generateWorksheetPdf({ studentData, gradeLabel, selectedTopicIds
           doc.text(sanitizeForPdf(`${letter}) ${opt.label}`), MARGIN + 24, y);
           y += 13;
         });
-        y += 8;
-      } else {
-        const userAnswer = studentAnswers[exercise.id];
-        doc.setFontSize(10);
-        doc.setTextColor(60, 60, 60);
-        doc.text('Risposta:', MARGIN + 12, y);
-        if (userAnswer && userAnswer.trim()) {
-          doc.setTextColor(...PRIMARY_COLOR);
-          doc.text(sanitizeForPdf(userAnswer), MARGIN + 70, y);
-        } else {
-          doc.setDrawColor(150, 150, 150);
-          doc.line(MARGIN + 70, y + 2, PAGE_WIDTH - MARGIN, y + 2);
-        }
-        y += 22;
+        y += 4;
       }
+
+      // Risposta dello studente (o una riga vuota da compilare a mano), anche per le scelte multiple
+      const userAnswer = studentAnswers[exercise.id];
+      doc.setFontSize(10);
+      doc.setTextColor(60, 60, 60);
+      doc.text('Risposta:', MARGIN + 12, y);
+      if (userAnswer && userAnswer.trim()) {
+        doc.setTextColor(...PRIMARY_COLOR);
+        doc.text(sanitizeForPdf(userAnswer), MARGIN + 70, y);
+      } else {
+        doc.setDrawColor(150, 150, 150);
+        doc.line(MARGIN + 70, y + 2, PAGE_WIDTH - MARGIN, y + 2);
+      }
+      y += 22;
     });
 
     y += 14;

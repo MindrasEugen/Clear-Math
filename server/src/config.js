@@ -20,6 +20,9 @@ export const config = {
   databaseUrl: required('DATABASE_URL'),
   databaseSchema: env.DATABASE_SCHEMA || 'public',
   authSecret: required('BETTER_AUTH_SECRET'),
+  // Dietro un proxy (hosting) req.ip è l'indirizzo del proxy: TRUST_PROXY dice a Express
+  // di quanti proxy fidarsi (es. 1) per leggere l'IP vero da X-Forwarded-For. Vuoto = nessun proxy.
+  trustProxy: env.TRUST_PROXY ? Number(env.TRUST_PROXY) : false,
   // Richieste al minuto per indirizzo IP sulle rotte aperte agli ospiti (schede e sfide)
   rateLimit: {
     create: Number(env.RATE_LIMIT_CREATE) || 30,

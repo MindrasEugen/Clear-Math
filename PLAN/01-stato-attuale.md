@@ -16,7 +16,7 @@ Ultima modifica: 2026-12-18
 
 | Controllo | Esito |
 |---|---|
-| `pnpm test` | frontend 45 test su 5 file, server 354 test su 27 file (generatori e validatore ora nel server), tutti verdi (2026-12-18) |
+| `pnpm test` | frontend 45 test su 5 file, server 357 test su 27 file (generatori e validatore ora nel server), tutti verdi (2026-12-18) |
 | `pnpm lint` | 0 errori, 7 avvisi (`react-refresh/only-export-components`) |
 | `pnpm build` | ok, ma un blocco JS da 839 kB (sopra il limite consigliato di 500 kB; era 1,13 MB prima di spostare i generatori nel server) |
 | Testi senza accenti | Gradi 1-5 a posto; Gradi 6-13 e 64 righe nel curriculum da fare |

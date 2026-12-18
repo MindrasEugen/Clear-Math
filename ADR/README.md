@@ -24,6 +24,7 @@ Una decisione per file. Le decisioni 0001-0003 sono state scritte il 2026-11-15 
 | [0016](0016-progressi-separati-per-ospite-e-account.md) | Progressi separati per ospite e account, salvataggio sul server solo dopo il caricamento | 2026-12-18 | `d7f0cef` |
 | [0017](0017-soluzioni-in-qualunque-ordine.md) | Elenchi di soluzioni accettati in qualunque ordine, sequenze sempre ordinate | 2026-12-18 | `71f2f90` |
 | [0018](0018-schede-nel-database-e-generatori-nel-server.md) | Schede in corso nel database, generatori e validatore nel server | 2026-12-18 | `774adaa` |
+| [0019](0019-tetto-di-controlli-per-scheda.md) | Tetto di controlli per scheda e IP vero dietro un proxy | 2026-12-18 | — |
 
 ## Decisioni sostituite
 

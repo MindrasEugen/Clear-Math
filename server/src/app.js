@@ -11,6 +11,9 @@ import { errorHandler } from './middleware/errorHandler.js'
 
 export const app = express()
 
+// Serve al limite di richieste per IP quando il server sta dietro un proxy (ADR 0019)
+app.set('trust proxy', config.trustProxy)
+
 // Il frontend è un'altra origine: va ammessa esplicitamente (niente "*"),
 // e con credentials il browser invia e accetta il cookie di sessione.
 app.use(cors({ origin: config.clientOrigins, credentials: true }))

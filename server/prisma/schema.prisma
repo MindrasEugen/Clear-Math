@@ -17,17 +17,17 @@ datasource db {
 // ─── Better Auth (generati con `pnpm exec auth generate`, poi rinominati con @@map) ───
 
 model User {
-  id              String    @id
+  id              String      @id
   name            String
   email           String
-  emailVerified   Boolean   @default(false)
+  emailVerified   Boolean     @default(false)
   image           String?
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
-  role            String    @default("student")
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  role            String      @default("student")
   age             Int
   // Ruolo, età e conferma del genitore: controllati in src/lib/auth.js (ADR 0008)
-  parentalConsent Boolean   @default(false)
+  parentalConsent Boolean     @default(false)
   sessions        Session[]
   accounts        Account[]
   progress        Progress?
@@ -109,15 +109,17 @@ model Progress {
 // restano solo qui; al browser arriva il formato pubblico (src/exercises/publicExercise.js).
 // userId è vuoto per gli ospiti. Le schede scadute vengono cancellate a ogni nuova creazione.
 model Worksheet {
-  id        String   @id @default(uuid())
-  userId    String?
-  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id         String   @id @default(uuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
   // "worksheet" (scheda dell'area di lavoro) oppure "challenge" (sfida del Centro Ripasso)
-  kind      String   @default("worksheet")
-  grade     Int
-  exercises Json
-  createdAt DateTime @default(now())
-  expiresAt DateTime
+  kind       String   @default("worksheet")
+  grade      Int
+  exercises  Json
+  // Controlli già fatti: oltre un tetto la scheda non si controlla più (ADR 0019)
+  checkCount Int      @default(0)
+  createdAt  DateTime @default(now())
+  expiresAt  DateTime
 
   @@index([userId])
   @@index([expiresAt])

@@ -185,6 +185,42 @@ describe('POST /api/worksheets/:id/check', () => {
   })
 })
 
+describe('tetto di controlli per scheda (ADR 0019)', () => {
+  it('scheda: 20 controlli, poi 429 con un messaggio; il conteggio sta nel database', async () => {
+    const created = await request(app).post('/api/worksheets').send(sheetRequest)
+    const [first] = await storedExercises(created.body.id)
+    const url = `/api/worksheets/${created.body.id}/check`
+    const body = { answers: { [first.id]: '123456' } }
+    for (let i = 0; i < 20; i++) {
+      expect((await request(app).post(url).send(body)).status).toBe(200)
+    }
+    const blocked = await request(app).post(url).send({ answers: { [first.id]: String(first.answer.value) } })
+    expect(blocked.status).toBe(429)
+    expect(blocked.body.error).toMatch(/generane una nuova/)
+    expect(blocked.body.results).toBeUndefined()
+    const saved = await prisma.worksheet.findUnique({ where: { id: created.body.id } })
+    expect(saved.checkCount).toBe(20)
+  })
+
+  it('richieste in contemporanea non superano il tetto', async () => {
+    const created = await request(app).post('/api/worksheets/challenge').send({})
+    const url = `/api/worksheets/${created.body.id}/check`
+    const statuses = await Promise.all(
+      Array.from({ length: 12 }, () => request(app).post(url).send({ answers: {} }).then((res) => res.status)),
+    )
+    expect(statuses.filter((status) => status === 200)).toHaveLength(5)
+    expect(statuses.filter((status) => status === 429)).toHaveLength(7)
+  })
+
+  it('una scheda di un altro utente resta 404 e non consuma tentativi', async () => {
+    const { agent } = await signUp()
+    const created = await agent.post('/api/worksheets').send(sheetRequest)
+    await request(app).post(`/api/worksheets/${created.body.id}/check`).send({ answers: {} })
+    const saved = await prisma.worksheet.findUnique({ where: { id: created.body.id } })
+    expect(saved.checkCount).toBe(0)
+  })
+})
+
 describe('POST /api/worksheets/challenge', () => {
   it('sfida senza risposta; il controllo funziona come per le schede', async () => {
     const res = await request(app).post('/api/worksheets/challenge').send({})
