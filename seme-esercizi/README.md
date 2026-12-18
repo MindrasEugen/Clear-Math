@@ -12,7 +12,7 @@ Questa cartella raccoglie gli esercizi scritti da AI esterne (ChatGPT, Gemini, M
 | `in-arrivo/` | i lotti appena generati, da verificare | l'agente esterno (o l'utente, con un'AI in chat) |
 | `report/` | il report di verifica di ogni lotto | Claude |
 | `approvati/` | i lotti con l'okay completo, pronti per l'archivio | Claude, dopo l'okay dell'utente |
-| `strumenti/` | gli script (oggi: `genera-prompt.js`; poi i controlli automatici) | Claude |
+| `strumenti/` | lo script che crea i prompt dei gradi (`genera-prompt.js`); i controlli automatici dei lotti stanno nel server (`server/scripts/controlla-lotto.js`) | Claude |
 
 ## Come si genera un lotto
 
