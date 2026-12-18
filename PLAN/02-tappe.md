@@ -26,7 +26,7 @@ Ultima modifica: 2026-12-18
 | 19 | [Identità stabile degli esercizi](29-tappa-19-identita-esercizi.md) | ☐ |
 | 20 | [Monitoraggio della copertura didattica](30-tappa-20-copertura-didattica.md) | ☐ |
 | 21 | [Storico individuale e selezione degli esercizi](31-tappa-21-storico-e-selezione.md) | ☐ |
-| 22 | [Esercizi esterni (AI) verificati per il seme dell'archivio](32-tappa-22-esercizi-esterni.md) | ☐ |
+| 22 | [Esercizi esterni (AI) verificati per il seme dell'archivio](32-tappa-22-esercizi-esterni.md) | ◐ |
 | 23 | [Correzioni didattiche urgenti](33-tappa-23-correzioni-didattiche.md) | ☑ |
 
 **Ordine di lavoro** (aggiornato il 2026-12-17, quattro fasi approvate dall'utente; motivazioni nel [report](../audit/2026-12-17-stato-e-sviluppo-futuro-audit.md)). Già fatto: Tappa 04 fino al Grado 5, Tappa 10, Tappa 11 in locale (Supabase rimandato dall'utente il 2026-12-18), Tappa 23, Tappa 11.1.

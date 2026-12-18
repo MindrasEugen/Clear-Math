@@ -7,5 +7,5 @@ Ultima modifica: 2026-12-18
 **Cosa serve dall'utente:**
 1. Il via per la Tappa 19.
 2. Più avanti, prima del primo rilascio (rimandato il 2026-12-18): decidere se Clear-Math va su un progetto Supabase dedicato o resta su `cinema-vicino-app` con lo schema `aaa1`; poi i passi dell'[audit](../audit/2026-12-17-supabase-collegamento-audit.md) (password e indirizzo in `server/.env`, mai in chat). Fino ad allora: Docker.
-3. Quando vuole partire con gli esercizi delle AI esterne ([Tappa 22](32-tappa-22-esercizi-esterni.md)): concordare il formato del lotto; Claude scrive il prompt per le AI.
+3. Quando vuole, il primo lotto di esercizi da un'AI esterna ([Tappa 22](32-tappa-22-esercizi-esterni.md)): prompt pronti in `seme-esercizi/prompt/`, istruzioni nel [README](../seme-esercizi/README.md). Il lotto va in `seme-esercizi/in-arrivo/`; Claude lo verifica e scrive il report.
 4. Il file `.env` del frontend (nella cartella principale) con `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` non serve più: si può cancellare.
