@@ -31,3 +31,4 @@ Ultima modifica: 2026-12-18
 - 2026-12-18 — Tappa 22 avviata su richiesta dell'utente: cartella `seme-esercizi/`, formato dei lotti (un grado, 20 esercizi, solo testo, ADR 0020) e prompt pronti per i 13 gradi, creati da uno script dal curriculum.
 - 2026-12-18 — Prompt del seme aggiornati su richiesta dell'utente: percorso esatto del file del lotto (`seme-esercizi/in-arrivo/`) e divieto assoluto di modifiche altrove, con controllo di perimetro (ADR 0021).
 - 2026-12-18 — Script dei controlli automatici dei lotti del seme (`server/scripts/controlla-lotto.js`), scritto mentre bigPickle generava i primi lotti; conversione della virgola decimale per il validatore.
+- 2026-12-18 — Prompt del ripasso per l'agente dei lotti (`seme-esercizi/prompt/ripasso.md`): correzione degli errori del controllo automatico e nuova verifica matematica, modifiche solo ai propri lotti.

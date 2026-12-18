@@ -8,7 +8,7 @@ Questa cartella raccoglie gli esercizi scritti da AI esterne (ChatGPT, Gemini, M
 
 | Cartella | Cosa contiene | Chi la scrive |
 |---|---|---|
-| `prompt/` | `modello.md` (il testo del prompt) e un prompt pronto per ogni grado, `grado-01.md` … `grado-13.md` | Claude (i file dei gradi li crea lo script) |
+| `prompt/` | `modello.md` (il testo del prompt), un prompt pronto per ogni grado (`grado-01.md` … `grado-13.md`) e `ripasso.md` (il prompt per far ripassare i lotti all'agente) | Claude (i file dei gradi li crea lo script) |
 | `in-arrivo/` | i lotti appena generati, da verificare | l'agente esterno (o l'utente, con un'AI in chat) |
 | `report/` | il report di verifica di ogni lotto | Claude |
 | `approvati/` | i lotti con l'okay completo, pronti per l'archivio | Claude, dopo l'okay dell'utente |
@@ -31,18 +31,23 @@ Con un'AI in chat, che non può scrivere file: incolla il prompt, salva tu il JS
 
 Un lotto = un grado, 20 esercizi.
 
+## Ripasso da parte dell'agente
+
+Quando l'agente ha finito i lotti, gli si dà `prompt/ripasso.md` (di nuovo partendo da `git status` con solo i lotti nuovi). Corregge gli errori del controllo automatico, rifà la verifica matematica e può modificare **solo** i file dei lotti che ha scritto, senza crearne altri. Può eseguire il controllo automatico, che legge soltanto:
+
+`node scripts/controlla-lotto.js ../seme-esercizi/in-arrivo/<lotto>.json` (dalla cartella `server/`)
+
 ## Come si verifica un lotto
 
 Claude controlla **ogni** esercizio, non un campione:
 - **perimetro:** con `git status` controlla che l'agente abbia creato **solo** il file del lotto in `in-arrivo/`. Qualunque altra modifica (anche un file in più in `in-arrivo/`) fa scartare l'intero lotto; Claude la segnala all'utente e la annulla solo con il suo okay;
-- **controlli automatici:** formato, argomento e difficoltà esistenti, accenti, risposta accettata dal validatore, risposta non scritta nella domanda, opzioni diverse tra loro, doppioni (nel lotto, con i lotti approvati e con i generatori);
+- **controlli automatici** (`server/scripts/controlla-lotto.js`): formato, argomento e difficoltà esistenti, accenti, risposta accettata dal validatore, risposta non scritta nella domanda, opzioni diverse tra loro, doppioni (nel lotto, con i lotti approvati e con i generatori);
 - **verifica matematica:** risposta ricalcolata (con codice quando possibile), passaggi coerenti, adatto alla classe e alla difficoltà dichiarate, una sola risposta giusta, testo che non sembri copiato.
 
 Il report divide gli esercizi in **approvati**, **da correggere** (con il motivo) e **scartati**. Okay completo = nessun esercizio da correggere. Gli esercizi da correggere si sistemano (a mano o rigenerandoli) e il lotto si ricontrolla; quelli scartati si tolgono.
 
 Con l'okay dell'utente, Claude sposta il lotto in `approvati/` e aggiunge la famiglia di ragionamento a ogni esercizio, quando l'elenco delle famiglie esiste ([Tappa 19](../PLAN/29-tappa-19-identita-esercizi.md)).
 
-Finché gli script dei controlli automatici non esistono, Claude fa gli stessi controlli a mano e lo scrive nel report.
 
 ## Regole
 
