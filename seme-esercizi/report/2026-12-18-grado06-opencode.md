@@ -47,3 +47,7 @@ Note che non bloccano l'approvazione:
 ## Approvazione
 
 Okay dell’utente il 2026-12-18: lotto spostato in `approvati/`.
+
+## Correzione dopo l’approvazione (2026-12-18)
+
+Il nuovo controllo delle opzioni con lo stesso valore ha trovato nell’esercizio 5 le opzioni "4/10" e "2/5" (stesso valore, sfuggito alla verifica a mano). Con l’okay dell’utente "2/5" è diventato "4/5" (errore tipico: 3/5 + 1/5 senza portare allo stesso denominatore). Ricontrollo: 0 errori; resta l’avviso su "4/10", distrattore voluto (somma dei numeratori con denominatore 10).

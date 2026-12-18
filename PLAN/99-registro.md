@@ -36,3 +36,4 @@ Ultima modifica: 2026-12-18
 - 2026-12-18 — Seme: lotti dei Gradi 3 e 6 in `approvati/` con l'okay dell'utente; i 25 esercizi da correggere degli altri 11 lotti corretti da Claude a mano e ricontrollati (0 errori, okay completo), in attesa dell'okay.
 - 2026-12-18 — Seme: con l'okay dell'utente gli 11 lotti corretti spostati in `approvati/`; tutti i 13 primi lotti (260 esercizi) approvati.
 - 2026-12-18 — Controlli dei lotti del seme: frazioni non ridotte (errore nella risposta, avviso nelle opzioni e negli esercizi sulle frazioni equivalenti), opzioni con lo stesso valore, `^` e `->`; 6 test nuovi. Trovato un difetto sfuggito nel lotto approvato del Grado 6 (es. 5).
+- 2026-12-18 — Lotto approvato del Grado 6, esercizio 5: opzione "2/5" (stesso valore di "4/10") cambiata in "4/5" con l'okay dell'utente; ricontrollo 0 errori, nota nel report.
