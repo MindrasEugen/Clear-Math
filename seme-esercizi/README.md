@@ -41,7 +41,7 @@ Quando l'agente ha finito i lotti, gli si dà `prompt/ripasso.md` (di nuovo part
 
 Claude controlla **ogni** esercizio, non un campione:
 - **perimetro:** con `git status` controlla che l'agente abbia creato **solo** il file del lotto in `in-arrivo/`. Qualunque altra modifica (anche un file in più in `in-arrivo/`) fa scartare l'intero lotto; Claude la segnala all'utente e la annulla solo con il suo okay;
-- **controlli automatici** (`server/scripts/controlla-lotto.js`): formato, argomento e difficoltà esistenti, accenti, risposta accettata dal validatore, risposta non scritta nella domanda, opzioni diverse tra loro, doppioni (nel lotto, con i lotti approvati e con i generatori);
+- **controlli automatici** (`server/scripts/controlla-lotto.js`): formato, argomento e difficoltà esistenti, accenti, risposta accettata dal validatore, risposta non scritta nella domanda, opzioni diverse tra loro anche nel valore (1/2 e 2/4), frazioni ridotte ai minimi termini, esponenti con `<sup>` e non con `^`, doppioni (nel lotto, con i lotti approvati e con i generatori);
 - **verifica matematica:** risposta ricalcolata (con codice quando possibile), passaggi coerenti, adatto alla classe e alla difficoltà dichiarate, una sola risposta giusta, testo che non sembri copiato.
 
 Il report divide gli esercizi in **approvati**, **da correggere** (con il motivo) e **scartati**. Okay completo = nessun esercizio da correggere. Gli esercizi da correggere si sistemano (a mano o rigenerandoli) e il lotto si ricontrolla; quelli scartati si tolgono.

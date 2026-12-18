@@ -78,6 +78,44 @@ function studentVariants(answer) {
   return [...variants]
 }
 
+// Frazioni di soli numeri ("3/6"), non attaccate a radici, decimali o altri numeri
+const FRACTION = /(?<![\d.,√^])(\d+)\/(\d+)(?![\d.,])/g
+
+function gcd(a, b) {
+  return b === 0 ? a : gcd(b, a % b)
+}
+
+/** Frazioni non ridotte ai minimi termini dentro un testo, per esempio ["3/6"] */
+export function unreducedFractions(text) {
+  return [...String(text).matchAll(FRACTION)]
+    .filter(([, num, den]) => Number(den) > 0 && gcd(Number(num), Number(den)) > 1)
+    .map(([fraction]) => fraction)
+}
+
+/**
+ * Valore di un'opzione, per trovare opzioni scritte diverse ma uguali ("1/2" e "2/4",
+ * "0,5" e "1/2", "{1, 2, 2}" e "{1, 2}"). Restituisce null se l'opzione non è un numero,
+ * una frazione o un insieme di numeri: in quel caso basta il confronto del testo.
+ * @param {string} option
+ */
+export function optionValue(option) {
+  const text = String(option).trim().replace(/−/g, '-')
+  const set = text.match(/^\{(.*)\}$/)
+  if (set) {
+    const items = set[1].split(/,\s+|;\s*/).map((item) => item.trim()).filter(Boolean)
+    const values = items.map((item) => optionValue(item))
+    if (values.some((value) => value === null)) return null
+    return `insieme:${[...new Set(values)].sort().join('|')}`
+  }
+  const number = text.match(/^(-?\d+(?:,\d+)?)(?:\/(\d+))?(?:\s*(\S+))?$/)
+  if (!number) return null
+  const [, numerator, denominator, unit = ''] = number
+  if (unit.includes('/')) return null
+  const value = Number(numerator.replace(',', '.')) / (denominator ? Number(denominator) : 1)
+  if (!Number.isFinite(value)) return null
+  return `${Number(value.toFixed(9))}${unit}`
+}
+
 /** Problemi di forma del testo (accenti, codifica, formattazione) */
 function textProblems(text, field) {
   const problems = []
@@ -87,6 +125,9 @@ function textProblems(text, field) {
   if (/\b[eE]'(?=\s)/.test(text)) problems.push(['avviso', `${field}: "e'" invece di "è"?`])
   // "__" non c'è: i trattini bassi sono gli spazi da completare ("7, 8, __")
   if (/\*\*|^#|\$|\\frac|\\\(|\\\[/m.test(text)) problems.push(['errore', `${field}: Markdown o LaTeX non ammessi`])
+  // Esponenti e frecce come nel resto dell'app: x<sup>2</sup>, x → 1
+  if (/[\p{L}\d)\]]\s*\^/u.test(text)) problems.push(['errore', `${field}: "^" per l'esponente, usare <sup>…</sup>`])
+  if (/->/.test(text)) problems.push(['errore', `${field}: "->" invece della freccia "→"`])
   for (const [, name] of text.matchAll(/<\/?([a-zA-Z][a-zA-Z0-9]*)[^>]*>/g)) {
     if (!ALLOWED_TAGS.has(name.toLowerCase())) problems.push(['errore', `${field}: tag <${name}> non ammesso`])
   }
@@ -109,7 +150,20 @@ function exerciseProblems(exercise, grade) {
       problems.push(['errore', 'scelta multipla senza opzioni'])
     } else {
       const normalized = options.map(normalizeText)
-      if (new Set(normalized).size !== options.length) problems.push(['errore', 'opzioni ripetute'])
+      if (new Set(normalized).size !== options.length) {
+        problems.push(['errore', 'opzioni ripetute'])
+      } else {
+        // Scritte diverse ma con lo stesso valore: due opzioni giuste o un distrattore doppio
+        const byValue = new Map()
+        options.forEach((option) => {
+          const value = optionValue(option)
+          if (value === null) return
+          if (byValue.has(value)) problems.push(['errore', `opzioni con lo stesso valore: "${byValue.get(value)}" e "${option}"`])
+          else byValue.set(value, option)
+        })
+      }
+      const unreducedOptions = options.filter((option) => option !== answer).flatMap(unreducedFractions)
+      if (unreducedOptions.length) problems.push(['avviso', `opzioni con frazioni non ridotte: ${unreducedOptions.join(', ')}`])
       if (!options.includes(answer)) {
         const similar = normalized.includes(normalizeText(answer))
         problems.push(['errore', similar
@@ -125,6 +179,12 @@ function exerciseProblems(exercise, grade) {
   }
 
   // Forma della risposta
+  const unreduced = unreducedFractions(answer)
+  if (unreduced.length) {
+    // Negli esercizi sulle frazioni equivalenti la risposta è non ridotta per forza ("3/5 = ?/15")
+    const level = /equivalent/i.test(question) ? 'avviso' : 'errore'
+    problems.push([level, `risposta con frazioni non ridotte ai minimi termini: ${unreduced.join(', ')}`])
+  }
   if (/\d\.\d/.test(answer)) problems.push(['errore', `risposta "${answer}" con il punto: decimali con la virgola, nessun separatore delle migliaia`])
   if (/\b(oppure|o anche|o)\b/.test(answer)) {
     problems.push(['avviso', `risposta "${answer}" con più forme?`])

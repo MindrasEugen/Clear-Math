@@ -35,3 +35,4 @@ Ultima modifica: 2026-12-18
 - 2026-12-18 — Verifica dei primi 13 lotti del seme (opencode / big-pickle, 260 esercizi): perimetro ok, 0 errori automatici, okay completo per i Gradi 3 e 6, 25 esercizi da correggere negli altri 11; report in `seme-esercizi/report/`.
 - 2026-12-18 — Seme: lotti dei Gradi 3 e 6 in `approvati/` con l'okay dell'utente; i 25 esercizi da correggere degli altri 11 lotti corretti da Claude a mano e ricontrollati (0 errori, okay completo), in attesa dell'okay.
 - 2026-12-18 — Seme: con l'okay dell'utente gli 11 lotti corretti spostati in `approvati/`; tutti i 13 primi lotti (260 esercizi) approvati.
+- 2026-12-18 — Controlli dei lotti del seme: frazioni non ridotte (errore nella risposta, avviso nelle opzioni e negli esercizi sulle frazioni equivalenti), opzioni con lo stesso valore, `^` e `->`; 6 test nuovi. Trovato un difetto sfuggito nel lotto approvato del Grado 6 (es. 5).

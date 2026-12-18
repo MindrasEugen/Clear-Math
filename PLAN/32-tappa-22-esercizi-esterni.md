@@ -38,7 +38,8 @@ In corso. 2026-12-18: cartella, formato e prompt pronti (richiesta dell'utente p
 - Un lotto = un grado, 20 esercizi; solo testo, niente figure; risposte nella forma del validatore; chiavi JSON in inglese come nel codice ([ADR 0020](../ADR/0020-formato-dei-lotti-del-seme.md)).
 
 ## Problemi aperti
-- Il controllo automatico non trova: frazioni non ridotte nelle risposte, opzioni con lo stesso valore (1/2 e 2/4, insiemi con elementi ripetuti), `^` al posto di `<sup>`, argomento non coerente con il testo. I primi tre si possono aggiungere allo script; l'ultimo resta alla verifica di Claude.
+- Il controllo automatico non trova un argomento non coerente con il testo: resta alla verifica di Claude. (Frazioni non ridotte, opzioni con lo stesso valore e `^` / `->` aggiunti allo script il 2026-12-18.)
+- Lotto approvato del Grado 6, esercizio 5: opzioni "4/10" e "2/5" con lo stesso valore (due distrattori uguali, la risposta resta unica). Sfuggito alla verifica a mano, trovato dal nuovo controllo. I lotti approvati non si modificano a mano: serve la decisione dell'utente.
 - Argomenti non coperti dai primi lotti: `grado1_numeri_valore_posizionale`, `grado2_relazioni_tabelle`, `grado2_relazioni_problemi`, `grado7_dati_eventi_spazio_campionario`, `grado12_dati_combinazioni_binomio` (da chiedere nei prossimi lotti).
 - Il primo lotto di prova dirà se il prompt va ritoccato (forme di risposta, lunghezza dei passaggi, varietà).
 - Quali AI esterne: non cambia la procedura, ma va annotato nel lotto (origine) per sapere da dove viene ogni esercizio.

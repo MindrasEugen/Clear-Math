@@ -103,6 +103,76 @@ describe('checkBatch', () => {
     expect(warnings.some((message) => message.includes('rivolta all\'assistente'))).toBe(true)
   })
 
+  it('frazioni non ridotte: errore nella risposta, avviso nelle opzioni sbagliate', () => {
+    const batch = validBatch()
+    batch.exercises[0].answer = '3/6'
+    batch.exercises[1].options = ['6/10', '1/2', '2/5', '7/10']
+    batch.exercises[1].answer = '6/10'
+    batch.exercises[3].options = ['3/5', '4/10', '2/5', '7/10']
+    batch.exercises[3].answer = '3/5'
+    const result = check(batch)
+    const errors = errorsOf(result)
+    expect(errors).toContain('risposta con frazioni non ridotte ai minimi termini: 3/6')
+    expect(errors).toContain('risposta con frazioni non ridotte ai minimi termini: 6/10')
+    expect(warningsOf(result)).toContain('opzioni con frazioni non ridotte: 4/10')
+  })
+
+  it('frazioni equivalenti: la risposta non ridotta è solo un avviso', () => {
+    const batch = validBatch()
+    batch.exercises[1].question = 'Quale frazione è equivalente a 3/5?'
+    batch.exercises[1].options = ['6/15', '9/15', '3/10', '5/3']
+    batch.exercises[1].answer = '9/15'
+    const result = check(batch)
+    expect(errorsOf(result).filter((message) => message.includes('non ridotte'))).toEqual([])
+    expect(warningsOf(result)).toContain('risposta con frazioni non ridotte ai minimi termini: 9/15')
+  })
+
+  it('nessun falso allarme su frazioni ridotte, radici, potenze e decimali', () => {
+    const batch = validBatch()
+    for (const [index, answer] of [[0, '3/2'], [2, '√3/2'], [4, '-1/4'], [6, '(√6 − √2)/4'], [8, 'π/2']]) {
+      batch.exercises[index].answer = answer
+    }
+    batch.exercises[1].options = ['1/2', '0,25', '3/4', '1']
+    batch.exercises[1].answer = '1/2'
+    const errors = errorsOf(check(batch))
+    expect(errors.filter((message) => message.includes('non ridotte') || message.includes('stesso valore'))).toEqual([])
+  })
+
+  it('opzioni scritte diverse ma con lo stesso valore', () => {
+    const batch = validBatch()
+    batch.exercises[1].options = ['1/2', '1/3', '1/4', '2/4']
+    batch.exercises[1].answer = '1/4'
+    batch.exercises[3].options = ['{2}', '{1, 2, 3, 4}', '{1, 3, 4}', '{1, 2, 2, 3, 4}']
+    batch.exercises[3].answer = '{1, 2, 3, 4}'
+    batch.exercises[5].options = ['0,5 kg', '1/2 kg', '2,5 kg', '3 kg']
+    batch.exercises[5].answer = '2,5 kg'
+    batch.exercises[7].options = ['−3', '-3', '3', '0']
+    batch.exercises[7].answer = '3'
+    const errors = errorsOf(check(batch))
+    expect(errors).toContain('opzioni con lo stesso valore: "1/2" e "2/4"')
+    expect(errors).toContain('opzioni con lo stesso valore: "{1, 2, 3, 4}" e "{1, 2, 2, 3, 4}"')
+    expect(errors).toContain('opzioni con lo stesso valore: "0,5 kg" e "1/2 kg"')
+    expect(errors).toContain('opzioni con lo stesso valore: "−3" e "-3"')
+  })
+
+  it('stesso numero con unità diverse non è un doppione', () => {
+    const batch = validBatch()
+    batch.exercises[1].options = ['5 cm', '5 m', '50 cm', '500 m']
+    batch.exercises[1].answer = '5 m'
+    expect(errorsOf(check(batch)).filter((message) => message.includes('stesso valore'))).toEqual([])
+  })
+
+  it('"^" per gli esponenti e "->" per le frecce sono errori', () => {
+    const batch = validBatch()
+    batch.exercises[0].question = 'Calcola il limite: lim (x -> 1) di (x^2 - 1) / (x - 1).'
+    batch.exercises[0].answer = '2'
+    batch.exercises[2].steps = ['Scomponi (x + 1)^2.', 'Ottieni 60 cm³.']
+    const errors = errorsOf(check(batch))
+    expect(errors).toContain('domanda: "^" per l\'esponente, usare <sup>…</sup>')
+    expect(errors).toContain('domanda: "->" invece della freccia "→"')
+    expect(errors).toContain('passaggio 1: "^" per l\'esponente, usare <sup>…</sup>')
+  })
+
   it('doppioni con i lotti approvati (errore) e con i generatori (avviso)', () => {
     const batch = validBatch()
     const result = check(batch, {
