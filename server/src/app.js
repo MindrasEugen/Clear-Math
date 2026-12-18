@@ -5,6 +5,7 @@ import { auth } from './lib/auth.js'
 import { config } from './config.js'
 import { meRouter } from './routers/me.js'
 import { progressRouter } from './routers/progress.js'
+import { worksheetsRouter } from './routers/worksheets.js'
 import { notFound } from './middleware/notFound.js'
 import { errorHandler } from './middleware/errorHandler.js'
 
@@ -26,6 +27,7 @@ app.get('/api/health', (req, res) => {
 })
 app.use('/api', meRouter)
 app.use('/api/progress', progressRouter)
+app.use('/api/worksheets', worksheetsRouter)
 
 // Dopo tutte le rotte: prima il 404, poi il gestore degli errori
 app.use(notFound)

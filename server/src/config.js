@@ -20,4 +20,9 @@ export const config = {
   databaseUrl: required('DATABASE_URL'),
   databaseSchema: env.DATABASE_SCHEMA || 'public',
   authSecret: required('BETTER_AUTH_SECRET'),
+  // Richieste al minuto per indirizzo IP sulle rotte aperte agli ospiti (schede e sfide)
+  rateLimit: {
+    create: Number(env.RATE_LIMIT_CREATE) || 30,
+    check: Number(env.RATE_LIMIT_CHECK) || 120,
+  },
 }

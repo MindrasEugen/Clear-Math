@@ -2,7 +2,7 @@
 
 **Stato:** accettata
 **Data:** 2026-12-18
-**Commit:** —
+**Commit:** `71f2f90`
 
 ## Contesto
 La rilettura tecnica esterna ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md), punto 3) ha trovato che nelle equazioni biquadratiche del Grado 10 "x = ±5, x = ±1" veniva rifiutata se l'atteso era "x = ±1, x = ±5". Il validatore confrontava il testo così com'è. Una regola "ordine libero per ogni elenco" però romperebbe le sequenze dei gradi bassi, dove l'ordine è proprio la cosa da imparare ("8, 9, 10" non è "10, 9, 8"). Tappa: [PLAN/33-tappa-23-correzioni-didattiche.md](../PLAN/33-tappa-23-correzioni-didattiche.md).

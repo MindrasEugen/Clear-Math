@@ -4,7 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { getAnyTopicById, getGradeInfo } from '../data/curriculum/index.js';
 import { COLORS, FONTS, SIDEBAR_WIDTH } from '../data/constants';
-import { isAnswerCorrect } from '../utils/answerValidator.js';
+import { checkWorksheet } from '../services/worksheetService.js';
+import { sanitizeHtml } from '../utils/sanitizeHtml.js';
 import { downloadWorksheetPdf } from '../services/pdfService.js';
 
 /**
@@ -17,6 +18,7 @@ export default function WorkspacePage() {
     selectedTopics,
     selectedGrade,
     exercises,
+    worksheetId,
     studentData,
     studentAnswers,
     updateStudentData,
@@ -27,6 +29,8 @@ export default function WorkspacePage() {
 
   // Risultati dell'ultima verifica (exerciseId -> boolean), solo per feedback visivo
   const [checkedResults, setCheckedResults] = useState({});
+  const [checking, setChecking] = useState(false);
+  const [checkError, setCheckError] = useState(null);
 
   // Se non ci sono esercizi, mostra messaggio
   if (totalExercises === 0) {
@@ -120,23 +124,29 @@ export default function WorkspacePage() {
   };
 
   // Verifica tutte le risposte inserite finora
-  const handleVerifyAnswers = () => {
-    const results = [];
-    const newCheckedResults = {};
+  const handleVerifyAnswers = async () => {
+    const answers = {};
 
     Object.values(exercises).forEach((topicExercises) => {
       topicExercises.forEach((exercise) => {
         const userAnswer = studentAnswers[exercise.id];
         if (userAnswer && userAnswer.trim()) {
-          const correct = isAnswerCorrect(userAnswer, exercise);
-          results.push({ exerciseId: exercise.id, correct });
-          newCheckedResults[exercise.id] = correct;
+          answers[exercise.id] = userAnswer;
         }
       });
     });
 
-    setCheckedResults(newCheckedResults);
-    recordAnswerResults(results);
+    setChecking(true);
+    setCheckError(null);
+    try {
+      const results = await checkWorksheet(worksheetId, answers);
+      setCheckedResults(results);
+      recordAnswerResults(Object.entries(results).map(([exerciseId, correct]) => ({ exerciseId, correct })));
+    } catch (error) {
+      setCheckError(error.status === 404 ? 'Questa scheda è scaduta: generane una nuova.' : error.message);
+    } finally {
+      setChecking(false);
+    }
   };
 
   // Handler download PDF
@@ -327,9 +337,17 @@ export default function WorkspacePage() {
                             color: COLORS.TEXT_PRIMARY,
                             lineHeight: '1.6'
                           }}
-                          dangerouslySetInnerHTML={{ __html: exercise.question }}
+                          dangerouslySetInnerHTML={{ __html: sanitizeHtml(exercise.question) }}
                         />
                       </div>
+
+                      {exercise.options?.length > 0 && (
+                        <ul className="mt-2 mb-2">
+                          {exercise.options.map((option, optionIndex) => (
+                            <li key={optionIndex}>{option.label}</li>
+                          ))}
+                        </ul>
+                      )}
 
                       {/* Risposta */}
                       <div className="mt-2 ms-2 d-flex align-items-center gap-2">
@@ -360,7 +378,6 @@ export default function WorkspacePage() {
                           <span
                             className="material-symbols-outlined text-danger"
                             style={{ fontSize: '20px' }}
-                            title={`Risposta corretta: ${exercise.answer?.value}`}
                           >
                             cancel
                           </span>
@@ -381,7 +398,7 @@ export default function WorkspacePage() {
               variant="success"
               className="d-inline-flex align-items-center gap-2 px-4 py-3"
               onClick={handleVerifyAnswers}
-              disabled={answeredCount === 0}
+              disabled={answeredCount === 0 || checking}
               style={{
                 fontFamily: FONTS.HEADLINE,
                 fontSize: '16px',
@@ -420,6 +437,7 @@ export default function WorkspacePage() {
             </Button>
           </div>
         </div>
+        {checkError && <p className="text-danger text-center mt-3">{checkError}</p>}
       </div>
     </div>
   );

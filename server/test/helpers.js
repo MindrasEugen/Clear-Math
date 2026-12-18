@@ -6,6 +6,8 @@ export const ORIGIN = 'http://localhost:3000'
 
 /** Svuota le tabelle tra un test e l'altro (gli utenti trascinano con sé sessioni, account e progressi). */
 export async function resetDatabase() {
+  // Le schede degli ospiti non sono legate a un utente: vanno cancellate a parte
+  await prisma.worksheet.deleteMany()
   await prisma.verification.deleteMany()
   await prisma.user.deleteMany()
 }

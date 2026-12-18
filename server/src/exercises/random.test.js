@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { randomInt, randomChoice, shuffleArray, setRandomSeed, generateId, randomFloat } from '../random.js';
+import { randomInt, randomChoice, shuffleArray, setRandomSeed, generateId, randomFloat } from './random.js';
 
 describe('random.js', () => {
   describe('randomInt(min, max)', () => {

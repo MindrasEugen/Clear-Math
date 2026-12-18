@@ -3,8 +3,6 @@ import { Button, ListGroup, Form } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { DIFFICULTY, SIDEBAR_WIDTH, HEADER_HEIGHT, COLORS, FONTS } from '../data/constants';
-import { generateExercises } from '../utils/exerciseGenerators/index.js';
-import { computeExerciseCounts } from '../utils/worksheetPlanner.js';
 
 /**
  * Componente Sidebar
@@ -13,7 +11,6 @@ import { computeExerciseCounts } from '../utils/worksheetPlanner.js';
 export default function Sidebar() {
   const navigate = useNavigate();
   const {
-    selectedGrade,
     currentGradeTopics,
     selectedTopics,
     globalDiff,
@@ -24,8 +21,9 @@ export default function Sidebar() {
     deselectAllTopics,
     applyGlobalDiffToAll,
     setTopicDifficulty,
-    setTopicExercises,
-    clearExercises
+    generateWorksheet,
+    worksheetLoading,
+    worksheetError
   } = useAppContext();
 
   // Applica a tutti gli argomenti
@@ -34,23 +32,9 @@ export default function Sidebar() {
   };
 
   // Genera scheda
-  const handleGenerateWorksheet = () => {
+  const handleGenerateWorksheet = async () => {
     if (selectedCount === 0) return;
-    
-    // Clear esercizi precedenti
-    clearExercises();
-    
-    // Genera esercizi per tutti gli argomenti selezionati
-    const topicIds = Array.from(selectedTopics);
-    const counts = computeExerciseCounts(topicIds, topicDiffs, globalDiff, selectedGrade);
-    topicIds.forEach(topicId => {
-      const diff = topicDiffs[topicId] || globalDiff || DIFFICULTY.LOW;
-      const exercises = generateExercises(selectedGrade, topicId, diff, counts[topicId]);
-      setTopicExercises(topicId, exercises);
-    });
-    
-    // Naviga a workspace
-    navigate('/workspace');
+    if (await generateWorksheet()) navigate('/workspace');
   };
 
   // Cambia difficoltà argomento
@@ -213,11 +197,12 @@ export default function Sidebar() {
           variant="primary"
           className="w-100 fw-bold d-flex align-items-center justify-content-center gap-2 py-2"
           onClick={handleGenerateWorksheet}
-          disabled={selectedCount === 0}
+          disabled={selectedCount === 0 || worksheetLoading}
         >
           <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>rule</span>
-          <span>Genera Scheda</span>
+          <span>{worksheetLoading ? 'Generazione...' : 'Genera Scheda'}</span>
         </Button>
+        {worksheetError && <p className="text-danger mt-2 mb-0">{worksheetError}</p>}
       </div>
     </aside>
   );

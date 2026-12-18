@@ -16,6 +16,8 @@ import {
 import { fetchProgress, saveProgress } from '../services/progressService.js';
 import { createProgressSync } from '../services/progressSync.js';
 import GuestTransferModal from '../components/GuestTransferModal.jsx';
+import { createWorksheet } from '../services/worksheetService.js';
+import { computeExerciseCounts } from '../utils/worksheetPlanner.js';
 
 // Ritardo di debounce prima di salvare i progressi sul server dopo un cambiamento
 const CLOUD_SYNC_DEBOUNCE_MS = 1500;
@@ -80,6 +82,10 @@ export function AppProvider({ children }) {
 
   // Esercizi generati per ogni argomento
   const [exercises, setExercises] = useState({});
+  const [worksheetId, setWorksheetId] = useState(null);
+  const [worksheetLoading, setWorksheetLoading] = useState(false);
+  const [worksheetError, setWorksheetError] = useState(null);
+  const worksheetRequest = useRef(0);
 
   // Dati studente per la scheda
   const [studentData, setStudentData] = useState(emptyStudentData);
@@ -143,6 +149,8 @@ export function AppProvider({ children }) {
     setScope(nextScope);
     applySnapshot(readSnapshot(localStorage, nextScope));
     setExercises({});
+    setWorksheetId(null);
+    worksheetRequest.current++;
     setStudentData(emptyStudentData());
 
     if (user) {
@@ -258,6 +266,33 @@ export function AppProvider({ children }) {
   // Pulisce tutti gli esercizi
   const clearExercises = () => {
     setExercises({});
+    setWorksheetId(null);
+    worksheetRequest.current++;
+  };
+
+  const generateWorksheet = async () => {
+    const request = ++worksheetRequest.current;
+    const topicIds = Array.from(selectedTopics);
+    const counts = computeExerciseCounts(topicIds, topicDiffs, globalDiff, selectedGrade);
+    const topics = topicIds.map(topicId => ({
+      topicId,
+      difficulty: topicDiffs[topicId] || globalDiff || 'low',
+      count: counts[topicId]
+    }));
+    setWorksheetLoading(true);
+    setWorksheetError(null);
+    try {
+      const worksheet = await createWorksheet({ grade: selectedGrade, topics });
+      if (request !== worksheetRequest.current) return false;
+      setExercises(worksheet.exercises);
+      setWorksheetId(worksheet.id);
+      return true;
+    } catch (error) {
+      if (request === worksheetRequest.current) setWorksheetError(error.message);
+      return false;
+    } finally {
+      setWorksheetLoading(false);
+    }
   };
 
   // Cambia grado (con reset stato correlato)
@@ -267,6 +302,8 @@ export function AppProvider({ children }) {
 
     // Reset esercizi
     setExercises({});
+    setWorksheetId(null);
+    worksheetRequest.current++;
     
     // Reset argomenti selezionati
     setSelectedTopics(new Set());
@@ -344,6 +381,9 @@ export function AppProvider({ children }) {
     globalDiff,
     topicDiffs,
     exercises,
+    worksheetId,
+    worksheetLoading,
+    worksheetError,
     studentData,
     studentAnswers,
     progressStats,
@@ -366,6 +406,7 @@ export function AppProvider({ children }) {
     applyGlobalDiffToAll,
     setTopicExercises,
     clearExercises,
+    generateWorksheet,
     updateStudentData,
     setSelectedGrade,
     setAnswer,

@@ -104,14 +104,14 @@ src/
 │   ├── constants.js        # difficoltà, numero di esercizi per grado
 │   └── curriculum/         # grade1/ ... grade13/: un file per nucleo + index.js
 ├── utils/
-│   ├── exerciseGenerators/ # grade1/ ... grade13/: stesso schema del curriculum
-│   ├── answerValidator.js  # confronto tra risposta dello studente e risposta attesa
 │   ├── worksheetPlanner.js # quanti esercizi per argomento
-│   ├── cloudProgressMapper.js
-│   └── random.js           # numeri casuali con seed
+│   ├── sanitizeHtml.js     # pulizia dell'HTML delle domande (stessa logica del server)
+│   ├── progressStorage.js  # progressi salvati nel browser (ospite e account)
+│   └── cloudProgressMapper.js
 ├── services/
 │   ├── pdfService.js       # esportazione PDF
 │   ├── authClient.js       # client di Better Auth
+│   ├── worksheetService.js # schede e sfide: generate e controllate dal server
 │   └── progressService.js  # GET/PUT /api/progress
 ├── styles/index.css        # variabili CSS e stili personalizzati
 └── types/index.d.ts
@@ -120,8 +120,12 @@ server/
 ├── src/
 │   ├── app.js              # Express: cors, Better Auth su /api/auth, rotte, 404, errori
 │   ├── lib/auth.js         # Better Auth: ruolo, età, conferma del genitore
-│   ├── middleware/         # requireLogin (401), requireRole (403), notFound, errorHandler
-│   ├── routers/            # /api/me, /api/progress
+│   ├── exercises/          # generatori (grade1/ ... grade13/), validatore, random con seed,
+│   │                       # formato pubblico senza risposte, pulizia dell'HTML
+│   ├── data/topics.js      # argomenti validi per grado
+│   ├── middleware/         # requireLogin (401), optionalLogin, requireRole (403),
+│   │                       # rateLimit (429), notFound, errorHandler
+│   ├── routers/            # /api/me, /api/progress, /api/worksheets
 │   └── services/           # accesso al database con Prisma
 ├── test/                   # test con Supertest
 └── docker-compose.yml      # Postgres locale

@@ -6,9 +6,6 @@ import { COLORS, FONTS } from '../data/constants';
 import DifficultySelector from '../components/DifficultySelector';
 import GradeSelector from '../components/GradeSelector';
 import TopicCard from '../components/TopicCard';
-import { generateExercises } from '../utils/exerciseGenerators/index.js';
-import { DIFFICULTY } from '../data/constants';
-import { computeExerciseCounts } from '../utils/worksheetPlanner.js';
 
 // Mappa dei label per i gradi
 const gradeLabels = {
@@ -31,10 +28,9 @@ export default function DashboardPage() {
     selectedTopics,
     selectedCount,
     toggleTopic,
-    setTopicExercises,
-    clearExercises,
-    globalDiff,
-    topicDiffs,
+    generateWorksheet,
+    worksheetLoading,
+    worksheetError,
     setSelectedGrade
   } = useAppContext();
 
@@ -44,22 +40,9 @@ export default function DashboardPage() {
   };
 
   // Genera scheda
-  const handleGenerateWorksheet = () => {
+  const handleGenerateWorksheet = async () => {
     if (selectedCount === 0) return;
-
-    // Pulisce esercizi precedenti
-    clearExercises();
-
-    // Genera esercizi reali usando il generatore unificato
-    const topicIds = Array.from(selectedTopics);
-    const counts = computeExerciseCounts(topicIds, topicDiffs, globalDiff, selectedGrade);
-    topicIds.forEach(topicId => {
-      const diff = topicDiffs[topicId] || globalDiff || DIFFICULTY.LOW;
-      const exercises = generateExercises(selectedGrade, topicId, diff, counts[topicId]);
-      setTopicExercises(topicId, exercises);
-    });
-    
-    navigate('/workspace');
+    if (await generateWorksheet()) navigate('/workspace');
   };
 
   return (
@@ -157,7 +140,7 @@ export default function DashboardPage() {
           variant="primary"
           className="px-5 py-3 d-inline-flex align-items-center gap-3 shadow-sm"
           onClick={handleGenerateWorksheet}
-          disabled={selectedCount === 0}
+          disabled={selectedCount === 0 || worksheetLoading}
           style={{
             fontFamily: FONTS.HEADLINE,
             fontSize: '18px',
@@ -167,8 +150,9 @@ export default function DashboardPage() {
           <span className="material-symbols-outlined" style={{ fontSize: '24px' }}>
             task_alt
           </span>
-          <span>Genera scheda personalizzata</span>
+          <span>{worksheetLoading ? 'Generazione...' : 'Genera scheda personalizzata'}</span>
         </Button>
+        {worksheetError && <p className="text-danger mt-2 mb-0">{worksheetError}</p>}
       </section>
     </div>
   );

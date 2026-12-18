@@ -3,7 +3,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { isAnswerCorrect } from '../answerValidator.js';
+import { isAnswerCorrect } from './answerValidator.js';
 
 describe('answerValidator.js', () => {
   describe('isAnswerCorrect(userAnswer, exercise)', () => {

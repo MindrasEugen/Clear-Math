@@ -12,7 +12,7 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { generateExercises } from '../index.js';
-import { getGradeTopics } from '../../../data/curriculum/index.js';
+import { getGradeTopics } from '../../../../../src/data/curriculum/index.js';
 import { setRandomSeed, resetRandomSeed } from '../../random.js';
 import { isAnswerCorrect } from '../../answerValidator.js';
 

@@ -2,12 +2,12 @@
 
 Ultima modifica: 2026-12-18
 
-**Tappa in corso:** nessuna. [Tappa 23](33-tappa-23-correzioni-didattiche.md) completata il 2026-12-18: 0 domande ambigue e 0 opzioni doppie su tutti i gradi, con un test globale che lo controlla. Prossima: [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md). [Tappa 11](20-tappa-11-backend.md) completata il 2026-12-18 in locale; collegamento a Supabase rimandato dall'utente (per ora Postgres in Docker). [Tappa 04](13-tappa-04-varieta-gradi-5-13.md) in pausa dopo il Grado 5.
+**Tappa in corso:** nessuna; la prossima è la [Tappa 19 — Identità stabile degli esercizi](29-tappa-19-identita-esercizi.md), in attesa del via. [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md) completata il 2026-12-18: gli esercizi nascono nel server e il browser non riceve più le risposte. [Tappa 23](33-tappa-23-correzioni-didattiche.md) completata il 2026-12-18. [Tappa 11](20-tappa-11-backend.md) completata il 2026-12-18 in locale; collegamento a Supabase rimandato dall'utente (per ora Postgres in Docker). [Tappa 04](13-tappa-04-varieta-gradi-5-13.md) in pausa dopo il Grado 5.
 
-**Avanzamento:** 6 tappe su 24 completate; in corso o in parte: 04, 05, 06, 13.
+**Avanzamento:** 7 tappe su 24 completate; in corso o in parte: 04, 05, 06, 13.
 
 - Curriculum e generatori di esercizi completi per tutti i 13 gradi e i 4 nuclei (programma coperto al 100%).
-- Account facoltativo con Better Auth sul nuovo server Express (cartella `server/`), ruoli studente/insegnante, età e conferma del genitore sotto i 14 anni; progressi salvati dal server e separati tra ospite e account. Per ora il database è il Postgres locale in Docker (Supabase rimandato).
+- Account facoltativo con Better Auth sul nuovo server Express (cartella `server/`), ruoli studente/insegnante, età e conferma del genitore sotto i 14 anni; progressi salvati dal server e separati tra ospite e account. Esercizi generati e controllati dal server (anche per gli ospiti), con le schede nel database. Per ora il database è il Postgres locale in Docker (Supabase rimandato).
 - Varietà degli enunciati fatta per i Gradi 1-5; mancano i Gradi 6-13.
 - Accenti corretti nei testi degli esercizi dei Gradi 1-5; restano Gradi 6-13 e testi del curriculum.
 - Nuova direzione (2026-12-17): validatore, backend con Better Auth, chat tutor Mistral, stile proprio senza Bootstrap ([02-tappe.md](02-tappe.md)).
@@ -16,8 +16,8 @@ Ultima modifica: 2026-12-18
 
 | Controllo | Esito |
 |---|---|
-| `pnpm test` | frontend 332 test su 24 file, server 22 test su 2 file, tutti verdi (2026-12-18) |
+| `pnpm test` | frontend 45 test su 5 file, server 354 test su 27 file (generatori e validatore ora nel server), tutti verdi (2026-12-18) |
 | `pnpm lint` | 0 errori, 7 avvisi (`react-refresh/only-export-components`) |
-| `pnpm build` | ok, ma un blocco JS da 1,13 MB (sopra il limite consigliato di 500 kB; era 1,27 MB prima di togliere Supabase) |
+| `pnpm build` | ok, ma un blocco JS da 839 kB (sopra il limite consigliato di 500 kB; era 1,13 MB prima di spostare i generatori nel server) |
 | Testi senza accenti | Gradi 1-5 a posto; Gradi 6-13 e 64 righe nel curriculum da fare |
 | `pnpm audit --prod` | 4 avvisi (1 alto) su `react-router`, si chiudono solo con la versione 7; jsPDF aggiornato il 2026-12-17 |

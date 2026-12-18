@@ -31,6 +31,7 @@ model User {
   sessions        Session[]
   accounts        Account[]
   progress        Progress?
+  worksheets      Worksheet[]
 
   @@unique([email])
   @@map("AAA1_clearmath_User")
@@ -102,4 +103,23 @@ model Progress {
   updatedAt           DateTime @updatedAt
 
   @@map("AAA1_clearmath_Progress")
+}
+
+// Schede di esercizi in corso (Tappa 11.1, ADR 0018): gli esercizi COMPLETI, con risposte e soluzioni,
+// restano solo qui; al browser arriva il formato pubblico (src/exercises/publicExercise.js).
+// userId è vuoto per gli ospiti. Le schede scadute vengono cancellate a ogni nuova creazione.
+model Worksheet {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // "worksheet" (scheda dell'area di lavoro) oppure "challenge" (sfida del Centro Ripasso)
+  kind      String   @default("worksheet")
+  grade     Int
+  exercises Json
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("AAA1_clearmath_Worksheet")
 }

@@ -13,6 +13,9 @@ export default defineConfig({
     env: {
       DATABASE_URL: env.TEST_DATABASE_URL,
       DIRECT_URL: env.TEST_DATABASE_URL,
+      // Nei test si fanno molte richieste di fila: il limite vero è provato a parte (rateLimit.test.js)
+      RATE_LIMIT_CREATE: '1000',
+      RATE_LIMIT_CHECK: '1000',
     },
     globalSetup: './test/global-setup.js',
     // Un file alla volta: condividono lo stesso database

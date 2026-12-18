@@ -9,7 +9,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { generateExercises } from '../index.js';
-import { getGradeTopics } from '../../../data/curriculum/index.js';
+import { getGradeTopics } from '../../../../../src/data/curriculum/index.js';
 
 describe('generateExercises(grade, topicId, difficulty, count) - dispatcher', () => {
   for (let grade = 1; grade <= 13; grade++) {

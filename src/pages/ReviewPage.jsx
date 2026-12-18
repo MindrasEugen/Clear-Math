@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, Card, Row, Col, Form, ListGroup } from 'react-bootstrap';
 import { useAppContext } from '../context/AppContext';
 import { COLORS, FONTS } from '../data/constants';
-import { randomInt, randomChoice } from '../utils/random';
+import { createChallenge, checkWorksheet } from '../services/worksheetService.js';
 import { getGradeInfo } from '../data/curriculum/index.js';
 
 /**
@@ -13,63 +13,64 @@ export default function ReviewPage() {
   const { selectedCount, totalExercises, progressStats, recordAnswerResults, selectedGrade } = useAppContext();
   const gradeLabel = getGradeInfo(selectedGrade)?.info?.className || '';
 
-  // Genera i dati di una sfida casuale (funzione pura, nessuno stato coinvolto)
-  const createRandomChallenge = () => {
-    const operations = ['+', '-', '×', '÷'];
-    const op = randomChoice(operations);
-    let question, answer;
-
-    if (op === '+' || op === '-') {
-      const a = randomInt(10, 100);
-      const b = randomInt(10, 100);
-      if (op === '+') {
-        question = `${a} + ${b} = ?`;
-        answer = String(a + b);
-      } else {
-        const max = Math.max(a, b);
-        const min = Math.min(a, b);
-        question = `${max} - ${min} = ?`;
-        answer = String(max - min);
-      }
-    } else if (op === '×') {
-      const a = randomInt(2, 12);
-      const b = randomInt(2, 12);
-      question = `${a} × ${b} = ?`;
-      answer = String(a * b);
-    } else {
-      const a = randomInt(2, 12);
-      const b = randomInt(2, 12);
-      question = `${a * b} ÷ ${a} = ?`;
-      answer = String(b);
-    }
-
-    return { question, answer, id: `sfida-${Date.now()}-${Math.random().toString(36).slice(2, 8)}` };
-  };
-
-  // Stato locale per la sfida: inizializzato pigramente con una sfida casuale
-  // (evita un effetto al mount solo per rimpiazzare un valore fittizio iniziale)
-  const [challenge, setChallenge] = useState(createRandomChallenge);
+  const [challenge, setChallenge] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [checking, setChecking] = useState(false);
+  const [error, setError] = useState(null);
   const [userAnswer, setUserAnswer] = useState('');
   const [feedback, setFeedback] = useState(null);
   const [isCorrect, setIsCorrect] = useState(null);
 
   // Genera nuova sfida e resetta lo stato della risposta (usato dal pulsante "Nuova sfida")
-  const generateNewChallenge = () => {
-    setChallenge(createRandomChallenge());
+  const generateNewChallenge = async () => {
+    setLoading(true);
+    setError(null);
+    setChallenge(null);
     setUserAnswer('');
     setFeedback(null);
     setIsCorrect(null);
+    try {
+      const { id, exercise } = await createChallenge();
+      setChallenge({ id, exercise });
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  // Verifica risposta
-  const checkAnswer = () => {
-    if (!userAnswer.trim()) return;
+  useEffect(() => {
+    let active = true;
+    createChallenge()
+      .then(({ id, exercise }) => {
+        if (active) setChallenge({ id, exercise });
+      })
+      .catch(error => {
+        if (active) setError(error.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => { active = false; };
+  }, []);
 
-    const isCorrect = userAnswer.trim() === challenge.answer;
-    setIsCorrect(isCorrect);
-    setFeedback(isCorrect ? 'Corretto! ✓' : `Sbagliato. La risposta corretta è: ${challenge.answer}`);
-    // Registra il tentativo nelle statistiche di progresso persistite (una sola volta per sfida)
-    recordAnswerResults([{ exerciseId: challenge.id, correct: isCorrect }]);
+  // Verifica risposta
+  const checkAnswer = async () => {
+    if (!userAnswer.trim() || !challenge || checking) return;
+    setChecking(true);
+    setError(null);
+    try {
+      const exerciseId = challenge.exercise.id;
+      const results = await checkWorksheet(challenge.id, { [exerciseId]: userAnswer });
+      const correct = results[exerciseId];
+      setIsCorrect(correct);
+      setFeedback(correct ? 'Corretto! ✓' : 'Sbagliato. Riprova oppure chiedi una nuova sfida.');
+      recordAnswerResults([{ exerciseId, correct }]);
+    } catch (error) {
+      setError(error.status === 404 ? 'Questa scheda è scaduta: generane una nuova.' : error.message);
+    } finally {
+      setChecking(false);
+    }
   };
 
   // Handler change input
@@ -215,7 +216,7 @@ export default function ReviewPage() {
                       fontWeight: '700'
                     }}
                   >
-                    {challenge.question}
+                    {loading ? 'Caricamento della sfida...' : challenge?.exercise.question}
                   </div>
                   
                   <div className="d-flex gap-2 justify-content-center">
@@ -238,6 +239,7 @@ export default function ReviewPage() {
                     <Button
                       variant="primary"
                       onClick={checkAnswer}
+                      disabled={!challenge || checking || loading}
                       className="px-4 py-2"
                       style={{
                         fontFamily: FONTS.BODY,
@@ -262,6 +264,7 @@ export default function ReviewPage() {
                       {feedback}
                     </div>
                   )}
+                  {error && <p className="text-danger mt-3">{error}</p>}
                 </div>
               </div>
 
@@ -270,6 +273,7 @@ export default function ReviewPage() {
                   variant="link"
                   className="p-0 text-decoration-none text-primary"
                   onClick={generateNewChallenge}
+                  disabled={loading || checking}
                   style={{
                     fontFamily: FONTS.BODY,
                     fontSize: '13px',

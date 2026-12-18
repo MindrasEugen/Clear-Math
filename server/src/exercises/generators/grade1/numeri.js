@@ -66,7 +66,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
           const numItems = randomInt(3, 10);
           const objects = randomChoice(['mele', 'palle', 'matite', 'libri', 'bambini']);
           const interrogative = ['libri', 'bambini'].includes(objects) ? 'Quanti' : 'Quante';
-          question = `${interrogative} ${objects} ci sono? <img src="data:image/svg+xml;base64,${generateObjectSvg(numItems, objects)}" alt="${numItems} ${objects}" style="max-width: 200px; max-height: 100px;" />`;
+          question = `${interrogative} ${objects} ci sono? <img src="data:image/svg+xml;base64,${generateObjectSvg(numItems, objects)}" alt="Immagine con gli oggetti da contare" style="max-width: 200px; max-height: 100px;" />`;
           answer = numItems.toString();
           hints = [
             `Conta una ${objects} alla volta`,

@@ -1,6 +1,6 @@
 # Registro
 
-Ultima modifica: 2026-12-17
+Ultima modifica: 2026-12-18
 
 - 2026-08-05 — Progetto avviato, programma ministeriale e primo `PLAN.md`.
 - 2026-08-06 — Fondamenta (componenti comuni, curriculum e generatori del Grado 1).
@@ -26,3 +26,4 @@ Ultima modifica: 2026-12-17
 - 2026-12-17 — Rilettura tecnica esterna verificata da Claude (audit): confermate 10 combinazioni ambigue, opzioni doppie nelle tabelline, flag `correct` nel browser, progressi non isolati tra account. Nuova Tappa 23 (correzioni didattiche); criticità aggiunte alle tappe 11, 11.1, 12, 17, 18, 19, 20, 22; ADR 0014 precisato.
 - 2026-12-18 — Tappa 11 completata in locale: progressi separati tra ospite e account, salvataggio sul server solo dopo il caricamento, domanda esplicita per portare i progressi dell'ospite in un account vuoto (ADR 0016). 26 test nuovi, prova nel browser con due account. Collegamento a Supabase rimandato dall'utente: per ora Docker.
 - 2026-12-18 — Tappa 23 completata: domande ambigue 10 → 0, opzioni doppie 51 → 0, risposta giusta sempre prima 2 → 0; trovati e corretti anche classificazione media del Grado 1 (risposta sempre "nessuno"), vero/falso con "true"/"false" e grammatica dell'orientamento. Test globale `coerenza.test.js`, soluzioni in qualunque ordine (ADR 0017). Lavoro di Codex in tre giri.
+- 2026-12-18 — Tappa 11.1 completata: generatori e validatore spostati in `server/`, schede in corso nel database con scadenza a 7 giorni, rotte per scheda, sfida e controllo (aperte agli ospiti, con limite di richieste), formato pubblico senza risposte, HTML ricostruito (ADR 0018). Frontend collegato da Codex in un giro. Nessuna risposta nel browser (verificato nella scheda Rete), bundle da 1,13 MB a 839 kB.
