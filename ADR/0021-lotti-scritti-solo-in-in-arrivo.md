@@ -2,7 +2,7 @@
 
 **Stato:** accettata
 **Data:** 2026-12-18
-**Commit:** —
+**Commit:** `1236f80`
 
 ## Contesto
 L'[ADR 0020](0020-formato-dei-lotti-del-seme.md) prevedeva che l'utente copiasse a mano il JSON della risposta di un'AI in chat. L'utente vuole invece che gli esercizi li scriva direttamente nel progetto un agente esterno, con una regola rigida: nessuna modifica fuori dalla cartella indicata (richiesta del 2026-12-18). Tappa: [PLAN/32-tappa-22-esercizi-esterni.md](../PLAN/32-tappa-22-esercizi-esterni.md).
