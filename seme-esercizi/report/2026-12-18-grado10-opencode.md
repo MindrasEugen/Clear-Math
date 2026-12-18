@@ -43,3 +43,12 @@ Nessuno.
 ### Approvati
 
 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 20.
+
+## Secondo controllo (2026-12-18)
+
+Su richiesta dell’utente gli esercizi da correggere li ha corretti Claude a mano (non l’agente esterno): il campo `source` resta quello del lotto, gli esercizi riscritti sono questi.
+
+- Esercizi corretti: 17 (prodotto delle radici, 3/2), 18 (formato x<sup>2</sup>).
+- Ogni esercizio corretto è stato ricalcolato (i valori nuovi anche con codice).
+- Controllo automatico dopo le correzioni: errori 0; avvisi: 3. Gli avvisi rimasti sono domande di confronto o di scelta con le alternative nel testo, o falsi allarmi (G10 #18: la domanda non contiene la soluzione).
+- Esito: **okay completo**, 20 esercizi approvati su 20, in attesa dell’okay dell’utente per lo spostamento in `approvati/`.

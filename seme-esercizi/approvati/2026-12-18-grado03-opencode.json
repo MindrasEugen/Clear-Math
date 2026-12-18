@@ -1,0 +1,329 @@
+{
+  "grade": 3,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado3_numeri_numerazione_1000",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Quale numero viene subito dopo 399?",
+      "answer": "400",
+      "steps": [
+        "Dopo 399 si aggiunge 1.",
+        "399 + 1 = 400."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado3_numeri_numerazione_1000",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Quale numero è il più grande tra 508, 580 e 485?",
+      "options": [
+        "485",
+        "508",
+        "580",
+        "558"
+      ],
+      "answer": "580",
+      "steps": [
+        "Confronta i numeri: hanno tutti tre cifre.",
+        "580 ha 5 centinaia e 8 decine, più di 508 che ha 5 centinaia e 0 decine.",
+        "Il numero più grande è 580."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado3_numeri_algoritmi_operazioni",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Calcola: 243 + 156 = ?",
+      "answer": "399",
+      "steps": [
+        "Somma le unità: 3 + 6 = 9.",
+        "Somma le decine: 4 + 5 = 9.",
+        "Somma le centinaia: 2 + 1 = 3. Il risultato è 399."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado3_numeri_algoritmi_operazioni",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Calcola: 502 − 178 = ?",
+      "options": [
+        "324",
+        "334",
+        "424",
+        "276"
+      ],
+      "answer": "324",
+      "steps": [
+        "Si calcola 502 − 178.",
+        "Da 502 togli 200: 302, poi aggiungi 22 perché hai tolto 22 in più.",
+        "302 + 22 = 324."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado3_numeri_proprieta_operazioni",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Calcola a mente usando una proprietà utile: 25 + 17 + 5 = ?",
+      "answer": "47",
+      "steps": [
+        "Puoi cambiare l'ordine degli addendi (proprietà commutativa).",
+        "25 + 5 = 30.",
+        "30 + 17 = 47."
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado3_numeri_proprieta_operazioni",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Quale calcolo è più comodo per fare 4 × 18 a mente?",
+      "options": [
+        "4 × 10 + 4 × 8",
+        "4 × 20 − 4 × 1",
+        "18 + 18 + 18",
+        "4 + 18"
+      ],
+      "answer": "4 × 10 + 4 × 8",
+      "steps": [
+        "Si può usare la proprietà distributiva: 18 = 10 + 8.",
+        "4 × 18 = 4 × 10 + 4 × 8.",
+        "4 × 10 = 40 e 4 × 8 = 32, quindi 40 + 32 = 72."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado3_numeri_frazioni_introduzione",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Una pizza è divisa in 4 parti uguali. Ne mangi 1 parte. Quale frazione della pizza hai mangiato?",
+      "options": [
+        "1/2",
+        "1/4",
+        "4/1",
+        "3/4"
+      ],
+      "answer": "1/4",
+      "steps": [
+        "La pizza è divisa in 4 parti uguali.",
+        "Ne hai mangiata 1 parte su 4.",
+        "La frazione è 1/4."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado3_numeri_frazioni_introduzione",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Una tavoletta di cioccolato è divisa in 8 pezzi uguali. Leila ne mangia 3. Quale frazione della tavoletta ha mangiato?",
+      "answer": "3/8",
+      "steps": [
+        "I pezzi uguali sono 8 in tutto.",
+        "Leila ne ha mangiati 3.",
+        "La frazione è 3/8."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado3_numeri_frazioni_tipi",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Quale di queste è una frazione impropria?",
+      "options": [
+        "2/5",
+        "5/5",
+        "7/4",
+        "1/3"
+      ],
+      "answer": "7/4",
+      "steps": [
+        "Una frazione impropria ha il numeratore maggiore del denominatore.",
+        "In 7/4 il numeratore 7 è maggiore del denominatore 4.",
+        "Quindi 7/4 è impropria."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado3_spazio_rette",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Due rette che non si incontrano mai e restano sempre alla stessa distanza come si chiamano?",
+      "answer": "parallele",
+      "steps": [
+        "Osserva le due rette: non si incontrano in nessun punto.",
+        "Rette che restano sempre alla stessa distanza si chiamano parallele."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado3_spazio_angoli",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Un angolo è più piccolo di un angolo retto. Come si chiama?",
+      "options": [
+        "Ottuso",
+        "Piatto",
+        "Acuto",
+        "Giro"
+      ],
+      "answer": "Acuto",
+      "steps": [
+        "Un angolo retto è come l'angolo di un quaderno.",
+        "Un angolo più piccolo del retto si chiama acuto."
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado3_spazio_poligoni",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Un poligono ha 6 lati. Come si chiama?",
+      "answer": "Esagono",
+      "steps": [
+        "Un pentagono ha 5 lati, un esagono ne ha 6.",
+        "Un ettagono ne ha 7 e un ottagono ne ha 8.",
+        "Il poligono con 6 lati si chiama esagono."
+      ],
+      "options": [
+        "Pentagono",
+        "Esagono",
+        "Ettagono",
+        "Ottagono"
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado3_spazio_classificazione_triangoli",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Un triangolo ha tutti e tre i lati di lunghezza diversa. Come si chiama?",
+      "options": [
+        "Equilatero",
+        "Isoscele",
+        "Scaleno",
+        "Rettangolo"
+      ],
+      "answer": "Scaleno",
+      "steps": [
+        "Un triangolo equilatero ha tutti i lati uguali.",
+        "Un triangolo isoscele ne ha due uguali.",
+        "Un triangolo con tutti i lati diversi si chiama scaleno."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado3_spazio_perimetro",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Un rettangolo ha i lati lunghi 6 cm e 4 cm. Quanto misura il perimetro?",
+      "answer": "20 cm",
+      "steps": [
+        "Il perimetro è la somma di tutti i lati.",
+        "Il rettangolo ha due lati da 6 cm e due da 4 cm.",
+        "6 + 4 + 6 + 4 = 20, quindi il perimetro è 20 cm."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado3_dati_moda_media",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "I voti di un gioco sono: 2, 3, 3, 5. Qual è la moda?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "4"
+      ],
+      "answer": "3",
+      "steps": [
+        "La moda è il valore che compare più volte.",
+        "Il numero 3 compare due volte, gli altri una sola volta.",
+        "La moda è 3."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado3_relazioni_unita_misura",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Un nastro è lungo 2 m e 35 cm. Quanti centimetri è lungo in tutto?",
+      "answer": "235 cm",
+      "steps": [
+        "1 metro vale 100 cm, quindi 2 metri valgono 200 cm.",
+        "Aggiungi i 35 cm: 200 + 35 = 235.",
+        "Il nastro è lungo 235 cm."
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado3_relazioni_problemi_due_operazioni",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Samir compra 3 quaderni da 2 euro ciascuno e una penna da 1 euro. Quanto spende in tutto?",
+      "answer": "7 euro",
+      "steps": [
+        "Calcola il costo dei quaderni: 3 × 2 = 6 euro.",
+        "Aggiungi il costo della penna: 6 + 1 = 7 euro.",
+        "Samir spende 7 euro."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado3_relazioni_diagrammi_flusso",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Un diagramma di flusso dice: parti da 5, aggiungi 3, poi togli 2. Qual è il risultato?",
+      "options": [
+        "4",
+        "6",
+        "10",
+        "8"
+      ],
+      "answer": "6",
+      "steps": [
+        "Parti da 5.",
+        "Aggiungi 3: 5 + 3 = 8.",
+        "Togli 2: 8 − 2 = 6. Il risultato è 6."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado3_dati_grafici_barre",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Un grafico a barre mostra i frutti preferiti: mela 6, banana 3, pera 2. Quanti bambini in più preferiscono la mela rispetto alla pera?",
+      "answer": "4",
+      "steps": [
+        "I bambini che preferiscono la mela sono 6.",
+        "Quelli che preferiscono la pera sono 2.",
+        "La differenza è 6 − 2 = 4."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado3_dati_probabilita_intuitiva",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Lanci un dado normale a 6 facce. È più probabile ottenere il numero 7 oppure un numero da 1 a 6?",
+      "options": [
+        "Il numero 7",
+        "Un numero da 1 a 6",
+        "Sono ugualmente probabili",
+        "Dipende dal colore del dado"
+      ],
+      "answer": "Un numero da 1 a 6",
+      "steps": [
+        "Un dado normale ha le facce da 1 a 6.",
+        "Il numero 7 non c'è sul dado, quindi è impossibile.",
+        "Ottenere un numero da 1 a 6 è certo."
+      ]
+    }
+  ]
+}

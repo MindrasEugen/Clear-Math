@@ -49,3 +49,12 @@ Nessuno.
 Note che non bloccano l'approvazione:
 - n 4: argomento "quantità" svolto come addizione: accettabile.
 - n 19: "Quale è" → meglio "Qual è" (ritocco facoltativo).
+
+## Secondo controllo (2026-12-18)
+
+Su richiesta dell’utente gli esercizi da correggere li ha corretti Claude a mano (non l’agente esterno): il campo `source` resta quello del lotto, gli esercizi riscritti sono questi.
+
+- Esercizi corretti: 12, 15 (riscritti); 19 ("Qual è", nota facoltativa).
+- Ogni esercizio corretto è stato ricalcolato (i valori nuovi anche con codice).
+- Controllo automatico dopo le correzioni: errori 0; avvisi: 4. Gli avvisi rimasti sono domande di confronto o di scelta con le alternative nel testo, o falsi allarmi (G10 #18: la domanda non contiene la soluzione).
+- Esito: **okay completo**, 20 esercizi approvati su 20, in attesa dell’okay dell’utente per lo spostamento in `approvati/`.

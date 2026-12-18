@@ -1,0 +1,310 @@
+{
+  "grade": 6,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado6_numeri_insiemi_numerici",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Scrivi il risultato di 2,35 + 1,4.",
+      "answer": "3,75",
+      "steps": [
+        "Allinea le cifre decimali: 2,35 + 1,40.",
+        "Somma i centesimi: 5 + 0 = 5, i decimi: 3 + 4 = 7, le unità: 2 + 1 = 3.",
+        "Il risultato è 3,75."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado6_numeri_potenze",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Quanto vale 2<sup>4</sup>?",
+      "options": [
+        "8",
+        "16",
+        "6",
+        "24"
+      ],
+      "answer": "16",
+      "steps": [
+        "2<sup>4</sup> significa 2 × 2 × 2 × 2.",
+        "2 × 2 = 4, 4 × 2 = 8, 8 × 2 = 16."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado6_numeri_teoria_numeri",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Il numero 246 è divisibile per 3? Rispondi con Vero o Falso.",
+      "answer": "Vero",
+      "steps": [
+        "Somma le cifre di 246: 2 + 4 + 6 = 12.",
+        "12 è divisibile per 3.",
+        "Quindi 246 è divisibile per 3: Vero."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado6_numeri_teoria_numeri",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Calcola il MCD tra 12 e 18.",
+      "answer": "6",
+      "steps": [
+        "I divisori di 12 sono 1, 2, 3, 4, 6, 12.",
+        "I divisori di 18 sono 1, 2, 3, 6, 9, 18.",
+        "Il divisore comune più grande è 6."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado6_numeri_frazioni",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Calcola: 3/5 + 1/10 = ?",
+      "options": [
+        "4/15",
+        "7/10",
+        "4/10",
+        "2/5"
+      ],
+      "answer": "7/10",
+      "steps": [
+        "Porta le frazioni allo stesso denominatore: 3/5 = 6/10.",
+        "Somma: 6/10 + 1/10 = 7/10.",
+        "Il risultato è 7/10."
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado6_relazioni_problemi",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "In una scuola ci sono 200 studenti e il 25% pratica sport. Quanti studenti praticano sport?",
+      "answer": "50",
+      "steps": [
+        "Il 25% è un quarto del totale.",
+        "Un quarto di 200 è 200 ÷ 4 = 50.",
+        "Praticano sport 50 studenti."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado6_spazio_enti_geometrici",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Come si chiama una parte di retta compresa tra due punti?",
+      "options": [
+        "Retta",
+        "Semiretta",
+        "Segmento",
+        "Angolo"
+      ],
+      "answer": "Segmento",
+      "steps": [
+        "Una retta non ha inizio né fine, una semiretta ha un inizio ma non una fine.",
+        "La parte compresa tra due punti si chiama segmento."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado6_spazio_angoli",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Quanto misura un angolo retto in gradi?",
+      "answer": "90°",
+      "steps": [
+        "Un angolo retto è l'angolo formato da due rette perpendicolari.",
+        "Misura 90°."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado6_spazio_triangoli",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "In un triangolo due angoli misurano 50° e 60°. Quanto misura il terzo angolo?",
+      "answer": "70°",
+      "steps": [
+        "La somma degli angoli interni di un triangolo è 180°.",
+        "50° + 60° = 110°.",
+        "Il terzo angolo è 180° − 110° = 70°."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado6_spazio_poligoni",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Un quadrilatero ha due soli lati paralleli. Come si chiama?",
+      "options": [
+        "Parallelogramma",
+        "Rettangolo",
+        "Trapezio",
+        "Rombo"
+      ],
+      "answer": "Trapezio",
+      "steps": [
+        "Il parallelogramma ha due coppie di lati paralleli.",
+        "Il trapezio ha una sola coppia di lati paralleli.",
+        "La risposta è trapezio."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado6_spazio_segmenti",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Un segmento AB misura 7 cm e un segmento BC misura 5 cm. Sono allineati uno dopo l'altro. Quanto misura il segmento AC?",
+      "answer": "12 cm",
+      "steps": [
+        "I segmenti sono allineati, quindi le lunghezze si sommano.",
+        "AC = AB + BC = 7 + 5 = 12 cm.",
+        "Il segmento AC misura 12 cm."
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado6_relazioni_coordinate",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Nel piano cartesiano, quale punto ha ascissa 3 e ordinata 2?",
+      "options": [
+        "(2; 3)",
+        "(3; 2)",
+        "(3; 3)",
+        "(2; 2)"
+      ],
+      "answer": "(3; 2)",
+      "steps": [
+        "L'ascissa è la coordinata x, l'ordinata è la coordinata y.",
+        "Con x = 3 e y = 2 il punto è (3; 2)."
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado6_relazioni_misure",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Quanti metri sono 3,2 km?",
+      "answer": "3200 m",
+      "steps": [
+        "1 km corrisponde a 1000 m.",
+        "3,2 × 1000 = 3200.",
+        "Sono 3200 m."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado6_relazioni_problemi",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Mina compra 3 quaderni da 1,50 euro e una gomma da 0,80 euro. Paga con 10 euro. Quanto riceve di resto?",
+      "answer": "4,7 euro",
+      "steps": [
+        "Costo quaderni: 3 × 1,50 = 4,50 euro.",
+        "Totale spesa: 4,50 + 0,80 = 5,30 euro.",
+        "Resto: 10 − 5,30 = 4,70 euro, cioè 4,7 euro."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado6_dati_rappresentazioni_grafiche",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "In una tabella gli sport preferiti sono: calcio 10, basket 6, nuoto 8, pallavolo 4. Quale sport è stato scelto da meno alunni?",
+      "options": [
+        "Calcio",
+        "Basket",
+        "Nuoto",
+        "Pallavolo"
+      ],
+      "answer": "Pallavolo",
+      "steps": [
+        "Confronta le frequenze: 10, 6, 8, 4.",
+        "Il valore più basso è 4.",
+        "Lo sport con frequenza più bassa è pallavolo."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado6_dati_indici_posizione",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Calcola la media aritmetica dei numeri 4, 5 e 9.",
+      "answer": "6",
+      "steps": [
+        "Somma i numeri: 4 + 5 + 9 = 18.",
+        "Dividi per quanti sono: 18 ÷ 3 = 6.",
+        "La media è 6."
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado6_dati_indici_posizione",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Trova la mediana di questi numeri: 2, 9, 4, 1, 7.",
+      "answer": "4",
+      "steps": [
+        "Ordina i numeri dal più piccolo al più grande: 1, 2, 4, 7, 9.",
+        "Il valore centrale è il terzo: 4.",
+        "La mediana è 4."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado6_numeri_potenze",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Calcola: 5<sup>2</sup> − 2<sup>3</sup> = ?",
+      "answer": "17",
+      "steps": [
+        "Calcola 5<sup>2</sup> = 25.",
+        "Calcola 2<sup>3</sup> = 8.",
+        "Sottrai: 25 − 8 = 17."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado6_numeri_espressioni",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Calcola: 3 + 4 × (10 − 6) = ?",
+      "options": [
+        "19",
+        "28",
+        "16",
+        "22"
+      ],
+      "answer": "19",
+      "steps": [
+        "Prima la parentesi: 10 − 6 = 4.",
+        "Poi la moltiplicazione: 4 × 4 = 16.",
+        "Infine l'addizione: 3 + 16 = 19."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado6_dati_statistica_descrittiva",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "In una classe di 20 alunni, 5 hanno scelto disegno. Qual è la frequenza relativa di disegno?",
+      "options": [
+        "5",
+        "0,25",
+        "0,5",
+        "4"
+      ],
+      "answer": "0,25",
+      "steps": [
+        "La frequenza relativa è frequenza assoluta diviso totale.",
+        "5 ÷ 20 = 0,25.",
+        "La frequenza relativa è 0,25."
+      ]
+    }
+  ]
+}

@@ -44,3 +44,7 @@ Nessuno.
 
 Note che non bloccano l'approvazione:
 - n 2: l'opzione 558 non è tra i numeri della domanda: distrattore strano ma innocuo.
+
+## Approvazione
+
+Okay dell’utente il 2026-12-18: lotto spostato in `approvati/`.

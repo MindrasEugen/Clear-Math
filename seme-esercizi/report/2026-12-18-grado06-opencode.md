@@ -43,3 +43,7 @@ Nessuno.
 
 Note che non bloccano l'approvazione:
 - n 1: argomento "insiemi numerici" svolto come addizione di decimali: accettabile ma debole.
+
+## Approvazione
+
+Okay dell’utente il 2026-12-18: lotto spostato in `approvati/`.
