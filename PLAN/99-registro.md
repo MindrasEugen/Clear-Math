@@ -30,3 +30,4 @@ Ultima modifica: 2026-12-18
 - 2026-12-18 — Problemi aperti della Tappa 11.1 sistemati su richiesta dell'utente: tetto di controlli per scheda (20) e per sfida (5) nel database, `TRUST_PROXY` per l'hosting (ADR 0019), risposta dello studente nel PDF anche per le scelte multiple, tipi del frontend allineati al formato pubblico.
 - 2026-12-18 — Tappa 22 avviata su richiesta dell'utente: cartella `seme-esercizi/`, formato dei lotti (un grado, 20 esercizi, solo testo, ADR 0020) e prompt pronti per i 13 gradi, creati da uno script dal curriculum.
 - 2026-12-18 — Prompt del seme aggiornati su richiesta dell'utente: percorso esatto del file del lotto (`seme-esercizi/in-arrivo/`) e divieto assoluto di modifiche altrove, con controllo di perimetro (ADR 0021).
+- 2026-12-18 — Script dei controlli automatici dei lotti del seme (`server/scripts/controlla-lotto.js`), scritto mentre bigPickle generava i primi lotti; conversione della virgola decimale per il validatore.
