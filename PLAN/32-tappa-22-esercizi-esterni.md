@@ -12,7 +12,7 @@ Il seme dell'archivio ([Tappa 18](28-tappa-18-archivio-esercizi.md)) arriva da e
 - [x] Controlli automatici su ogni lotto (2026-12-18: `server/src/seed/checkBatch.js`, comando `node scripts/controlla-lotto.js <lotto>` dalla cartella `server/`, 8 test; manca solo il controllo di "risposta accettata" sulle frazioni equivalenti, non previsto dal validatore) (script, non salvano nulla): formato (Zod), argomento e difficoltà esistenti, accenti e caratteri corrotti, risposta accettata dal validatore ([Tappa 10](19-tappa-10-validatore.md)), risposta non contenuta nella domanda, doppioni dentro il lotto, con l'archivio e con i generatori
 - [x] Verifica matematica di Claude su **ogni** esercizio (primi 13 lotti, 260 esercizi, 2026-12-18): risposta ricalcolata (con codice quando possibile), passaggi coerenti, adatto al grado e alla difficoltà dichiarati, famiglia corretta
 - [x] Report di verifica per lotto (primi 13 lotti in `seme-esercizi/report/`, 2026-12-18): esercizi approvati, da correggere (con il motivo), scartati. Okay completo = nessun esercizio da correggere nel lotto
-- [ ] Lotti approvati conservati come file nel repository (cronologia in git) finché la tabella dell'archivio non esiste; poi importati con origine "esterna"
+- [ ] Lotti approvati conservati come file nel repository (primi 13 lotti in `seme-esercizi/approvati/` dal 2026-12-18; manca l'importazione) (cronologia in git) finché la tabella dell'archivio non esiste; poi importati con origine "esterna"
 - [ ] Identità degli esercizi esterni: id stabile assegnato all'importazione (non hanno `params` dei generatori), `contentHash` come per gli altri ([ADR 0013](../ADR/0013-identita-degli-esercizi-a-tre-livelli.md)); doppioni riconosciuti con il testo normalizzato prima dell'importazione
 - [ ] Formato di importazione sicuro: HTML solo con l'elenco di tag ammessi, pulito al salvataggio ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md), punto 8)
 - [ ] Rifiutati gli esercizi con dati insufficienti, risposte ambigue, opzioni doppie o soluzione non verificata
@@ -28,7 +28,7 @@ In corso. 2026-12-18: cartella, formato e prompt pronti (richiesta dell'utente p
 
 2026-12-18, primi lotti: 13 lotti (Gradi 1-13, 260 esercizi) scritti da opencode / big-pickle e già ripassati dall'agente. Perimetro ok (solo i 13 file in `in-arrivo/`); controlli automatici 0 errori, 23 avvisi tutti valutati a mano. Verifica matematica di Claude su ogni esercizio: **okay completo solo per i Gradi 3 e 6**; negli altri 11 lotti 25 esercizi da correggere, nessuno scartato. Motivi: argomento sbagliato (9), due risposte giuste o opzioni dello stesso valore (4), passaggi sbagliati (3), frazioni non ridotte (3), domanda che rivela la risposta (2), testo ambiguo (2), forma della risposta (1), formato `x^2` invece di `<sup>` (3, alcuni insieme ad altri motivi). Dettaglio nei report `seme-esercizi/report/2026-12-18-gradoNN-opencode.md`.
 
-2026-12-18, dopo i report: con l'okay dell'utente i lotti dei Gradi 3 e 6 sono in `seme-esercizi/approvati/`. I 25 esercizi da correggere li ha corretti Claude a mano (scelta dell'utente: "procedi te"), più due ritocchi nati dal secondo controllo (G1 #12 opzione "nessuna delle due", G9 #19 risposta uguale a un dato). Secondo controllo: 0 errori in tutti gli 11 lotti, okay completo; i report hanno la sezione "Secondo controllo". Gli 11 lotti restano in `in-arrivo/` in attesa dell'okay dell'utente.
+2026-12-18, dopo i report: con l'okay dell'utente i lotti dei Gradi 3 e 6 sono in `seme-esercizi/approvati/`. I 25 esercizi da correggere li ha corretti Claude a mano (scelta dell'utente: "procedi te"), più due ritocchi nati dal secondo controllo (G1 #12 opzione "nessuna delle due", G9 #19 risposta uguale a un dato). Secondo controllo: 0 errori in tutti gli 11 lotti, okay completo; i report hanno la sezione "Secondo controllo". Con l'okay dell'utente anche gli 11 lotti corretti sono in `approvati/`: tutti i 13 lotti (260 esercizi) approvati.
 
 ## Decisioni prese
 - Seme da AI esterne, verifica di Claude, salvataggio solo dopo l'okay completo (utente, 2026-12-17).
@@ -39,7 +39,6 @@ In corso. 2026-12-18: cartella, formato e prompt pronti (richiesta dell'utente p
 
 ## Problemi aperti
 - Il controllo automatico non trova: frazioni non ridotte nelle risposte, opzioni con lo stesso valore (1/2 e 2/4, insiemi con elementi ripetuti), `^` al posto di `<sup>`, argomento non coerente con il testo. I primi tre si possono aggiungere allo script; l'ultimo resta alla verifica di Claude.
-- Gli 11 lotti corretti (Gradi 1, 2, 4, 5, 7-13) aspettano l'okay dell'utente per entrare in `approvati/`.
 - Argomenti non coperti dai primi lotti: `grado1_numeri_valore_posizionale`, `grado2_relazioni_tabelle`, `grado2_relazioni_problemi`, `grado7_dati_eventi_spazio_campionario`, `grado12_dati_combinazioni_binomio` (da chiedere nei prossimi lotti).
 - Il primo lotto di prova dirà se il prompt va ritoccato (forme di risposta, lunghezza dei passaggi, varietà).
 - Quali AI esterne: non cambia la procedura, ma va annotato nel lotto (origine) per sapere da dove viene ogni esercizio.

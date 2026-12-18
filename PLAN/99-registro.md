@@ -34,3 +34,4 @@ Ultima modifica: 2026-12-18
 - 2026-12-18 — Prompt del ripasso per l'agente dei lotti (`seme-esercizi/prompt/ripasso.md`): correzione degli errori del controllo automatico e nuova verifica matematica, modifiche solo ai propri lotti.
 - 2026-12-18 — Verifica dei primi 13 lotti del seme (opencode / big-pickle, 260 esercizi): perimetro ok, 0 errori automatici, okay completo per i Gradi 3 e 6, 25 esercizi da correggere negli altri 11; report in `seme-esercizi/report/`.
 - 2026-12-18 — Seme: lotti dei Gradi 3 e 6 in `approvati/` con l'okay dell'utente; i 25 esercizi da correggere degli altri 11 lotti corretti da Claude a mano e ricontrollati (0 errori, okay completo), in attesa dell'okay.
+- 2026-12-18 — Seme: con l'okay dell'utente gli 11 lotti corretti spostati in `approvati/`; tutti i 13 primi lotti (260 esercizi) approvati.

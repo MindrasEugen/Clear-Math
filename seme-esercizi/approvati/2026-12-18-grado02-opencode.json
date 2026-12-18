@@ -1,0 +1,331 @@
+{
+  "grade": 2,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado2_numeri_sistema_decimale",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Nel numero 47, quante decine ci sono?",
+      "answer": "4",
+      "steps": [
+        "Il numero 47 è formato da decine e unità.",
+        "La cifra a sinistra indica le decine: 4.",
+        "Quindi ci sono 4 decine."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado2_numeri_sistema_decimale",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Quale numero è formato da 6 decine e 2 unità?",
+      "options": [
+        "26",
+        "62",
+        "602",
+        "8"
+      ],
+      "answer": "62",
+      "steps": [
+        "6 decine valgono 60.",
+        "2 unità valgono 2.",
+        "60 + 2 = 62."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado2_numeri_conteggio_100",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Conta in avanti di 10: 30, 40, 50, __. Quale numero manca?",
+      "options": [
+        "51",
+        "55",
+        "60",
+        "70"
+      ],
+      "answer": "60",
+      "steps": [
+        "Si conta in avanti aggiungendo 10 ogni volta.",
+        "Dopo 50 si aggiunge 10: 50 + 10 = 60."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado2_numeri_addizione_colonna",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Calcola: 35 + 24 = ?",
+      "answer": "59",
+      "steps": [
+        "Somma le unità: 5 + 4 = 9.",
+        "Somma le decine: 3 + 2 = 5.",
+        "Il risultato è 59."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado2_numeri_addizione_colonna",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Nella biblioteca della scuola ci sono 28 libri di storie e 17 libri di animali. Quanti libri ci sono in tutto?",
+      "answer": "45",
+      "steps": [
+        "Si deve sommare 28 + 17.",
+        "Unità: 8 + 7 = 15, scrivo 5 e riporto 1 decina.",
+        "Decine: 2 + 1 = 3, più il riporto 1 fa 4.",
+        "In tutto ci sono 45 libri."
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado2_numeri_sottrazione_colonna",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Calcola: 56 − 23 = ?",
+      "options": [
+        "33",
+        "73",
+        "32",
+        "43"
+      ],
+      "answer": "33",
+      "steps": [
+        "Sottrai le unità: 6 − 3 = 3.",
+        "Sottrai le decine: 5 − 2 = 3.",
+        "Il risultato è 33."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado2_numeri_sottrazione_colonna",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Yuki aveva 42 adesivi. Ne ha regalati 18 a un amico. Quanti adesivi le restano?",
+      "answer": "24",
+      "steps": [
+        "Si deve calcolare 42 − 18.",
+        "Unità: da 2 non posso togliere 8, quindi prendo in prestito 1 decina. 12 − 8 = 4.",
+        "Decine: restano 3 decine, 3 − 1 = 2.",
+        "A Yuki restano 24 adesivi."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado2_numeri_moltiplicazione",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Ci sono 4 sacchetti con 3 biscotti in ciascuno. Quanti biscotti ci sono in tutto?",
+      "options": [
+        "7",
+        "12",
+        "1",
+        "9"
+      ],
+      "answer": "12",
+      "steps": [
+        "4 sacchetti da 3 biscotti significa 3 + 3 + 3 + 3.",
+        "3 + 3 + 3 + 3 = 12.",
+        "In tutto ci sono 12 biscotti."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado2_numeri_tabelline",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Calcola: 5 × 2 = ?",
+      "answer": "10",
+      "steps": [
+        "La tabellina del 5 dice: 5 × 2 = 10.",
+        "Il risultato è 10."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado2_numeri_tabelline",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Calcola: 3 × 4 = ?",
+      "options": [
+        "7",
+        "11",
+        "12",
+        "16"
+      ],
+      "answer": "12",
+      "steps": [
+        "La tabellina del 3 dice: 3 × 4 = 12.",
+        "Puoi anche fare 4 + 4 + 4 = 12."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado2_numeri_divisione",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "La maestra divide 12 matite in parti uguali tra 3 bambini. Quante matite riceve ogni bambino?",
+      "answer": "4",
+      "steps": [
+        "Si devono dividere 12 matite in 3 gruppi uguali.",
+        "12 ÷ 3 = 4 perché 3 × 4 = 12.",
+        "Ogni bambino riceve 4 matite."
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado2_spazio_linee",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Un cerchio disegnato su un foglio è una linea aperta o chiusa?",
+      "options": [
+        "Aperta",
+        "Chiusa",
+        "Intrecciata",
+        "Spezzata"
+      ],
+      "answer": "Chiusa",
+      "steps": [
+        "Una linea chiusa inizia e finisce nello stesso punto.",
+        "Il cerchio si chiude su se stesso, quindi è una linea chiusa."
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado2_spazio_confine",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Un recinto è disegnato come una linea chiusa. La pecora sta dentro il recinto, il cane sta fuori. Quale animale si trova nella regione esterna?",
+      "options": [
+        "La pecora",
+        "Il cane",
+        "Tutti e due",
+        "Nessuno dei due"
+      ],
+      "answer": "Il cane",
+      "steps": [
+        "La linea chiusa divide il foglio in due parti: la regione interna (dentro) e la regione esterna (fuori).",
+        "La pecora è dentro il recinto: è nella regione interna.",
+        "Il cane è fuori dal recinto: è nella regione esterna."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado2_spazio_figure_piane",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Una finestra ha la forma di un quadrato. Quanti lati ha questa figura?",
+      "answer": "4",
+      "steps": [
+        "Un quadrato è una figura piana con tutti i lati uguali.",
+        "Contando i lati si ottiene 4.",
+        "Quindi i lati sono 4."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado2_spazio_simmetria",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Pieghi un foglio a metà e vedi che le due parti si sovrappongono perfettamente. Come si chiama questa proprietà?",
+      "options": [
+        "Simmetria",
+        "Perimetro",
+        "Addizione",
+        "Confronto"
+      ],
+      "answer": "Simmetria",
+      "steps": [
+        "Se piegando una figura le due parti coincidono, la figura è simmetrica.",
+        "La piega è l'asse di simmetria.",
+        "La proprietà si chiama simmetria."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado2_relazioni_equivalenza",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Quale operazione ha lo stesso risultato di 2 × 6?",
+      "options": [
+        "2 + 6",
+        "6 × 2",
+        "6 − 2",
+        "2 × 2"
+      ],
+      "answer": "6 × 2",
+      "steps": [
+        "Calcola 2 × 6 = 12.",
+        "Calcola 6 × 2 = 12.",
+        "I due risultati sono uguali, quindi 2 × 6 e 6 × 2 sono equivalenti."
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado2_relazioni_ordine",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Ordina dal più piccolo al più grande questi numeri: 45, 12, 78, 33. Scrivi la risposta con i numeri separati da virgola e spazio.",
+      "answer": "12, 33, 45, 78",
+      "steps": [
+        "Confronta i numeri: 12, 33, 45, 78.",
+        "Il più piccolo è 12, poi 33, poi 45, poi 78.",
+        "L'ordine è 12, 33, 45, 78."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado2_dati_tabelle_frequenza",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "In classe si vota l'animale preferito: cane 7 voti, gatto 5 voti, pesce 2 voti. Quanti bambini hanno votato in tutto?",
+      "answer": "14",
+      "steps": [
+        "Somma i voti: 7 + 5 + 2.",
+        "7 + 5 = 12.",
+        "12 + 2 = 14.",
+        "Hanno votato 14 bambini."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado2_dati_istogrammi",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Un istogramma mostra i libri letti: Ali 3, Sofia 5, Noah 2. Chi ha letto più libri?",
+      "options": [
+        "Ali",
+        "Noah",
+        "Sofia",
+        "Hanno letto tutti lo stesso numero"
+      ],
+      "answer": "Sofia",
+      "steps": [
+        "Leggi i valori: Ali 3, Sofia 5, Noah 2.",
+        "Il numero più grande è 5.",
+        "Sofia ha letto più libri."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado2_dati_probabilita_semplice",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "In una scatola ci sono 9 biglie rosse e 1 biglia blu. È più probabile pescare una biglia rossa o una biglia blu?",
+      "options": [
+        "Blu",
+        "Rossa",
+        "Uguale",
+        "Impossibile dirlo"
+      ],
+      "answer": "Rossa",
+      "steps": [
+        "Ci sono 9 biglie rosse e solo 1 blu.",
+        "Le biglie rosse sono molte di più.",
+        "È più probabile pescare una biglia rossa."
+      ]
+    }
+  ]
+}

@@ -47,4 +47,8 @@ Su richiesta dell’utente gli esercizi da correggere li ha corretti Claude a ma
 - Esercizi corretti: 2 (opzione {1, 2, 3}), 10 (angoli coniugati interni, 115°), 14 (equazione indeterminata), 19 (varianza di 1, 5, 7, 11 = 13), 20 (definizione della varianza nel testo).
 - Ogni esercizio corretto è stato ricalcolato (i valori nuovi anche con codice).
 - Controllo automatico dopo le correzioni: errori 0; avvisi: 0. Gli avvisi rimasti sono domande di confronto o di scelta con le alternative nel testo, o falsi allarmi (G10 #18: la domanda non contiene la soluzione).
-- Esito: **okay completo**, 20 esercizi approvati su 20, in attesa dell’okay dell’utente per lo spostamento in `approvati/`.
+- Esito: **okay completo**, 20 esercizi approvati su 20, approvato dall’utente.
+
+## Approvazione
+
+Okay dell’utente il 2026-12-18: lotto spostato in `approvati/`.

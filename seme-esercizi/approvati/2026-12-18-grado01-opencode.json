@@ -1,0 +1,339 @@
+{
+  "grade": 1,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado1_numeri_conteggio",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Conta in avanti di 1: 7, 8, 9, __. Quale numero manca?",
+      "answer": "10",
+      "steps": [
+        "Si conta in avanti aggiungendo 1 ogni volta.",
+        "Dopo 9 viene 10."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado1_numeri_conteggio",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Marta conta all'indietro partendo da 14: 14, 13, 12, __. Quale numero viene dopo?",
+      "options": [
+        "10",
+        "11",
+        "13",
+        "15"
+      ],
+      "answer": "11",
+      "steps": [
+        "Contare all'indietro significa togliere 1 ogni volta.",
+        "Dopo 12, togliendo 1, si arriva a 11."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado1_numeri_quantita",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Mia ha 5 mele e Sara ne ha 3. Chi ne ha di più?",
+      "options": [
+        "Sara",
+        "Mia",
+        "Hanno lo stesso numero",
+        "Nessuno"
+      ],
+      "answer": "Mia",
+      "steps": [
+        "Mia ha 5 mele.",
+        "Sara ha 3 mele.",
+        "5 è maggiore di 3, quindi ne ha di più Mia."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado1_numeri_quantita",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "In un cestino ci sono 6 arance. Amina ne aggiunge altre 4. Quante arance ci sono in tutto nel cestino?",
+      "answer": "10",
+      "steps": [
+        "Nel cestino ci sono già 6 arance.",
+        "Amina ne aggiunge 4.",
+        "Si conta in avanti da 6: 7, 8, 9, 10.",
+        "In tutto ci sono 10 arance."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado1_numeri_confronto",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Confronta 9 e 15. Quale dei due numeri è maggiore?",
+      "answer": "15",
+      "steps": [
+        "Confronta i due numeri.",
+        "15 viene dopo 9 sulla linea dei numeri.",
+        "Il numero maggiore è 15."
+      ],
+      "options": [
+        "9",
+        "15",
+        "Sono uguali",
+        "0"
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado1_numeri_confronto",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Quale gruppo di numeri è in ordine dal più piccolo al più grande?",
+      "options": [
+        "8, 3, 12",
+        "3, 8, 12",
+        "12, 8, 3",
+        "8, 12, 3"
+      ],
+      "answer": "3, 8, 12",
+      "steps": [
+        "Dal più piccolo al più grande significa partire dal numero minore.",
+        "Tra 3, 8 e 12 il più piccolo è 3, poi 8, poi 12.",
+        "L'ordine corretto è 3, 8, 12."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado1_numeri_addizione",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Calcola: 4 + 3 = ?",
+      "answer": "7",
+      "steps": [
+        "Si parte da 4 e si aggiungono 3.",
+        "Contando in avanti: 5, 6, 7.",
+        "Il risultato è 7."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado1_numeri_addizione",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Giulia ha 8 figurine. Ne compra altre 5. Quante figurine ha ora?",
+      "options": [
+        "12",
+        "3",
+        "13",
+        "14"
+      ],
+      "answer": "13",
+      "steps": [
+        "Giulia parte da 8 figurine.",
+        "Ne aggiunge 5: 8 + 5.",
+        "Contando in avanti da 8: 9, 10, 11, 12, 13.",
+        "Giulia ha 13 figurine."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado1_numeri_sottrazione",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Calcola: 9 − 4 = ?",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "13"
+      ],
+      "answer": "5",
+      "steps": [
+        "Si parte da 9 e si tolgono 4.",
+        "Contando all'indietro: 8, 7, 6, 5.",
+        "Il risultato è 5."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado1_numeri_sottrazione",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Nel parco ci sono 15 bambini. Dopo un po' 7 bambini vanno a casa. Quanti bambini restano nel parco?",
+      "answer": "8",
+      "steps": [
+        "All'inizio ci sono 15 bambini.",
+        "Ne vanno via 7, quindi si fa 15 − 7.",
+        "Contando all'indietro di 7 da 15 si arriva a 8.",
+        "Restano 8 bambini."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado1_spazio_forme",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Quale forma ha la faccia di una moneta?",
+      "answer": "Cerchio",
+      "steps": [
+        "Guarda la faccia di una moneta.",
+        "La faccia è rotonda, senza angoli.",
+        "Una forma rotonda si chiama cerchio."
+      ],
+      "options": [
+        "Quadrato",
+        "Triangolo",
+        "Cerchio",
+        "Rettangolo"
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado1_relazioni_connettivi",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Leggi la frase: «Un gatto ha 4 zampe e sa volare». Quale parte della frase è vera?",
+      "options": [
+        "Un gatto ha 4 zampe",
+        "Un gatto sa volare",
+        "Tutte e due le parti",
+        "Un gatto ha 2 zampe"
+      ],
+      "answer": "Un gatto ha 4 zampe",
+      "steps": [
+        "La frase è fatta di due parti unite dalla parola «e».",
+        "«Un gatto ha 4 zampe» è vero.",
+        "«Un gatto sa volare» è falso.",
+        "Quindi è vera solo la parte «Un gatto ha 4 zampe»."
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado1_numeri_calcolo_mentale",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Calcola a mente: 10 + 6 = ?",
+      "answer": "16",
+      "steps": [
+        "Aggiungere 6 a 10 è facile: si forma il numero 16.",
+        "10 + 6 = 16."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado1_dati_raccolta",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "In una classe 4 bambini scelgono mela, 2 scelgono pera e 3 scelgono banana. Quanti bambini hanno risposto in tutto?",
+      "answer": "9",
+      "steps": [
+        "Somma i bambini: 4 + 2 + 3.",
+        "4 + 2 = 6.",
+        "6 + 3 = 9 bambini in tutto."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado1_spazio_orientamento",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Un gatto dorme sul tetto di una casa. Rispetto alla casa, dove si trova il gatto?",
+      "options": [
+        "Sotto",
+        "Sopra",
+        "Dentro",
+        "Davanti"
+      ],
+      "answer": "Sopra",
+      "steps": [
+        "Il tetto è la parte più alta della casa.",
+        "Il gatto è sul tetto, quindi più in alto della casa.",
+        "Il gatto si trova sopra la casa."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado1_spazio_posizioni",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "In fila ci sono, in ordine, Amir, Bea, Omar e Dario. Chi sta tra la seconda e la quarta persona?",
+      "answer": "Omar",
+      "steps": [
+        "L'ordine in fila è: Amir, Bea, Omar, Dario.",
+        "La seconda è Bea e la quarta è Dario.",
+        "Tra loro c'è Omar."
+      ],
+      "options": [
+        "Amir",
+        "Bea",
+        "Omar",
+        "Dario"
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado1_dati_rappresentazione",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "In un pittogramma ogni faccina vale 1 bambino. La riga gatto ha cinque faccine. Quanti bambini hanno scelto il gatto?",
+      "answer": "5",
+      "steps": [
+        "Ogni faccina vale 1 bambino.",
+        "Ci sono 5 faccine nella riga gatto.",
+        "Quindi 5 bambini hanno scelto il gatto."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado1_relazioni_classificazione",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "In un gruppo ci sono una palla rossa, una mela rossa, una banana gialla e un cappello rosso. Quanti oggetti sono rossi?",
+      "answer": "3",
+      "steps": [
+        "Cerchiamo gli oggetti rossi: la palla rossa, la mela rossa e il cappello rosso.",
+        "La banana è gialla, quindi non si conta.",
+        "Gli oggetti rossi sono 3."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado1_relazioni_ordinamento",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Tre matite sono lunghe 5 cm, 12 cm e 9 cm. Qual è la più corta?",
+      "options": [
+        "Quella da 12 cm",
+        "Quella da 9 cm",
+        "Quella da 5 cm",
+        "Sono tutte uguali"
+      ],
+      "answer": "Quella da 5 cm",
+      "steps": [
+        "Si confrontano le lunghezze: 5 cm, 12 cm e 9 cm.",
+        "Il numero più piccolo è 5.",
+        "La matita più corta è quella da 5 cm."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado1_dati_probabilita",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "In un sacchetto ci sono solo palline blu. Peschi una pallina senza guardare. Com'è pescare una pallina blu?",
+      "answer": "Sicuro",
+      "steps": [
+        "Nel sacchetto ci sono solo palline blu.",
+        "Non ci sono palline di altri colori.",
+        "Quindi pescare una pallina blu è sicuro."
+      ],
+      "options": [
+        "Sicuro",
+        "Possibile",
+        "Impossibile",
+        "Dipende"
+      ]
+    }
+  ]
+}

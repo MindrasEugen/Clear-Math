@@ -1,0 +1,313 @@
+{
+  "grade": 5,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado5_numeri_potenze",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Calcola: 3<sup>2</sup> = ?",
+      "answer": "9",
+      "steps": [
+        "3<sup>2</sup> significa 3 × 3.",
+        "3 × 3 = 9."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado5_numeri_potenze",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Quale valore corrisponde a 10<sup>3</sup>?",
+      "options": [
+        "30",
+        "100",
+        "1000",
+        "300"
+      ],
+      "answer": "1000",
+      "steps": [
+        "10<sup>3</sup> significa 10 × 10 × 10.",
+        "10 × 10 = 100, poi 100 × 10 = 1000."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado5_numeri_relativi",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Di mattina la temperatura era di -3 °C. Nel pomeriggio sale di 5 gradi. Qual è la temperatura nel pomeriggio?",
+      "answer": "2 °C",
+      "steps": [
+        "Si parte da -3 °C e si aggiungono 5 gradi.",
+        "-3 + 5 = 2.",
+        "La temperatura nel pomeriggio è 2 °C."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado5_numeri_percentuali_avanzate",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Un paio di scarpe costa 80 euro. Durante i saldi il prezzo è scontato del 25%. Quanto si paga dopo lo sconto?",
+      "options": [
+        "20 euro",
+        "55 euro",
+        "60 euro",
+        "65 euro"
+      ],
+      "answer": "60 euro",
+      "steps": [
+        "Calcola lo sconto: 25% di 80 = 20 euro.",
+        "Sottrai lo sconto dal prezzo: 80 - 20 = 60 euro.",
+        "Si pagano 60 euro."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado5_numeri_criteri_divisibilita",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Il numero 345 è divisibile per 3? Rispondi con Vero o Falso.",
+      "answer": "Vero",
+      "steps": [
+        "Per il criterio di divisibilità per 3 si sommano le cifre: 3 + 4 + 5 = 12.",
+        "12 è divisibile per 3.",
+        "Quindi 345 è divisibile per 3: Vero."
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado5_numeri_criteri_divisibilita",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Quale di questi numeri è divisibile sia per 2 sia per 9?",
+      "options": [
+        "124",
+        "135",
+        "144",
+        "153"
+      ],
+      "answer": "144",
+      "steps": [
+        "Un numero è divisibile per 2 se è pari, e per 9 se la somma delle cifre è divisibile per 9.",
+        "124 è pari ma la somma delle cifre è 7; 135 e 153 hanno somma 9 ma sono dispari.",
+        "144 è pari e la somma delle cifre è 1 + 4 + 4 = 9, divisibile per 9.",
+        "Quindi 144 è divisibile sia per 2 sia per 9."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado5_numeri_numerazione_milione",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Scrivi in cifre il numero due milioni trecentomilaquaranta.",
+      "answer": "2300040",
+      "steps": [
+        "Due milioni si scrive 2000000.",
+        "Trecentomila si scrive 300000 e quaranta si scrive 40.",
+        "Somma le parti: 2000000 + 300000 + 40 = 2300040."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado5_numeri_divisibilita",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Quale di questi numeri è un numero primo?",
+      "options": [
+        "9",
+        "15",
+        "17",
+        "21"
+      ],
+      "answer": "17",
+      "steps": [
+        "Un numero primo ha solo due divisori: 1 e se stesso.",
+        "9 è divisibile per 3, 15 per 3 e 5, 21 per 3 e 7.",
+        "17 è divisibile solo per 1 e 17, quindi è primo."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado5_spazio_geometria_solida",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Un cubo ha lo spigolo di 4 cm. Quante facce ha il cubo?",
+      "answer": "6",
+      "steps": [
+        "Un cubo è un solido con tutte le facce quadrate uguali.",
+        "Le facce di un cubo sono 6.",
+        "La risposta è 6."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado5_relazioni_scala",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Su una mappa in scala 1 : 100, una strada misura 5 cm sulla mappa. Quanto è lunga la strada nella realtà?",
+      "options": [
+        "50 cm",
+        "5 m",
+        "500 m",
+        "1 m"
+      ],
+      "answer": "5 m",
+      "steps": [
+        "Scala 1 : 100 significa che 1 cm sulla mappa corrisponde a 100 cm nella realtà.",
+        "5 cm sulla mappa corrispondono a 5 × 100 = 500 cm.",
+        "500 cm = 5 m."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado5_spazio_poligoni_regolari",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Un esagono regolare ha il lato di 5 cm. Quanto misura il perimetro?",
+      "answer": "30 cm",
+      "steps": [
+        "Un esagono regolare ha 6 lati uguali.",
+        "Perimetro = 6 × 5 = 30.",
+        "Il perimetro è 30 cm."
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado5_spazio_cerchio",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Un piatto rotondo ha il raggio di 9 cm. Quanto misura il diametro?",
+      "answer": "18 cm",
+      "steps": [
+        "Il diametro è il doppio del raggio.",
+        "Diametro = 2 × 9 = 18 cm.",
+        "Il diametro misura 18 cm."
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado5_dati_analisi_statistica",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "In un sondaggio su 20 studenti, 12 preferiscono la pizza e 8 preferiscono la pasta. Quale affermazione è corretta?",
+      "options": [
+        "La maggioranza preferisce la pasta.",
+        "La maggioranza preferisce la pizza.",
+        "Metà preferisce la pizza e metà la pasta.",
+        "Nessuno preferisce la pizza."
+      ],
+      "answer": "La maggioranza preferisce la pizza.",
+      "steps": [
+        "Confronta i due dati: 12 studenti preferiscono la pizza, 8 la pasta.",
+        "12 è maggiore di 8 e anche maggiore della metà di 20.",
+        "Quindi la maggioranza preferisce la pizza."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado5_spazio_triangoli_area",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Un triangolo ha base 10 cm e altezza 6 cm. Quanto misura l'area?",
+      "answer": "30 cm²",
+      "steps": [
+        "L'area del triangolo si calcola con (base × altezza) ÷ 2.",
+        "10 × 6 = 60.",
+        "60 ÷ 2 = 30 cm²."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado5_dati_tabelle_incrociate",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "In una classe 6 maschi praticano calcio, 4 maschi nuoto, 5 femmine calcio e 5 femmine nuoto. Quante femmine praticano sport in tutto?",
+      "answer": "10",
+      "steps": [
+        "Guarda la riga delle femmine: 5 praticano calcio e 5 praticano nuoto.",
+        "Somma: 5 + 5 = 10.",
+        "Le femmine che praticano sport sono 10."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado5_spazio_volume",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Un cubo ha lo spigolo di 3 cm. Quanto misura il volume?",
+      "options": [
+        "9 cm³",
+        "12 cm³",
+        "27 cm³",
+        "18 cm³"
+      ],
+      "answer": "27 cm³",
+      "steps": [
+        "Il volume del cubo si calcola con spigolo × spigolo × spigolo.",
+        "3 × 3 × 3 = 27.",
+        "Il volume è 27 cm³."
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado5_relazioni_equivalenze_avanzate",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Quanti centimetri quadrati ci sono in 2 m²?",
+      "answer": "20000 cm²",
+      "steps": [
+        "1 m² corrisponde a 10000 cm².",
+        "2 × 10000 = 20000.",
+        "Quindi 2 m² sono 20000 cm²."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado5_relazioni_peso_lordo_netto",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Una cassetta di arance pesa 12 kg in tutto (peso lordo). La cassetta vuota pesa 2 kg (tara). Quanto pesa la frutta (peso netto)?",
+      "options": [
+        "14 kg",
+        "10 kg",
+        "24 kg",
+        "6 kg"
+      ],
+      "answer": "10 kg",
+      "steps": [
+        "Il peso netto si trova togliendo la tara dal peso lordo.",
+        "12 - 2 = 10.",
+        "La frutta pesa 10 kg."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado5_relazioni_problemi_complessi",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Per una festa la scuola compra 4 confezioni di succhi da 6 bottiglie ciascuna. Ogni bottiglia costa 2 euro. Quanto spende in tutto la scuola?",
+      "answer": "48 euro",
+      "steps": [
+        "Calcola quante bottiglie ci sono in tutto: 4 × 6 = 24 bottiglie.",
+        "Calcola la spesa totale: 24 × 2 = 48 euro.",
+        "La scuola spende 48 euro."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado5_dati_probabilita_frazione_percentuale",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "In un sacchetto ci sono 3 palline rosse e 5 palline blu. Si pesca una pallina senza guardare. Qual è la probabilità di pescare una pallina rossa? Scrivi la risposta come frazione.",
+      "answer": "3/8",
+      "steps": [
+        "Le palline in tutto sono 3 + 5 = 8.",
+        "Le palline rosse sono 3.",
+        "La probabilità è casi favorevoli su casi possibili: 3/8."
+      ]
+    }
+  ]
+}

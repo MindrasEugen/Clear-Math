@@ -1,0 +1,321 @@
+{
+  "grade": 12,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado12_numeri_complessi_algebrica",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Calcola: (3 + 2i) + (5 − 4i).",
+      "answer": "8 − 2i",
+      "steps": [
+        "Somma le parti reali: 3 + 5 = 8.",
+        "Somma le parti immaginarie: 2i + (−4i) = −2i.",
+        "Il risultato è 8 − 2i."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado12_numeri_complessi_algebrica",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Calcola: (2 + 3i)(1 − i).",
+      "options": [
+        "5 + i",
+        "−1 + i",
+        "5 − i",
+        "2 − 3i"
+      ],
+      "answer": "5 + i",
+      "steps": [
+        "Moltiplica: 2·1 + 2·(−i) + 3i·1 + 3i·(−i).",
+        "Ottieni 2 − 2i + 3i − 3i<sup>2</sup>.",
+        "Poiché i<sup>2</sup> = −1, si ha −3i<sup>2</sup> = +3.",
+        "Risultato: 2 + 3 + i = 5 + i."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado12_numeri_complessi_algebrica",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Quanto vale il modulo del numero complesso 3 + 4i?",
+      "answer": "5",
+      "steps": [
+        "Il modulo è √(a<sup>2</sup> + b<sup>2</sup>).",
+        "Con a = 3 e b = 4: √(9 + 16) = √25.",
+        "Il modulo è 5."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado12_numeri_complessi_trigonometrica",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Il numero complesso 1 + i ha modulo √2 e argomento 45°. Qual è la sua forma trigonometrica?",
+      "options": [
+        "√2(cos 45° + i sin 45°)",
+        "2(cos 45° + i sin 45°)",
+        "√2(cos 30° + i sin 30°)",
+        "cos 45° + i sin 45°"
+      ],
+      "answer": "√2(cos 45° + i sin 45°)",
+      "steps": [
+        "La forma trigonometrica è r(cos θ + i sin θ).",
+        "Qui r = √2 e θ = 45°.",
+        "Quindi è √2(cos 45° + i sin 45°)."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado12_numeri_complessi_trigonometrica",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Usa la formula di De Moivre: se z = cos 30° + i sin 30°, calcola l'argomento di z<sup>2</sup>.",
+      "answer": "60°",
+      "steps": [
+        "La formula di De Moivre dice che l'argomento di z<sup>n</sup> è n·θ.",
+        "Qui n = 2 e θ = 30°.",
+        "L'argomento è 2 × 30° = 60°."
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado12_spazio_triangoli_rettangoli",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "In un triangolo rettangolo l'ipotenusa misura 10 cm e un angolo acuto misura 30°. Quanto misura il cateto opposto all'angolo di 30°?",
+      "answer": "5 cm",
+      "steps": [
+        "Il cateto opposto è ipotenusa × sin(30°).",
+        "sin(30°) = 1/2.",
+        "10 × 1/2 = 5 cm."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado12_spazio_triangoli_rettangoli",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "In un triangolo rettangolo l'ipotenusa misura 8 cm e un angolo acuto misura 60°. Quanto misura il cateto adiacente a quell'angolo?",
+      "options": [
+        "8 cm",
+        "4√3 cm",
+        "4 cm",
+        "8√3 cm"
+      ],
+      "answer": "4 cm",
+      "steps": [
+        "Il cateto adiacente è ipotenusa × cos(60°).",
+        "cos(60°) = 1/2.",
+        "8 × 1/2 = 4 cm."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado12_spazio_teorema_seni_coseno",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "In un triangolo il lato a = 8 cm è opposto all'angolo α = 30° e l'angolo β, opposto al lato b, misura 90°. Usa il teorema dei seni per calcolare il lato b.",
+      "answer": "16 cm",
+      "steps": [
+        "Teorema dei seni: a/sin α = b/sin β.",
+        "a/sin α = 8/sin 30° = 8/(1/2) = 16.",
+        "b = 16 · sin 90° = 16 · 1 = 16 cm."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado12_spazio_teorema_seni_coseno",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "In un triangolo b = 5 cm, c = 7 cm e l'angolo compreso α = 60°. Quanto vale a<sup>2</sup> per il teorema del coseno? (cos 60° = 1/2)",
+      "options": [
+        "39",
+        "74",
+        "109",
+        "25"
+      ],
+      "answer": "39",
+      "steps": [
+        "Teorema del coseno: a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> − 2bc·cos(α).",
+        "a<sup>2</sup> = 25 + 49 − 2·5·7·1/2.",
+        "a<sup>2</sup> = 74 − 35 = 39."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado12_spazio_rette_piani_spazio",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Due rette nello spazio hanno vettori direttori v = (1; 2; 3) e w = (2; 4; 6). Le rette sono parallele? Rispondi con Vero o Falso.",
+      "answer": "Vero",
+      "steps": [
+        "Due rette sono parallele se i loro vettori direttori sono proporzionali.",
+        "w = 2·v perché (2; 4; 6) = 2·(1; 2; 3).",
+        "I vettori sono proporzionali, quindi le rette sono parallele: Vero."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado12_spazio_rette_piani_spazio",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Due rette hanno vettori direttori v = (1; 0; 2) e w = (2; 1; −1). Sono perpendicolari?",
+      "options": [
+        "Sì, perché il prodotto scalare è 0",
+        "No, perché il prodotto scalare è 4",
+        "Sì, perché sono proporzionali",
+        "No, perché sono parallele"
+      ],
+      "answer": "Sì, perché il prodotto scalare è 0",
+      "steps": [
+        "Calcola il prodotto scalare: 1·2 + 0·1 + 2·(−1) = 2 + 0 − 2 = 0.",
+        "Se il prodotto scalare è 0, i vettori sono perpendicolari.",
+        "Quindi le rette sono perpendicolari."
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado12_spazio_solidi_rotazione",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Un cilindro ha raggio 3 cm e altezza 10 cm. Calcola il volume usando π = 3,14.",
+      "answer": "282,6 cm³",
+      "steps": [
+        "Volume del cilindro: V = π · r<sup>2</sup> · h.",
+        "r<sup>2</sup> = 9.",
+        "V = 3,14 × 9 × 10 = 282,6 cm³."
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado12_spazio_solidi_rotazione",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Una sfera ha raggio 3 cm. Quanto vale il volume? Usa π = 3,14.",
+      "options": [
+        "37,68 cm³",
+        "113,04 cm³",
+        "56,52 cm³",
+        "339,12 cm³"
+      ],
+      "answer": "113,04 cm³",
+      "steps": [
+        "Volume della sfera: V = (4/3) · π · r<sup>3</sup>.",
+        "r<sup>3</sup> = 27.",
+        "V = (4/3) × 3,14 × 27 = 4 × 3,14 × 9 = 113,04 cm³."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado12_relazioni_formule_goniometriche",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Quanto vale sen(60°)?",
+      "answer": "√3/2",
+      "steps": [
+        "Formula di duplicazione: sin(2x) = 2·sin(x)·cos(x).",
+        "Con x = 30°: 2 · 1/2 · √3/2.",
+        "Risultato: √3/2."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado12_relazioni_formule_goniometriche",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Usando la formula di addizione, quanto vale cos 75° = cos(45° + 30°)?",
+      "options": [
+        "(√6 − √2)/4",
+        "(√6 + √2)/4",
+        "(√3 − 1)/2",
+        "√2/4"
+      ],
+      "answer": "(√6 − √2)/4",
+      "steps": [
+        "Formula di addizione: cos(α + β) = cos α · cos β − sin α · sin β.",
+        "cos 45° · cos 30° = (√2/2) · (√3/2) = √6/4.",
+        "sin 45° · sin 30° = (√2/2) · (1/2) = √2/4.",
+        "cos 75° = √6/4 − √2/4 = (√6 − √2)/4."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado12_relazioni_equazioni_goniometriche",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Risolvi nell'intervallo [0°; 360°): sin(x) = 0. Scrivi le soluzioni separate da virgola e spazio.",
+      "answer": "0°, 180°",
+      "steps": [
+        "Il seno vale 0 quando l'angolo è 0° oppure 180° (e 360° che coincide con 0° nell'intervallo).",
+        "Nell'intervallo [0°; 360°) le soluzioni sono 0° e 180°."
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado12_relazioni_equazioni_goniometriche",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Risolvi nell'intervallo [0°; 360°): cos(x) = 1/2.",
+      "options": [
+        "60°, 300°",
+        "30°, 330°",
+        "60°, 120°",
+        "45°, 315°"
+      ],
+      "answer": "60°, 300°",
+      "steps": [
+        "Il coseno è 1/2 per x = 60°.",
+        "Nel quarto quadrante il coseno è ancora positivo: x = 360° − 60° = 300°.",
+        "Le soluzioni sono 60° e 300°."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado12_relazioni_disequazioni_goniometriche",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Risolvi nell'intervallo [0°; 360°): sin(x) > 0. Scrivi la soluzione come intervallo di angoli.",
+      "answer": "0° < x < 180°",
+      "steps": [
+        "Il seno è positivo quando il punto sulla circonferenza goniometrica è sopra l'asse x.",
+        "Questo accade tra 0° e 180° (estremi esclusi).",
+        "La soluzione è 0° < x < 180°."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado12_dati_calcolo_combinatorio",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Calcola il valore di 4!.",
+      "answer": "24",
+      "steps": [
+        "4! = 4 × 3 × 2 × 1.",
+        "4 × 3 = 12, 12 × 2 = 24, 24 × 1 = 24.",
+        "Il valore è 24."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado12_dati_probabilita_condizionata",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "In un'urna ci sono 4 palline rosse e 6 blu. Si estrae una pallina e non si rimette. La prima era rossa. Qual è la probabilità che la seconda sia rossa?",
+      "options": [
+        "2/5",
+        "3/10",
+        "1/3",
+        "4/9"
+      ],
+      "answer": "1/3",
+      "steps": [
+        "Dopo aver estratto una rossa, restano 3 rosse e 6 blu, in totale 9 palline.",
+        "I casi favorevoli sono 3.",
+        "La probabilità è 3/9 = 1/3."
+      ]
+    }
+  ]
+}

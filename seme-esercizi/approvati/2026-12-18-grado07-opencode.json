@@ -1,0 +1,316 @@
+{
+  "grade": 7,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado7_numeri_decimali_frazioni",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Trasforma la frazione 3/4 in numero decimale.",
+      "answer": "0,75",
+      "steps": [
+        "Dividi il numeratore per il denominatore: 3 ÷ 4.",
+        "3 ÷ 4 = 0,75."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado7_numeri_decimali_frazioni",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Quale frazione corrisponde al numero decimale 0,2?",
+      "options": [
+        "1/2",
+        "1/5",
+        "2/5",
+        "2/3"
+      ],
+      "answer": "1/5",
+      "steps": [
+        "0,2 significa 2 decimi, cioè 2/10.",
+        "Semplificando 2/10 si divide numeratore e denominatore per 2.",
+        "Si ottiene 1/5."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado7_numeri_radici",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Calcola: √49 = ?",
+      "answer": "7",
+      "steps": [
+        "Cerco il numero che moltiplicato per se stesso dà 49.",
+        "7 × 7 = 49, quindi √49 = 7."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado7_numeri_radici",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Tra quali due numeri interi consecutivi si trova √50?",
+      "options": [
+        "Tra 6 e 7",
+        "Tra 7 e 8",
+        "Tra 8 e 9",
+        "Tra 5 e 6"
+      ],
+      "answer": "Tra 7 e 8",
+      "steps": [
+        "Calcola i quadrati vicini: 7<sup>2</sup> = 49 e 8<sup>2</sup> = 64.",
+        "50 è compreso tra 49 e 64.",
+        "Quindi √50 è compresa tra 7 e 8."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado7_numeri_proporzioni",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "In una proporzione 2 : 5 = 6 : x, quanto vale x?",
+      "answer": "15",
+      "steps": [
+        "In una proporzione il prodotto dei medi è uguale al prodotto degli estremi.",
+        "5 × 6 = 30.",
+        "2 × x = 30, quindi x = 30 ÷ 2 = 15."
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado7_numeri_proporzioni",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Una maglietta costa 40 euro e viene applicato uno sconto del 10%. Quanto si risparmia?",
+      "options": [
+        "2 euro",
+        "4 euro",
+        "8 euro",
+        "10 euro"
+      ],
+      "answer": "4 euro",
+      "steps": [
+        "Il 10% significa 10 su 100, cioè un decimo.",
+        "Un decimo di 40 è 40 ÷ 10 = 4.",
+        "Si risparmiano 4 euro."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado7_numeri_proporzioni",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Uno zaino costa 50 euro. Con lo sconto del 20% quanto si paga?",
+      "options": [
+        "10 euro",
+        "30 euro",
+        "40 euro",
+        "45 euro"
+      ],
+      "answer": "40 euro",
+      "steps": [
+        "Calcola lo sconto: 20% di 50 = 10 euro.",
+        "Prezzo scontato: 50 − 10 = 40 euro.",
+        "Si pagano 40 euro."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado7_numeri_decimali_frazioni",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Qual è la frazione generatrice del numero decimale periodico 0,333… (con periodo 3)?",
+      "options": [
+        "3/10",
+        "1/3",
+        "3/100",
+        "33/100"
+      ],
+      "answer": "1/3",
+      "steps": [
+        "In un numero periodico semplice la frazione generatrice ha al numeratore il periodo e al denominatore tanti 9 quante sono le cifre del periodo.",
+        "Il periodo è 3, di una sola cifra: si ottiene 3/9.",
+        "Semplificando per 3 si ottiene 1/3."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado7_numeri_radici",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Semplifica: √72.",
+      "answer": "6√2",
+      "steps": [
+        "Scomponi 72 in 36 × 2.",
+        "√72 = √36 × √2.",
+        "√36 = 6, quindi √72 = 6√2."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado7_spazio_pitagora",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Un triangolo rettangolo ha cateti di 7 cm e 24 cm. Calcola la misura dell'ipotenusa.",
+      "answer": "25 cm",
+      "steps": [
+        "Applica il teorema di Pitagora: ipotenusa<sup>2</sup> = 7<sup>2</sup> + 24<sup>2</sup>.",
+        "7<sup>2</sup> = 49 e 24<sup>2</sup> = 576, quindi 49 + 576 = 625.",
+        "L'ipotenusa è √625 = 25 cm."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado7_spazio_similitudine",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Due triangoli simili hanno un rapporto di similitudine 1 : 2. Il lato più piccolo del primo triangolo misura 5 cm. Quanto misura il lato corrispondente del secondo triangolo?",
+      "options": [
+        "7 cm",
+        "10 cm",
+        "2,5 cm",
+        "20 cm"
+      ],
+      "answer": "10 cm",
+      "steps": [
+        "In figure simili i lati corrispondenti stanno nello stesso rapporto.",
+        "Il rapporto è 1 : 2, quindi il secondo lato è il doppio del primo.",
+        "5 × 2 = 10 cm."
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado7_spazio_equiestensione",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Un rettangolo ha base 8 cm e altezza 5 cm. Un parallelogramma ha la stessa base e la stessa altezza. Quanto misura l'area del parallelogramma?",
+      "options": [
+        "13 cm²",
+        "26 cm²",
+        "40 cm²",
+        "80 cm²"
+      ],
+      "answer": "40 cm²",
+      "steps": [
+        "Rettangolo e parallelogramma con stessa base e stessa altezza sono equiestesi.",
+        "Area = base × altezza = 8 × 5 = 40 cm²."
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado7_spazio_equiestensione",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Un triangolo ha base 12 cm e altezza 5 cm. Quanto misura l'area?",
+      "answer": "30 cm²",
+      "steps": [
+        "Area del triangolo = (base × altezza) ÷ 2.",
+        "12 × 5 = 60.",
+        "60 ÷ 2 = 30 cm²."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado7_spazio_equiestensione",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Un trapezio ha base maggiore 10 cm, base minore 6 cm e altezza 4 cm. Quanto misura l'area?",
+      "answer": "32 cm²",
+      "steps": [
+        "Area del trapezio = [(base maggiore + base minore) × altezza] ÷ 2.",
+        "(10 + 6) = 16.",
+        "16 × 4 = 64 e 64 ÷ 2 = 32 cm²."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado7_spazio_pitagora",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Un triangolo rettangolo ha i cateti lunghi 8 cm e 15 cm. Calcola la lunghezza dell'ipotenusa.",
+      "answer": "17 cm",
+      "steps": [
+        "Applica il teorema di Pitagora: ipotenusa<sup>2</sup> = 8<sup>2</sup> + 15<sup>2</sup>.",
+        "8<sup>2</sup> = 64 e 15<sup>2</sup> = 225, quindi 64 + 225 = 289.",
+        "L'ipotenusa è √289 = 17 cm."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado7_relazioni_proporzionalita_diretta",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "2 kg di mele costano 6 euro. Quanto costano 5 kg di mele allo stesso prezzo al chilo?",
+      "answer": "15 euro",
+      "steps": [
+        "Trova il prezzo di 1 kg: 6 ÷ 2 = 3 euro.",
+        "Calcola il prezzo di 5 kg: 3 × 5 = 15 euro."
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado7_relazioni_proporzionalita_inversa",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "3 operai completano un lavoro in 8 ore. Quante ore servono a 6 operai, lavorando allo stesso ritmo?",
+      "options": [
+        "16 ore",
+        "8 ore",
+        "4 ore",
+        "2 ore"
+      ],
+      "answer": "4 ore",
+      "steps": [
+        "È una proporzionalità inversa: se raddoppiano gli operai, il tempo si dimezza.",
+        "Da 3 a 6 operai il numero raddoppia.",
+        "Il tempo passa da 8 ore a 4 ore."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado7_relazioni_problemi_tre",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Con 4 litri di vernice si dipingono 20 m² di parete. Quanti metri quadrati si dipingono con 7 litri?",
+      "answer": "35 m²",
+      "steps": [
+        "È un problema del tre semplice diretto: più vernice, più metri quadrati.",
+        "Con 1 litro si dipingono 20 ÷ 4 = 5 m².",
+        "Con 7 litri si dipingono 5 × 7 = 35 m²."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado7_dati_probabilita_classica",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Si lancia un dado a 6 facce numerate da 1 a 6. Qual è la probabilità di ottenere un numero pari? Scrivi la risposta come frazione ridotta ai minimi termini.",
+      "answer": "1/2",
+      "steps": [
+        "I numeri pari su un dado sono 2, 4, 6: 3 casi favorevoli.",
+        "I casi possibili sono 6.",
+        "La probabilità è 3/6; semplificando per 3 si ottiene 1/2."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado7_dati_eventi_composti",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Si estrae una carta da un mazzo di 10 carte numerate da 1 a 10. Qual è la probabilità di estrarre un numero pari oppure il numero 3?",
+      "options": [
+        "1/2",
+        "3/5",
+        "2/5",
+        "7/10"
+      ],
+      "answer": "3/5",
+      "steps": [
+        "I numeri pari tra 1 e 10 sono 2, 4, 6, 8, 10: 5 casi.",
+        "Il numero 3 è un altro caso favorevole, diverso dai pari (eventi incompatibili).",
+        "Casi favorevoli in tutto: 5 + 1 = 6 su 10, cioè 6/10 = 3/5."
+      ]
+    }
+  ]
+}

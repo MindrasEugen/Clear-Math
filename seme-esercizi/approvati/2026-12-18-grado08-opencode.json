@@ -1,0 +1,310 @@
+{
+  "grade": 8,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado8_numeri_relativi",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Calcola: (-7) + (+3) = ?",
+      "options": [
+        "-10",
+        "-4",
+        "4",
+        "10"
+      ],
+      "answer": "-4",
+      "steps": [
+        "Si sommano numeri con segno diverso: si fa la differenza dei valori assoluti.",
+        "7 - 3 = 4 e il segno è quello del numero con valore assoluto maggiore (-7).",
+        "Il risultato è -4."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado8_numeri_potenze_relative",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Calcola: 2<sup>-3</sup> = ? Scrivi la risposta come frazione.",
+      "answer": "1/8",
+      "steps": [
+        "Un esponente negativo significa reciproco: 2<sup>-3</sup> = 1 / 2<sup>3</sup>.",
+        "2<sup>3</sup> = 8.",
+        "Quindi 2<sup>-3</sup> = 1/8."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado8_numeri_relativi",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Calcola: (-4) × (-6) = ?",
+      "answer": "24",
+      "steps": [
+        "Il prodotto di due numeri con lo stesso segno è positivo.",
+        "4 × 6 = 24.",
+        "Il risultato è 24."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado8_numeri_potenze_relative",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Quanto vale (-3)<sup>2</sup>?",
+      "options": [
+        "-9",
+        "-6",
+        "6",
+        "9"
+      ],
+      "answer": "9",
+      "steps": [
+        "(-3)<sup>2</sup> significa (-3) × (-3).",
+        "Il prodotto di due numeri negativi è positivo: 3 × 3 = 9.",
+        "Il risultato è 9."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado8_spazio_circonferenza_cerchio",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Una circonferenza ha raggio 7 cm. Quanto misura il diametro?",
+      "answer": "14 cm",
+      "steps": [
+        "Il diametro è il doppio del raggio.",
+        "2 × 7 = 14 cm."
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado8_spazio_circonferenza_cerchio",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Un cerchio ha raggio 3 cm. Calcola l'area usando π = 3,14.",
+      "answer": "28,26 cm²",
+      "steps": [
+        "L'area del cerchio è A = π × r<sup>2</sup>.",
+        "r<sup>2</sup> = 3 × 3 = 9.",
+        "A = 3,14 × 9 = 28,26 cm²."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado8_spazio_archi_settori",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Una circonferenza ha lunghezza 20 cm. Quanto è lungo un arco che corrisponde a un quarto di circonferenza?",
+      "options": [
+        "4 cm",
+        "5 cm",
+        "10 cm",
+        "80 cm"
+      ],
+      "answer": "5 cm",
+      "steps": [
+        "Un quarto di circonferenza si ottiene dividendo la lunghezza per 4.",
+        "20 ÷ 4 = 5.",
+        "L'arco è lungo 5 cm."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado8_spazio_solidi_rotazione",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Un cilindro ha raggio 2 cm e altezza 5 cm. Calcola il volume usando π = 3,14.",
+      "answer": "62,8 cm³",
+      "steps": [
+        "Il volume del cilindro è V = π × r<sup>2</sup> × h.",
+        "r<sup>2</sup> = 2 × 2 = 4.",
+        "V = 3,14 × 4 × 5 = 62,8 cm³."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado8_spazio_poliedri_volume",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Un parallelepipedo ha dimensioni 4 cm, 3 cm e 2 cm. Quanto misura il volume?",
+      "answer": "24 cm³",
+      "steps": [
+        "Il volume del parallelepipedo è lunghezza × larghezza × altezza.",
+        "4 × 3 × 2 = 24 cm³."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado8_relazioni_geometria_analitica",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Qual è il punto medio tra i numeri 2 e 10 sulla retta dei numeri?",
+      "answer": "6",
+      "steps": [
+        "Il punto medio si trova sommando i due valori e dividendo per 2.",
+        "(2 + 10) ÷ 2 = 12 ÷ 2 = 6."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado8_relazioni_geometria_analitica",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Quanto distano i punti A(1; 2) e B(4; 6) nel piano cartesiano?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "7"
+      ],
+      "answer": "5",
+      "steps": [
+        "Usa la formula della distanza: √((4 − 1)<sup>2</sup> + (6 − 2)<sup>2</sup>).",
+        "Calcola le differenze: 3 e 4, quindi √(9 + 16) = √25.",
+        "La distanza è 5."
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado8_numeri_monomi",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Semplifica: 3a + 5a.",
+      "answer": "8a",
+      "steps": [
+        "I monomi sono simili perché hanno la stessa parte letterale a.",
+        "Somma i coefficienti: 3 + 5 = 8. Il risultato è 8a."
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado8_numeri_polinomi",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Calcola: 2x · 3x = ?",
+      "options": [
+        "5x",
+        "6x",
+        "6x<sup>2</sup>",
+        "5x<sup>2</sup>"
+      ],
+      "answer": "6x<sup>2</sup>",
+      "steps": [
+        "Moltiplica i coefficienti: 2 × 3 = 6.",
+        "Moltiplica le parti letterali: x · x = x<sup>2</sup>.",
+        "Il risultato è 6x<sup>2</sup>."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado8_relazioni_equazioni_principi",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Risolvi l'equazione: x + 7 = 12.",
+      "answer": "x = 5",
+      "steps": [
+        "Applica il primo principio di equivalenza: sottrai 7 da entrambi i membri.",
+        "x = 12 − 7.",
+        "x = 5."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado8_relazioni_equazioni_problemi",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Se al doppio di un numero aggiungi 4 ottieni 18. Qual è il numero?",
+      "answer": "7",
+      "steps": [
+        "Chiama il numero x e scrivi l'equazione: 2x + 4 = 18.",
+        "Sottrai 4: 2x = 14.",
+        "Dividi per 2: x = 7."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado8_relazioni_geometria_analitica",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Nella retta y = 3x + 2, qual è il coefficiente angolare (pendenza)?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "x"
+      ],
+      "answer": "3",
+      "steps": [
+        "Nella forma y = mx + q, m è il coefficiente angolare.",
+        "Nella retta y = 3x + 2 il coefficiente di x è 3.",
+        "La pendenza è 3."
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado8_relazioni_equazioni_principi",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Risolvi l'equazione: 3x − 4 = 11.",
+      "answer": "x = 5",
+      "steps": [
+        "Aggiungi 4 a entrambi i membri: 3x = 15.",
+        "Dividi entrambi i membri per 3: x = 15 ÷ 3.",
+        "x = 5."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado8_dati_variabili",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "In un'indagine si registra il numero di fratelli di ogni alunno (0, 1, 2, 3...). Questa variabile è discreta o continua?",
+      "answer": "Discreta",
+      "steps": [
+        "Una variabile discreta assume valori separati, spesso numeri interi che si contano.",
+        "Il numero di fratelli si conta e non può essere 1,5.",
+        "Quindi la variabile è discreta."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado8_dati_interpretazione_critica",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Un grafico mostra che le vendite di un negozio passano da 90 a 100 euro. L'asse verticale parte da 85. Qual è la lettura più corretta?",
+      "options": [
+        "Le vendite sono raddoppiate.",
+        "Le vendite sono aumentate di poco.",
+        "Le vendite sono diminuite.",
+        "Le vendite non sono cambiate."
+      ],
+      "answer": "Le vendite sono aumentate di poco.",
+      "steps": [
+        "Calcola l'aumento reale: 100 − 90 = 10 euro.",
+        "L'asse che parte da 85 fa sembrare l'aumento più grande di quanto sia.",
+        "La lettura corretta è che le vendite sono aumentate di poco."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado8_dati_probabilita_composta",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Si lancia una moneta due volte. Qual è la probabilità di ottenere testa e poi testa?",
+      "options": [
+        "1/2",
+        "1/3",
+        "1/4",
+        "3/4"
+      ],
+      "answer": "1/4",
+      "steps": [
+        "La probabilità di testa in un lancio è 1/2.",
+        "I lanci sono indipendenti, quindi si moltiplicano: 1/2 × 1/2 = 1/4.",
+        "La probabilità è 1/4."
+      ]
+    }
+  ]
+}

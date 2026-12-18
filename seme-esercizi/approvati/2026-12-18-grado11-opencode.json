@@ -1,0 +1,314 @@
+{
+  "grade": 11,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado11_numeri_misura_angoli",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Converti 180° in radianti.",
+      "answer": "π",
+      "steps": [
+        "La relazione è 180° = π radianti.",
+        "Quindi 180° corrisponde a π."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado11_numeri_misura_angoli",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Quanto vale 90° in radianti?",
+      "options": [
+        "π/6",
+        "π/4",
+        "π/2",
+        "2π"
+      ],
+      "answer": "π/2",
+      "steps": [
+        "180° corrisponde a π radianti.",
+        "90° è la metà di 180°.",
+        "Quindi 90° = π/2."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado11_numeri_valori_notevoli",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Quanto vale sin(30°)?",
+      "answer": "1/2",
+      "steps": [
+        "30° è un angolo notevole.",
+        "Il seno di 30° vale 1/2."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado11_numeri_valori_notevoli",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Quanto vale cos(60°)?",
+      "options": [
+        "1/2",
+        "√2/2",
+        "√3/2",
+        "1"
+      ],
+      "answer": "1/2",
+      "steps": [
+        "60° è un angolo notevole.",
+        "Il coseno di 60° vale 1/2."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado11_numeri_valori_notevoli",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Sapendo che sin(x) = 3/5 e x è un angolo acuto, calcola cos(x).",
+      "answer": "4/5",
+      "steps": [
+        "Usa la relazione fondamentale: sin<sup>2</sup>(x) + cos<sup>2</sup>(x) = 1.",
+        "(3/5)<sup>2</sup> = 9/25, quindi cos<sup>2</sup>(x) = 1 − 9/25 = 16/25.",
+        "Poiché x è acuto, cos(x) è positivo: cos(x) = 4/5."
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado11_spazio_parabola",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Qual è l'equazione dell'asse di simmetria della parabola y = x<sup>2</sup> − 6x + 5?",
+      "options": [
+        "x = 3",
+        "x = −3",
+        "x = 6",
+        "y = 3"
+      ],
+      "answer": "x = 3",
+      "steps": [
+        "L'asse di simmetria della parabola y = ax<sup>2</sup> + bx + c è la retta verticale x = −b/(2a).",
+        "Qui a = 1 e b = −6: x = 6/2 = 3.",
+        "L'asse di simmetria è x = 3."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado11_spazio_parabola",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Trova il vertice della parabola y = x<sup>2</sup> − 2x − 3. Scrivi la risposta come (x; y).",
+      "answer": "(1; -4)",
+      "steps": [
+        "Ascissa del vertice: x = −b/(2a) = 2/2 = 1.",
+        "Ordinata: y = 1<sup>2</sup> − 2·1 − 3 = 1 − 2 − 3 = −4.",
+        "Il vertice è (1; −4)."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado11_spazio_circonferenza_analitica",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Trova il centro della circonferenza x<sup>2</sup> + y<sup>2</sup> − 4x + 2y − 4 = 0. Scrivi la risposta come (x; y).",
+      "answer": "(2; -1)",
+      "steps": [
+        "Per x<sup>2</sup> + y<sup>2</sup> + ax + by + c = 0 il centro è (−a/2; −b/2).",
+        "Qui a = −4 e b = 2.",
+        "Centro = (4/2; −2/2) = (2; −1)."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado11_spazio_circonferenza_analitica",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Qual è il raggio della circonferenza x<sup>2</sup> + y<sup>2</sup> = 25?",
+      "options": [
+        "25",
+        "10",
+        "5",
+        "√5"
+      ],
+      "answer": "5",
+      "steps": [
+        "L'equazione x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup> ha raggio r.",
+        "Qui r<sup>2</sup> = 25.",
+        "Il raggio è 5."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado11_spazio_ellisse",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Nell'ellisse x<sup>2</sup>/25 + y<sup>2</sup>/9 = 1, quanto vale il semiasse maggiore a?",
+      "answer": "5",
+      "steps": [
+        "Nella forma x<sup>2</sup>/a<sup>2</sup> + y<sup>2</sup>/b<sup>2</sup> = 1 il semiasse maggiore è a.",
+        "Qui a<sup>2</sup> = 25.",
+        "Quindi a = 5."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado11_spazio_iperbole",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Per l'iperbole x<sup>2</sup>/9 − y<sup>2</sup>/4 = 1, quali sono le equazioni degli asintoti?",
+      "options": [
+        "y = ±(9/4)x",
+        "y = ±(2/3)x",
+        "y = ±(3/2)x",
+        "y = ±(4/9)x"
+      ],
+      "answer": "y = ±(2/3)x",
+      "steps": [
+        "Per x<sup>2</sup>/a<sup>2</sup> − y<sup>2</sup>/b<sup>2</sup> = 1 gli asintoti sono y = ±(b/a)x.",
+        "Qui a<sup>2</sup> = 9 quindi a = 3, b<sup>2</sup> = 4 quindi b = 2.",
+        "Gli asintoti sono y = ±(2/3)x."
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado11_relazioni_dominio_funzioni",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Qual è il dominio della funzione f(x) = 1/(x − 3)?",
+      "answer": "x ≠ 3",
+      "steps": [
+        "Il denominatore non può essere zero.",
+        "Poni x − 3 = 0 e ottieni x = 3 da escludere.",
+        "Il dominio è tutti i numeri reali con x ≠ 3."
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado11_relazioni_dominio_funzioni",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Qual è il dominio della funzione f(x) = √(x − 2)?",
+      "options": [
+        "x < 2",
+        "x ≤ 2",
+        "x ≥ 2",
+        "Tutti i numeri reali"
+      ],
+      "answer": "x ≥ 2",
+      "steps": [
+        "Il radicando di una radice quadrata deve essere maggiore o uguale a 0.",
+        "x − 2 ≥ 0.",
+        "Quindi x ≥ 2."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado11_relazioni_equazioni_esponenziali",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Risolvi l'equazione: 2<sup>x</sup> = 8.",
+      "answer": "x = 3",
+      "steps": [
+        "Scrivi 8 come potenza di 2: 8 = 2<sup>3</sup>.",
+        "Le basi sono uguali, quindi gli esponenti sono uguali.",
+        "x = 3."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado11_relazioni_equazioni_esponenziali",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Risolvi l'equazione: 3<sup>2x</sup> = 81.",
+      "options": [
+        "x = 1",
+        "x = 2",
+        "x = 3",
+        "x = 4"
+      ],
+      "answer": "x = 2",
+      "steps": [
+        "Scrivi 81 come potenza di 3: 81 = 3<sup>4</sup>.",
+        "Quindi 2x = 4.",
+        "x = 2."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado11_relazioni_equazioni_logaritmiche",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Risolvi l'equazione: log<sub>2</sub>(x) = 5.",
+      "answer": "x = 32",
+      "steps": [
+        "La definizione di logaritmo dice: log<sub>2</sub>(x) = 5 significa 2<sup>5</sup> = x.",
+        "2<sup>5</sup> = 32.",
+        "Quindi x = 32."
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado11_relazioni_equazioni_logaritmiche",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Risolvi l'equazione: log<sub>10</sub>(x) = −2.",
+      "options": [
+        "x = −100",
+        "x = 100",
+        "x = 1/100",
+        "x = −1/100"
+      ],
+      "answer": "x = 1/100",
+      "steps": [
+        "Per definizione: log<sub>10</sub>(x) = −2 significa x = 10<sup>−2</sup>.",
+        "10<sup>−2</sup> = 1/100."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado11_dati_probabilita_composta",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Si lancia una moneta due volte. Qual è la probabilità di ottenere testa in entrambi i lanci? Scrivi la risposta come frazione.",
+      "answer": "1/4",
+      "steps": [
+        "La probabilità di testa in un lancio è 1/2.",
+        "I lanci sono indipendenti: 1/2 × 1/2 = 1/4."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado11_dati_probabilita_composta",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "In una classe la probabilità di prendere sufficiente in matematica è 0,7 e in inglese è 0,8. Se gli eventi sono indipendenti, qual è la probabilità di prendere sufficiente in entrambe?",
+      "options": [
+        "1,5",
+        "0,56",
+        "0,15",
+        "0,75"
+      ],
+      "answer": "0,56",
+      "steps": [
+        "Per eventi indipendenti si moltiplicano le probabilità.",
+        "0,7 × 0,8 = 0,56."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado11_dati_probabilita_composta",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "In un mazzo ci sono 5 carte rosse e 3 carte nere. Si estrae una carta. Qual è la probabilità di estrarre una carta rossa o una carta nera?",
+      "answer": "1",
+      "steps": [
+        "Le carte sono tutte rosse o nere: 5 + 3 = 8.",
+        "I casi favorevoli sono 8 su 8.",
+        "La probabilità è 8/8 = 1."
+      ]
+    }
+  ]
+}

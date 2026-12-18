@@ -4,7 +4,7 @@ Ultima modifica: 2026-12-18
 
 **Tappa in corso:** nessuna; la prossima è la [Tappa 19 — Identità stabile degli esercizi](29-tappa-19-identita-esercizi.md), in attesa del via. [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md) completata il 2026-12-18: gli esercizi nascono nel server e il browser non riceve più le risposte. [Tappa 23](33-tappa-23-correzioni-didattiche.md) completata il 2026-12-18. [Tappa 11](20-tappa-11-backend.md) completata il 2026-12-18 in locale; collegamento a Supabase rimandato dall'utente (per ora Postgres in Docker). [Tappa 04](13-tappa-04-varieta-gradi-5-13.md) in pausa dopo il Grado 5.
 
-**Avanzamento:** 7 tappe su 24 completate; in corso o in parte: 04, 05, 06, 13, 22 (primi 13 lotti del seme verificati il 2026-12-18: Gradi 3 e 6 approvati, gli altri 11 corretti da Claude e in attesa dell'okay).
+**Avanzamento:** 7 tappe su 24 completate; in corso o in parte: 04, 05, 06, 13, 22 (primi 13 lotti del seme verificati il 2026-12-18: tutti approvati, 11 dopo le correzioni di Claude).
 
 - Curriculum e generatori di esercizi completi per tutti i 13 gradi e i 4 nuclei (programma coperto al 100%).
 - Account facoltativo con Better Auth sul nuovo server Express (cartella `server/`), ruoli studente/insegnante, età e conferma del genitore sotto i 14 anni; progressi salvati dal server e separati tra ospite e account. Esercizi generati e controllati dal server (anche per gli ospiti), con le schede nel database. Per ora il database è il Postgres locale in Docker (Supabase rimandato).

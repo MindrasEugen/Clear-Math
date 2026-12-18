@@ -1,0 +1,312 @@
+{
+  "grade": 9,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado9_numeri_insiemi",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Dati A = {1, 2, 3} e B = {3, 4, 5}, scrivi l'intersezione A ∩ B.",
+      "answer": "{3}",
+      "steps": [
+        "L'intersezione contiene gli elementi presenti in entrambi gli insiemi.",
+        "L'unico elemento comune è 3.",
+        "A ∩ B = {3}."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado9_numeri_insiemi",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Dati A = {1, 2} e B = {2, 3, 4}, qual è l'unione A ∪ B?",
+      "options": [
+        "{2}",
+        "{1, 2, 3, 4}",
+        "{1, 3, 4}",
+        "{1, 2, 3}"
+      ],
+      "answer": "{1, 2, 3, 4}",
+      "steps": [
+        "L'unione contiene tutti gli elementi di A e di B, senza ripetizioni.",
+        "Unendo {1, 2} e {2, 3, 4} si ottiene {1, 2, 3, 4}."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado9_numeri_insiemi_numerici",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "A quale insieme appartiene il numero −5?",
+      "options": [
+        "Solo a N",
+        "A Z",
+        "Solo a Q ma non a Z",
+        "A nessun insieme numerico"
+      ],
+      "answer": "A Z",
+      "steps": [
+        "N contiene i numeri naturali 0, 1, 2...",
+        "−5 è un numero intero negativo, quindi appartiene a Z."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado9_numeri_prodotti_notevoli",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Sviluppa: (x + 3)<sup>2</sup>.",
+      "answer": "x<sup>2</sup> + 6x + 9",
+      "steps": [
+        "Usa il quadrato di binomio: (a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>.",
+        "a = x, b = 3.",
+        "x<sup>2</sup> + 2·x·3 + 3<sup>2</sup> = x<sup>2</sup> + 6x + 9."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado9_numeri_prodotti_notevoli",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Sviluppa: (x − 4)(x + 4).",
+      "options": [
+        "x<sup>2</sup> + 16",
+        "x<sup>2</sup> − 16",
+        "x<sup>2</sup> − 8x + 16",
+        "x<sup>2</sup> + 8x + 16"
+      ],
+      "answer": "x<sup>2</sup> − 16",
+      "steps": [
+        "È una somma per differenza: (a − b)(a + b) = a<sup>2</sup> − b<sup>2</sup>.",
+        "Con a = x e b = 4 si ottiene x<sup>2</sup> − 16."
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado9_numeri_scomposizione",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Scomponi: x<sup>2</sup> − 9.",
+      "answer": "(x − 3)(x + 3)",
+      "steps": [
+        "Riconosci una differenza di quadrati: a<sup>2</sup> − b<sup>2</sup>.",
+        "x<sup>2</sup> − 9 = x<sup>2</sup> − 3<sup>2</sup>.",
+        "Si scompone in (x − 3)(x + 3)."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado9_numeri_scomposizione",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Scomponi mettendo in evidenza: 6x + 9.",
+      "options": [
+        "3(2x + 3)",
+        "6(x + 9)",
+        "9(6x + 1)",
+        "3(6x + 9)"
+      ],
+      "answer": "3(2x + 3)",
+      "steps": [
+        "Il fattore comune tra 6x e 9 è 3.",
+        "6x + 9 = 3(2x + 3)."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado9_numeri_frazioni_algebriche",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Per quali valori di x la frazione 5/(x − 2) non è definita?",
+      "answer": "x = 2",
+      "steps": [
+        "Una frazione è definita quando il denominatore è diverso da 0.",
+        "Poni il denominatore uguale a 0: x − 2 = 0.",
+        "Si ottiene x = 2, valore da escludere."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado9_spazio_congruenza_triangoli",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Due triangoli hanno due lati e l'angolo compreso rispettivamente uguali. Per quale criterio sono congruenti?",
+      "options": [
+        "Primo criterio",
+        "Secondo criterio",
+        "Terzo criterio",
+        "Non sono congruenti"
+      ],
+      "answer": "Primo criterio",
+      "steps": [
+        "Il primo criterio di congruenza dice: due lati e l'angolo compreso uguali.",
+        "Le condizioni corrispondono al primo criterio."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado9_spazio_rette_parallele",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Due rette parallele sono tagliate da una trasversale. Uno degli angoli coniugati interni misura 65°. Quanto misura l'altro angolo coniugato interno?",
+      "answer": "115°",
+      "steps": [
+        "Gli angoli coniugati interni stanno dalla stessa parte della trasversale, tra le due rette parallele.",
+        "Se le rette sono parallele, gli angoli coniugati interni sono supplementari: la loro somma è 180°.",
+        "180° − 65° = 115°."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado9_spazio_quadrilateri",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Quale affermazione è vera per ogni parallelogramma?",
+      "options": [
+        "Ha quattro angoli retti",
+        "Ha i lati opposti paralleli",
+        "Ha le diagonali uguali",
+        "Ha tutti i lati uguali"
+      ],
+      "answer": "Ha i lati opposti paralleli",
+      "steps": [
+        "Per definizione un parallelogramma ha i lati opposti paralleli.",
+        "Angoli retti e diagonali uguali non sono veri per tutti i parallelogrammi."
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado9_spazio_fondamenti_geometria",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Quante rette passano per due punti distinti?",
+      "answer": "1",
+      "steps": [
+        "Per due punti distinti passa una e una sola retta.",
+        "Questa è una proprietà fondamentale della geometria."
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado9_relazioni_equazioni_fratte",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Risolvi l'equazione 6/x = 3, con x ≠ 0.",
+      "answer": "x = 2",
+      "steps": [
+        "Moltiplica entrambi i membri per x (con x ≠ 0): 6 = 3x.",
+        "Dividi per 3: x = 2.",
+        "La soluzione è accettabile perché diversa da 0."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado9_relazioni_equazioni_classificazione",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Come si classifica l'equazione 2(x + 3) = 2x + 6?",
+      "options": [
+        "Determinata",
+        "Indeterminata",
+        "Impossibile",
+        "Di secondo grado"
+      ],
+      "answer": "Indeterminata",
+      "steps": [
+        "Svolgi il primo membro: 2(x + 3) = 2x + 6.",
+        "L'equazione diventa 2x + 6 = 2x + 6, cioè 0x = 0.",
+        "L'uguaglianza è vera per ogni valore di x: l'equazione è indeterminata."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado9_relazioni_disequazioni",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Risolvi la disequazione: x + 3 > 7.",
+      "answer": "x > 4",
+      "steps": [
+        "Sottrai 3 da entrambi i membri.",
+        "x > 7 − 3.",
+        "x > 4."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado9_relazioni_disequazioni",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Risolvi la disequazione: −2x > 6.",
+      "options": [
+        "x > −3",
+        "x < −3",
+        "x > 3",
+        "x < 3"
+      ],
+      "answer": "x < −3",
+      "steps": [
+        "Dividi entrambi i membri per −2.",
+        "Dividendo per un numero negativo il verso della disequazione si inverte.",
+        "Si ottiene x < −3."
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado9_relazioni_sistemi_disequazioni",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Risolvi il sistema: x > 2 e x < 5. Scrivi la soluzione come disequazione doppia.",
+      "answer": "2 < x < 5",
+      "steps": [
+        "La prima disequazione chiede x maggiore di 2.",
+        "La seconda chiede x minore di 5.",
+        "Le soluzioni comuni sono i numeri tra 2 e 5: 2 < x < 5."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado9_dati_dati_raggruppati",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "In una classe di frequenza 10-20, qual è il valore centrale?",
+      "answer": "15",
+      "steps": [
+        "Il valore centrale è la media tra gli estremi della classe.",
+        "(10 + 20) ÷ 2 = 30 ÷ 2 = 15."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado9_dati_devstd_varianza",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "I valori 1, 5, 7, 11 hanno media 6. Calcola la varianza, dividendo la somma dei quadrati degli scarti per il numero dei valori.",
+      "answer": "13",
+      "steps": [
+        "Scarti dalla media: 1 − 6 = −5, 5 − 6 = −1, 7 − 6 = 1, 11 − 6 = 5.",
+        "Quadrati degli scarti: 25, 1, 1, 25; la loro somma è 52.",
+        "I valori sono 4: varianza = 52 ÷ 4 = 13."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado9_dati_devstd_varianza",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "I valori sono 2, 4, 6 e la media è 4. Quanto vale la varianza, calcolata dividendo la somma dei quadrati degli scarti per il numero dei valori?",
+      "options": [
+        "2",
+        "4",
+        "8/3",
+        "4/3"
+      ],
+      "answer": "8/3",
+      "steps": [
+        "Calcola gli scarti dalla media: 2 − 4 = −2, 4 − 4 = 0, 6 − 4 = 2.",
+        "Eleva al quadrato: 4, 0, 4; la somma è 8.",
+        "Dividi per il numero dei valori, 3: la varianza è 8/3."
+      ]
+    }
+  ]
+}

@@ -51,4 +51,8 @@ Su richiesta dell’utente gli esercizi da correggere li ha corretti Claude a ma
 - Esercizi corretti: 17 (prodotto delle radici, 3/2), 18 (formato x<sup>2</sup>).
 - Ogni esercizio corretto è stato ricalcolato (i valori nuovi anche con codice).
 - Controllo automatico dopo le correzioni: errori 0; avvisi: 3. Gli avvisi rimasti sono domande di confronto o di scelta con le alternative nel testo, o falsi allarmi (G10 #18: la domanda non contiene la soluzione).
-- Esito: **okay completo**, 20 esercizi approvati su 20, in attesa dell’okay dell’utente per lo spostamento in `approvati/`.
+- Esito: **okay completo**, 20 esercizi approvati su 20, approvato dall’utente.
+
+## Approvazione
+
+Okay dell’utente il 2026-12-18: lotto spostato in `approvati/`.

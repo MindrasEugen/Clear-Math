@@ -1,0 +1,325 @@
+{
+  "grade": 4,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado4_numeri_numerazione_100000",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Scrivi in cifre il numero quarantatremiladuecentocinque.",
+      "answer": "43205",
+      "steps": [
+        "Quarantatremila si scrive 43000.",
+        "Duecentocinque si scrive 205.",
+        "Insieme: 43205."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado4_numeri_numerazione_100000",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Confronta 70999 e 70001. Quale dei due numeri è maggiore?",
+      "options": [
+        "70999",
+        "71001",
+        "Sono uguali",
+        "Dipende dalle decine"
+      ],
+      "answer": "70999",
+      "steps": [
+        "Confronta le cifre partendo dalle decine di migliaia: entrambi hanno 7.",
+        "Alle migliaia 70999 ha 0 e 70001 ha 0, alle centinaia 9 e 0.",
+        "Quindi il numero maggiore è 70999."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado4_numeri_decimali",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Calcola: 3,5 + 2,4 = ?",
+      "answer": "5,9",
+      "steps": [
+        "Somma la parte intera: 3 + 2 = 5.",
+        "Somma i decimi: 0,5 + 0,4 = 0,9.",
+        "Il risultato è 5,9."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado4_numeri_decimali",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Calcola: 6 − 2,75 = ?",
+      "options": [
+        "4,25",
+        "3,25",
+        "3,75",
+        "4,75"
+      ],
+      "answer": "3,25",
+      "steps": [
+        "Scrivi 6 come 6,00.",
+        "6,00 − 2,75 = 3,25.",
+        "Il risultato è 3,25."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado4_numeri_frazioni_equivalenti",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Completa la frazione equivalente: 1/2 = ?/8. Scrivi il numero che manca.",
+      "answer": "4",
+      "steps": [
+        "Per passare dal denominatore 2 al denominatore 8 si moltiplica per 4.",
+        "Si moltiplica per 4 anche il numeratore: 1 × 4 = 4.",
+        "Il numero che manca è 4: 1/2 = 4/8."
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado4_numeri_frazioni_equivalenti",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Quale frazione è equivalente a 3/5?",
+      "options": [
+        "6/15",
+        "9/15",
+        "3/10",
+        "5/3"
+      ],
+      "answer": "9/15",
+      "steps": [
+        "Per ottenere denominatore 15 da 5 si moltiplica per 3.",
+        "Moltiplica anche il numeratore: 3 × 3 = 9.",
+        "La frazione equivalente è 9/15."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado4_numeri_frazioni_confronto",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Confronta le frazioni 2/3 e 1/3. Quale delle due è maggiore?",
+      "options": [
+        "2/3",
+        "3/5",
+        "Sono uguali",
+        "Non si può confrontare"
+      ],
+      "answer": "2/3",
+      "steps": [
+        "Le due frazioni hanno lo stesso denominatore (3).",
+        "Confronta i numeratori: 2 è maggiore di 1.",
+        "Quindi la frazione maggiore è 2/3."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado4_numeri_frazione_numero",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Calcola 1/4 di 20.",
+      "answer": "5",
+      "steps": [
+        "Per trovare 1/4 di 20 dividi 20 per 4.",
+        "20 ÷ 4 = 5."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado4_numeri_percentuali",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Quanto è il 50% di 40?",
+      "options": [
+        "10",
+        "20",
+        "25",
+        "40"
+      ],
+      "answer": "20",
+      "steps": [
+        "Il 50% significa la metà.",
+        "La metà di 40 è 20."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado4_numeri_percentuali",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "In una classe ci sono 20 studenti. Il 25% porta gli occhiali. Quanti studenti portano gli occhiali?",
+      "answer": "5",
+      "steps": [
+        "Il 25% è un quarto.",
+        "Un quarto di 20 è 20 ÷ 4 = 5.",
+        "Portano gli occhiali 5 studenti."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado4_spazio_quadrilateri",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Quale quadrilatero ha 4 lati tutti uguali e 4 angoli retti?",
+      "options": [
+        "Rettangolo",
+        "Rombo",
+        "Quadrato",
+        "Trapezio"
+      ],
+      "answer": "Quadrato",
+      "steps": [
+        "Il quadrato ha 4 lati uguali e 4 angoli retti.",
+        "Il rombo ha 4 lati uguali ma non necessariamente angoli retti.",
+        "Il rettangolo ha 4 angoli retti ma non tutti i lati uguali."
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado4_spazio_superficie",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Su un foglio a quadretti la figura A occupa 12 quadretti. La figura B è formata da 3 file di 4 quadretti ciascuna. Quale affermazione è corretta?",
+      "options": [
+        "A ha una superficie più grande",
+        "B ha una superficie più grande",
+        "A e B hanno la stessa superficie",
+        "Non si possono confrontare senza il perimetro"
+      ],
+      "answer": "A e B hanno la stessa superficie",
+      "steps": [
+        "La superficie di una figura si misura contando i quadretti che occupa.",
+        "La figura A occupa 12 quadretti.",
+        "La figura B occupa 3 × 4 = 12 quadretti.",
+        "Le due figure hanno la stessa superficie (sono equiestese), anche se la forma può essere diversa."
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado4_spazio_area",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Un rettangolo ha base 8 cm e altezza 5 cm. Quanto misura l'area?",
+      "answer": "40 cm²",
+      "steps": [
+        "L'area del rettangolo si calcola con base × altezza.",
+        "8 × 5 = 40.",
+        "L'area è 40 cm²."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado4_spazio_trasformazioni",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Guardi la tua mano destra allo specchio. L'immagine nello specchio sembra una mano sinistra. Quale trasformazione è avvenuta?",
+      "options": [
+        "Traslazione",
+        "Rotazione",
+        "Riflessione",
+        "Ingrandimento"
+      ],
+      "answer": "Riflessione",
+      "steps": [
+        "Lo specchio ribalta la figura come in una riflessione.",
+        "La forma e la grandezza restano uguali, ma l'orientamento cambia.",
+        "Questa trasformazione è una riflessione."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado4_relazioni_euro",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Un quaderno costa 2,50 euro. Quanto costano 4 quaderni uguali?",
+      "answer": "10 euro",
+      "steps": [
+        "Moltiplica il costo unitario per il numero di quaderni.",
+        "2,50 × 4 = 10.",
+        "Quattro quaderni costano 10 euro."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado4_relazioni_sistema_metrico",
+      "difficulty": "low",
+      "type": "multipla",
+      "question": "Quanti metri sono 3 km?",
+      "options": [
+        "30",
+        "300",
+        "3000",
+        "30000"
+      ],
+      "answer": "3000",
+      "steps": [
+        "1 km corrisponde a 1000 m.",
+        "3 km = 3 × 1000 = 3000 m."
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado4_relazioni_problemi_frazioni",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "In una scatola ci sono 24 cioccolatini. Ne vengono mangiati i 3/4. Quanti cioccolatini sono stati mangiati?",
+      "answer": "18",
+      "steps": [
+        "Calcola 1/4 di 24: 24 ÷ 4 = 6.",
+        "Calcola 3/4: 6 × 3 = 18.",
+        "Sono stati mangiati 18 cioccolatini."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado4_dati_moda_media_mediana",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "I voti di Lina in cinque verifiche sono: 7, 8, 6, 8, 6. Qual è la moda?",
+      "answer": "6 e 8",
+      "steps": [
+        "Conta quante volte compare ogni voto.",
+        "Il 6 compare 2 volte, il 7 compare 1 volta, l'8 compare 2 volte.",
+        "I valori più frequenti sono 6 e 8."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado4_dati_grafici_linee",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Un grafico a linee mostra la temperatura: lunedì 15 °C, martedì 18 °C, mercoledì 14 °C. Tra quali giorni c'è stato un calo?",
+      "options": [
+        "Da lunedì a martedì",
+        "Da martedì a mercoledì",
+        "Da lunedì a mercoledì non cambia",
+        "In tutti i giorni"
+      ],
+      "answer": "Da martedì a mercoledì",
+      "steps": [
+        "Martedì la temperatura è 18 °C, mercoledì è 14 °C.",
+        "Da 18 a 14 la temperatura scende.",
+        "Il calo c'è stato da martedì a mercoledì."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado4_dati_probabilita_rapporto",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "In un sacchetto ci sono 4 caramelle alla fragola, 3 al limone e 5 alla menta. Se ne pesca una senza guardare. Qual è la probabilità di pescare una caramella alla fragola? Scrivi la risposta come frazione ridotta ai minimi termini.",
+      "answer": "1/3",
+      "steps": [
+        "Le caramelle in tutto sono 4 + 3 + 5 = 12: sono i casi possibili.",
+        "Le caramelle alla fragola sono 4: sono i casi favorevoli.",
+        "La probabilità è casi favorevoli su casi possibili: 4/12.",
+        "Dividendo numeratore e denominatore per 4 si ottiene 1/3."
+      ]
+    }
+  ]
+}

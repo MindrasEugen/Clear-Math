@@ -1,0 +1,295 @@
+{
+  "grade": 10,
+  "source": "opencode / big-pickle",
+  "exercises": [
+    {
+      "n": 1,
+      "topicId": "grado10_numeri_sistemi_equazioni",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Risolvi il sistema: x + y = 5, x − y = 1. Scrivi la soluzione come x = ..., y = ...",
+      "answer": "x = 3, y = 2",
+      "steps": [
+        "Somma le due equazioni: 2x = 6, quindi x = 3.",
+        "Sostituisci in x + y = 5: 3 + y = 5, quindi y = 2."
+      ]
+    },
+    {
+      "n": 2,
+      "topicId": "grado10_numeri_sistemi_equazioni",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Nel sistema 2x + y = 7 e x = 2, quanto vale y?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": "3",
+      "steps": [
+        "Sostituisci x = 2 nella prima equazione: 2·2 + y = 7.",
+        "4 + y = 7.",
+        "y = 3."
+      ]
+    },
+    {
+      "n": 3,
+      "topicId": "grado10_numeri_radicali",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Semplifica: √18.",
+      "answer": "3√2",
+      "steps": [
+        "Scomponi 18 = 9 × 2.",
+        "√18 = √9 × √2 = 3√2."
+      ]
+    },
+    {
+      "n": 4,
+      "topicId": "grado10_numeri_radicali",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Calcola: √3 · √12.",
+      "options": [
+        "√15",
+        "6",
+        "9",
+        "3√4"
+      ],
+      "answer": "6",
+      "steps": [
+        "Moltiplica sotto radice: √3 · √12 = √36.",
+        "√36 = 6."
+      ]
+    },
+    {
+      "n": 5,
+      "topicId": "grado10_numeri_radicali",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Razionalizza: 6/√3.",
+      "answer": "2√3",
+      "steps": [
+        "Moltiplica numeratore e denominatore per √3.",
+        "6/√3 = (6√3)/3.",
+        "Semplifica: (6√3)/3 = 2√3."
+      ]
+    },
+    {
+      "n": 6,
+      "topicId": "grado10_spazio_circonferenza",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Un angolo al centro misura 80°. Quanto misura il corrispondente angolo alla circonferenza che insiste sullo stesso arco?",
+      "answer": "40°",
+      "steps": [
+        "L'angolo alla circonferenza è la metà dell'angolo al centro che insiste sullo stesso arco.",
+        "40° è la metà di 80°."
+      ]
+    },
+    {
+      "n": 7,
+      "topicId": "grado10_spazio_circonferenza",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "Un poligono regolare ha 5 lati. Quanto misura ogni angolo al centro?",
+      "options": [
+        "60°",
+        "72°",
+        "90°",
+        "108°"
+      ],
+      "answer": "72°",
+      "steps": [
+        "L'angolo al centro di un poligono regolare è 360° diviso il numero di lati.",
+        "360° ÷ 5 = 72°."
+      ]
+    },
+    {
+      "n": 8,
+      "topicId": "grado10_spazio_pitagora_euclide",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "In un triangolo rettangolo i cateti misurano 5 cm e 12 cm. Quanto misura l'ipotenusa?",
+      "answer": "13 cm",
+      "steps": [
+        "Applica Pitagora: ipotenusa<sup>2</sup> = 5<sup>2</sup> + 12<sup>2</sup>.",
+        "25 + 144 = 169.",
+        "L'ipotenusa è √169 = 13 cm."
+      ]
+    },
+    {
+      "n": 9,
+      "topicId": "grado10_spazio_pitagora_euclide",
+      "difficulty": "high",
+      "type": "multipla",
+      "question": "In un triangolo rettangolo l'ipotenusa misura 10 cm e un cateto 6 cm. Quanto misura l'altro cateto?",
+      "options": [
+        "4 cm",
+        "8 cm",
+        "16 cm",
+        "64 cm"
+      ],
+      "answer": "8 cm",
+      "steps": [
+        "Per Pitagora: cateto<sup>2</sup> = 10<sup>2</sup> − 6<sup>2</sup>.",
+        "100 − 36 = 64.",
+        "Il cateto è √64 = 8 cm."
+      ]
+    },
+    {
+      "n": 10,
+      "topicId": "grado10_spazio_retta_analitica",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Qual è il punto medio tra A(2; 4) e B(6; 8)?",
+      "answer": "(4; 6)",
+      "steps": [
+        "Il punto medio ha coordinate ((x1+x2)/2; (y1+y2)/2).",
+        "((2+6)/2; (4+8)/2) = (4; 6)."
+      ]
+    },
+    {
+      "n": 11,
+      "topicId": "grado10_spazio_retta_analitica",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Trova il raggio di una circonferenza con centro nell'origine che passa per il punto (3; 4).",
+      "answer": "5",
+      "steps": [
+        "Il raggio è la distanza dal centro (0; 0) al punto (3; 4).",
+        "Usa la formula: r = √(3² + 4²) = √(9 + 16) = √25.",
+        "Il raggio è 5."
+      ]
+    },
+    {
+      "n": 12,
+      "topicId": "grado10_spazio_retta_analitica",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Le rette y = 2x + 1 e y = -1/2 x + 4 sono parallele o perpendicolari tra loro?",
+      "answer": "Perpendicolari",
+      "steps": [
+        "Due rette sono perpendicolari se il prodotto dei coefficienti angolari è −1.",
+        "2 × (−1/2) = −1.",
+        "Quindi le rette sono perpendicolari."
+      ]
+    },
+    {
+      "n": 13,
+      "topicId": "grado10_relazioni_equazioni_secondo_grado",
+      "difficulty": "low",
+      "type": "aperta",
+      "question": "Risolvi l'equazione: x<sup>2</sup> = 9.",
+      "answer": "x = 3, x = −3",
+      "steps": [
+        "Cerco i numeri il cui quadrato è 9.",
+        "3<sup>2</sup> = 9 e (−3)<sup>2</sup> = 9.",
+        "Le soluzioni sono x = 3 e x = −3."
+      ]
+    },
+    {
+      "n": 14,
+      "topicId": "grado10_relazioni_equazioni_secondo_grado",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "Per l'equazione x<sup>2</sup> − 5x + 6 = 0, quanto vale il discriminante Δ?",
+      "options": [
+        "−1",
+        "1",
+        "25",
+        "49"
+      ],
+      "answer": "1",
+      "steps": [
+        "Δ = b<sup>2</sup> − 4ac.",
+        "a = 1, b = −5, c = 6.",
+        "Δ = (−5)<sup>2</sup> − 4·1·6 = 25 − 24 = 1."
+      ]
+    },
+    {
+      "n": 15,
+      "topicId": "grado10_relazioni_equazioni_secondo_grado",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Risolvi l'equazione: x<sup>2</sup> − 5x + 6 = 0.",
+      "answer": "x = 2, x = 3",
+      "steps": [
+        "Calcola Δ = 25 − 24 = 1.",
+        "x = (5 ± 1)/2.",
+        "Le soluzioni sono x = 3 e x = 2."
+      ]
+    },
+    {
+      "n": 16,
+      "topicId": "grado10_relazioni_relazione_radici_coefficienti",
+      "difficulty": "mid",
+      "type": "aperta",
+      "question": "Per l'equazione x<sup>2</sup> − 7x + 10 = 0, quanto vale la somma delle radici?",
+      "answer": "7",
+      "steps": [
+        "Per x<sup>2</sup> + bx + c = 0 la somma delle radici è −b.",
+        "Qui b = −7, quindi la somma è −(−7) = 7."
+      ]
+    },
+    {
+      "n": 17,
+      "topicId": "grado10_relazioni_relazione_radici_coefficienti",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Senza risolverla, calcola il prodotto delle radici dell'equazione 2x<sup>2</sup> − 7x + 3 = 0. Scrivi la risposta come frazione.",
+      "answer": "3/2",
+      "steps": [
+        "Per un'equazione ax<sup>2</sup> + bx + c = 0 il prodotto delle radici è c/a.",
+        "Qui a = 2 e c = 3.",
+        "Il prodotto delle radici è 3/2."
+      ]
+    },
+    {
+      "n": 18,
+      "topicId": "grado10_relazioni_disequazioni_secondo_grado",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Risolvi la disequazione x<sup>2</sup> − 4 > 0.",
+      "answer": "x < -2 oppure x > 2",
+      "steps": [
+        "Scomponi: x<sup>2</sup> − 4 = (x − 2)(x + 2).",
+        "Il prodotto è positivo quando i due fattori hanno lo stesso segno.",
+        "Questo accade per x < −2 oppure x > 2."
+      ]
+    },
+    {
+      "n": 19,
+      "topicId": "grado10_relazioni_equazioni_biquadratiche",
+      "difficulty": "high",
+      "type": "aperta",
+      "question": "Risolvi l'equazione: x<sup>4</sup> − 5x<sup>2</sup> + 4 = 0.",
+      "answer": "x = −2, x = −1, x = 1, x = 2",
+      "steps": [
+        "Poni t = x<sup>2</sup>: t<sup>2</sup> − 5t + 4 = 0.",
+        "Risolvi: t = 1 oppure t = 4.",
+        "Da x<sup>2</sup> = 1 ottieni x = 1, x = −1. Da x<sup>2</sup> = 4 ottieni x = 2, x = −2."
+      ]
+    },
+    {
+      "n": 20,
+      "topicId": "grado10_dati_probabilita_classica",
+      "difficulty": "mid",
+      "type": "multipla",
+      "question": "In un sacchetto ci sono 3 palline rosse e 7 palline blu. Si estrae una pallina a caso. Qual è la probabilità di estrarre una pallina rossa?",
+      "options": [
+        "3/7",
+        "3/10",
+        "7/10",
+        "1/3"
+      ],
+      "answer": "3/10",
+      "steps": [
+        "I casi favorevoli sono 3 (palline rosse).",
+        "I casi possibili sono 3 + 7 = 10.",
+        "La probabilità è 3/10."
+      ]
+    }
+  ]
+}
