@@ -2,7 +2,7 @@
 
 **Stato:** accettata
 **Data:** 2026-12-18
-**Commit:** —
+**Commit:** `81be1d5`
 
 ## Contesto
 L'[ADR 0018](0018-schede-nel-database-e-generatori-nel-server.md) lasciava due punti deboli. Il primo: chi conosce l'id di una scheda può controllarla tutte le volte che vuole, entro il limite di richieste per IP, e per una risposta numerica può provare tutti i numeri. Il secondo: dietro il proxy di un hosting `req.ip` è l'indirizzo del proxy, quindi il limite per IP colpirebbe tutti gli studenti insieme. L'utente ha chiesto di sistemare i problemi aperti prima della Tappa 19. Tappa: [PLAN/25-tappa-11-1-esercizi-dal-server.md](../PLAN/25-tappa-11-1-esercizi-dal-server.md).
