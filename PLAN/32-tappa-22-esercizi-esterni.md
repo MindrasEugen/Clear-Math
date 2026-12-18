@@ -29,6 +29,7 @@ In corso. 2026-12-18: cartella, formato e prompt pronti (richiesta dell'utente p
 ## Decisioni prese
 - Seme da AI esterne, verifica di Claude, salvataggio solo dopo l'okay completo (utente, 2026-12-17).
 - La verifica è su ogni esercizio, non a campione.
+- L'agente esterno scrive il lotto direttamente in `seme-esercizi/in-arrivo/`, con divieto assoluto di modificare altro; controllo di perimetro con `git status` prima di ogni verifica, un'altra modifica scarta il lotto (utente, 2026-12-18, [ADR 0021](../ADR/0021-lotti-scritti-solo-in-in-arrivo.md)).
 - Un lotto = un grado, 20 esercizi; solo testo, niente figure; risposte nella forma del validatore; chiavi JSON in inglese come nel codice ([ADR 0020](../ADR/0020-formato-dei-lotti-del-seme.md)).
 
 ## Problemi aperti

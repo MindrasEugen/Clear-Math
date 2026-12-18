@@ -62,6 +62,7 @@ for (let grade = 1; grade <= 13; grade++) {
 
   const prompt = template
     .replaceAll('{{CLASSE}}', CLASS_NAMES[grade])
+    .replaceAll('{{GRADO_2}}', String(grade).padStart(2, '0'))
     .replaceAll('{{GRADO}}', String(grade))
     .replaceAll('{{ARGOMENTI}}', topicList)
     .replaceAll('{{ESEMPIO_TOPIC}}', topics[0].id)

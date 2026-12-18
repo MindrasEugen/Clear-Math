@@ -2,33 +2,39 @@
 
 Ultima modifica: 2026-12-18
 
-Questa cartella raccoglie gli esercizi scritti da AI esterne (ChatGPT, Gemini, Mistral, …) che diventeranno il primo contenuto dell'archivio degli esercizi. Nessun esercizio entra nell'app senza la verifica di Claude e l'okay dell'utente. Perché e regole: [ADR 0015](../ADR/0015-seme-dell-archivio-da-ai-esterne-verificato.md) e [ADR 0020](../ADR/0020-formato-dei-lotti-del-seme.md). Tappa: [PLAN/32-tappa-22-esercizi-esterni.md](../PLAN/32-tappa-22-esercizi-esterni.md).
+Questa cartella raccoglie gli esercizi scritti da AI esterne (ChatGPT, Gemini, Mistral, …) che diventeranno il primo contenuto dell'archivio degli esercizi. Nessun esercizio entra nell'app senza la verifica di Claude e l'okay dell'utente. Perché e regole: [ADR 0015](../ADR/0015-seme-dell-archivio-da-ai-esterne-verificato.md), [ADR 0020](../ADR/0020-formato-dei-lotti-del-seme.md) e [ADR 0021](../ADR/0021-lotti-scritti-solo-in-in-arrivo.md). Tappa: [PLAN/32-tappa-22-esercizi-esterni.md](../PLAN/32-tappa-22-esercizi-esterni.md).
 
 ## Cartelle
 
 | Cartella | Cosa contiene | Chi la scrive |
 |---|---|---|
 | `prompt/` | `modello.md` (il testo del prompt) e un prompt pronto per ogni grado, `grado-01.md` … `grado-13.md` | Claude (i file dei gradi li crea lo script) |
-| `in-arrivo/` | i lotti appena generati, da verificare | l'utente |
+| `in-arrivo/` | i lotti appena generati, da verificare | l'agente esterno (o l'utente, con un'AI in chat) |
 | `report/` | il report di verifica di ogni lotto | Claude |
 | `approvati/` | i lotti con l'okay completo, pronti per l'archivio | Claude, dopo l'okay dell'utente |
 | `strumenti/` | gli script (oggi: `genera-prompt.js`; poi i controlli automatici) | Claude |
 
 ## Come si genera un lotto
 
-1. Apri il prompt del grado, per esempio `prompt/grado-05.md`, e copialo tutto.
-2. Se vuoi solo alcuni argomenti, cambia la riga `ARGOMENTI DI QUESTO LOTTO: tutti` con uno o più `topicId` dell'elenco, per esempio `ARGOMENTI DI QUESTO LOTTO: grado5_spazio_cerchio, grado5_spazio_volume`.
-3. Incollalo in una chat **nuova** dell'AI esterna.
-4. Copia il blocco JSON della risposta in un file nuovo in `in-arrivo/`, con questo nome:
-   `AAAA-MM-GG-gradoNN-<ai>.json`, per esempio `2026-12-20-grado05-chatgpt.json`. Se nello stesso giorno fai più lotti dello stesso grado con la stessa AI, aggiungi `-2`, `-3`.
-5. Controlla che nel campo `"source"` ci siano l'AI e il modello giusti (le AI a volte non conoscono il proprio nome).
-6. Dillo a Claude: verifica il lotto e scrive il report in `report/` con lo stesso nome (`….md`).
+Il lotto lo scrive l'AI esterna **direttamente nel progetto**, in un solo file nuovo dentro `seme-esercizi/in-arrivo/`. Il prompt lo dice e vieta qualunque altra modifica.
+
+1. Prima di partire, il progetto deve essere "pulito": `git status` senza modifiche in sospeso. Serve per vedere dopo se l'agente ha toccato altro.
+2. Apri il prompt del grado, per esempio `prompt/grado-05.md`.
+3. Se vuoi solo alcuni argomenti, cambia la riga `ARGOMENTI DI QUESTO LOTTO: tutti` con uno o più `topicId` dell'elenco, per esempio `ARGOMENTI DI QUESTO LOTTO: grado5_spazio_cerchio, grado5_spazio_volume`. Cambiala solo nel testo che incolli, non nel file.
+4. Avvia l'agente (Codex, Gemini CLI, …) **nella cartella principale del progetto** e dagli il prompt in una sessione nuova.
+   Se l'agente lo permette, limita anche tecnicamente dove può scrivere: per esempio Codex con `-s workspace-write` avviato con la cartella di lavoro `seme-esercizi/in-arrivo/` (`-C seme-esercizi/in-arrivo`) può scrivere solo lì. Il divieto nel prompt è una regola di comportamento; il sandbox è una barriera vera.
+5. L'agente scrive `in-arrivo/AAAA-MM-GG-gradoNN-<ai>.json` e risponde con un breve resoconto.
+6. Controlla che nel campo `"source"` ci siano l'AI e il modello giusti (le AI a volte non conoscono il proprio nome).
+7. Dillo a Claude: verifica il lotto e scrive il report in `report/` con lo stesso nome (`….md`).
+
+Con un'AI in chat, che non può scrivere file: incolla il prompt, salva tu il JSON della risposta in `in-arrivo/` con il nome indicato sopra, poi dillo a Claude.
 
 Un lotto = un grado, 20 esercizi.
 
 ## Come si verifica un lotto
 
 Claude controlla **ogni** esercizio, non un campione:
+- **perimetro:** con `git status` controlla che l'agente abbia creato **solo** il file del lotto in `in-arrivo/`. Qualunque altra modifica (anche un file in più in `in-arrivo/`) fa scartare l'intero lotto; Claude la segnala all'utente e la annulla solo con il suo okay;
 - **controlli automatici:** formato, argomento e difficoltà esistenti, accenti, risposta accettata dal validatore, risposta non scritta nella domanda, opzioni diverse tra loro, doppioni (nel lotto, con i lotti approvati e con i generatori);
 - **verifica matematica:** risposta ricalcolata (con codice quando possibile), passaggi coerenti, adatto alla classe e alla difficoltà dichiarate, una sola risposta giusta, testo che non sembri copiato.
 

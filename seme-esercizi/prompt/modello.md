@@ -9,15 +9,35 @@ ARGOMENTI DI QUESTO LOTTO: tutti
 
 Difficoltà: circa 7 esercizi `low`, 7 `mid` e 6 `high`.
 
+## Dove scrivere il lotto: regola rigida
+
+Lavori dentro il progetto Clear-Math. Il lotto va scritto in **un solo file nuovo**, in questa cartella e in nessun'altra:
+
+`seme-esercizi/in-arrivo/`
+
+(percorso relativo alla cartella principale del progetto, quella che contiene `package.json`, `src/` e `server/`). Se la tua cartella di lavoro è già `seme-esercizi/in-arrivo/`, scrivi il file direttamente lì.
+
+Nome del file: `AAAA-MM-GG-grado{{GRADO_2}}-<ai>.json`, con la data di oggi e il nome dell'AI in minuscolo senza spazi, per esempio `2026-12-20-grado{{GRADO_2}}-chatgpt.json`. Se esiste già un file con quel nome, **non sovrascriverlo**: aggiungi `-2`, `-3` prima di `.json`.
+
+**Divieto assoluto di modificare qualunque altra cosa.** Al di fuori di quel file nuovo in `seme-esercizi/in-arrivo/` NON puoi:
+- creare, modificare, rinominare, spostare o cancellare file o cartelle, in nessun punto del progetto né fuori dal progetto (neppure gli altri file di `seme-esercizi/in-arrivo/`, neppure questo prompt);
+- eseguire comandi che cambiano qualcosa: niente `git` (commit, add, checkout, stash…), niente installazioni di pacchetti, niente script del progetto, niente formattatori;
+- "sistemare" o "migliorare" codice, curriculum, test o documentazione, anche se ti sembra sbagliato: se noti un problema, scrivilo nel resoconto finale.
+
+Puoi leggere i file del progetto, se ti serve, ma non è necessario: tutto quello che ti serve è in questo prompt.
+Se per qualunque motivo non riesci a scrivere il file in quella cartella, **non scriverlo altrove**: fermati e consegna il JSON nella risposta, così l'utente lo salva a mano.
+
+Ogni modifica fuori da quel file viene trovata nel controllo (si confronta lo stato del progetto prima e dopo) e fa scartare l'intero lotto.
+
 ## Argomenti della {{CLASSE}}
 
 Usa **solo** questi argomenti, con il loro `topicId` scritto esattamente così:
 
 {{ARGOMENTI}}
 
-## Formato della consegna
+## Formato del file
 
-Rispondi con **un solo blocco di codice JSON** e nient'altro: niente testo prima o dopo, niente commenti dentro il JSON. Il JSON deve essere valido: virgolette doppie, nessuna virgola dopo l'ultimo elemento.
+Il file contiene **solo il JSON**: niente testo prima o dopo, niente commenti dentro il JSON, niente blocchi di codice Markdown. Il JSON deve essere valido: virgolette doppie, nessuna virgola dopo l'ultimo elemento. Codifica UTF-8 senza BOM, con gli accenti scritti come caratteri normali (è, non `\u00e8`).
 
 ```json
 {
@@ -98,4 +118,12 @@ Ricontrolla **ogni** esercizio:
 - verifica che non ci siano due risposte possibili;
 - controlla gli accenti.
 
-Se un esercizio non supera il controllo, correggilo o sostituiscilo. Poi consegna solo il JSON.
+Se un esercizio non supera il controllo, correggilo o sostituiscilo. Poi scrivi il file.
+
+## Resoconto finale
+
+Dopo aver scritto il file, rispondi in poche righe con:
+- il percorso del file scritto;
+- quanti esercizi per argomento e per difficoltà;
+- eventuali dubbi su singoli esercizi o problemi notati nel progetto;
+- la conferma che non hai creato, modificato o cancellato nient'altro.
