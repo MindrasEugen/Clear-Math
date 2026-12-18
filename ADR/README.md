@@ -23,7 +23,7 @@ Una decisione per file. Le decisioni 0001-0003 sono state scritte il 2026-11-15 
 | [0015](0015-seme-dell-archivio-da-ai-esterne-verificato.md) | Seme dell'archivio da AI esterne, verificato da Claude prima del salvataggio | 2026-12-17 | — |
 | [0016](0016-progressi-separati-per-ospite-e-account.md) | Progressi separati per ospite e account, salvataggio sul server solo dopo il caricamento | 2026-12-18 | `d7f0cef` |
 | [0017](0017-soluzioni-in-qualunque-ordine.md) | Elenchi di soluzioni accettati in qualunque ordine, sequenze sempre ordinate | 2026-12-18 | `71f2f90` |
-| [0018](0018-schede-nel-database-e-generatori-nel-server.md) | Schede in corso nel database, generatori e validatore nel server | 2026-12-18 | — |
+| [0018](0018-schede-nel-database-e-generatori-nel-server.md) | Schede in corso nel database, generatori e validatore nel server | 2026-12-18 | `774adaa` |
 
 ## Decisioni sostituite
 

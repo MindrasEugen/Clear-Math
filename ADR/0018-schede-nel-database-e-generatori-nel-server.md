@@ -2,7 +2,7 @@
 
 **Stato:** accettata
 **Data:** 2026-12-18
-**Commit:** —
+**Commit:** `774adaa`
 
 ## Contesto
 L'[ADR 0009](0009-esercizi-generati-e-controllati-dal-server.md) ha deciso che il browser non riceve mai le risposte: gli esercizi nascono nel server e il server controlla le risposte. Restavano aperte due scelte, decise dall'utente all'inizio della Tappa 11.1: dove tenere le schede in corso (con le risposte) finché lo studente non le controlla, e dove mettere il codice dei generatori, che il frontend non usa più. Tappa: [PLAN/25-tappa-11-1-esercizi-dal-server.md](../PLAN/25-tappa-11-1-esercizi-dal-server.md).
