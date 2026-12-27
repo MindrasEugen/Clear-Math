@@ -41,3 +41,4 @@ Ultima modifica: 2026-12-27
 - 2026-12-27 — Cancellato il vecchio `.env` del frontend (variabili Supabase non più usate), con il via dell'utente.
 - 2026-12-27 — Tappa 19 iniziata e divisa in parti (19.1 strumenti, 19.2 Grado 5 pilota, poi gli altri gradi); percorsi dei generatori aggiornati a `server/`. Via `Math.random` dai Gradi 6 e 8, script della fotografia, `makeExercise.js` unico con 18 test. ADR 0022: l'impronta non diventa l'id della scheda.
 - 2026-12-27 — Tappa 19.1 completata: `makeExercise` unico in tutti i 13 gradi (Gradi 3-13 da Codex, Gradi 1-2 da Claude dopo due giri di Codex fermi), fotografia identica, 390 test del server verdi.
+- 2026-12-27 — Tappa 19.2: 108 varianti del Grado 5 con templateKey, family e params (esempio di Claude, poi 4 giri di Codex tutti buoni); elenco di 11 famiglie, controllo dell'identità con test; fotografia identica, 393 test verdi. In attesa della revisione delle famiglie.

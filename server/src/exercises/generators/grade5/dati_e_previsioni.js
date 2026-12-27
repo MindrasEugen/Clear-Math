@@ -23,7 +23,7 @@ export function generateAnalisiStatisticaExercises(topicId, difficulty = DIFFICU
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['campione', 'campione_inverso']);
@@ -36,6 +36,11 @@ export function generateAnalisiStatisticaExercises(topicId, difficulty = DIFFICU
             'Il campione supera il 40% della scuola? Rispondi sì o no.';
           answer = grande ? 'sì' : 'no';
           hints = ['Calcola il 40% degli alunni e confrontalo con il campione'];
+          template = {
+            key: 'grado5.dati.analisi_statistica.campione',
+            family: 'confronto',
+            params: { scuola, intervistati }
+          };
           break;
         }
         case 'campione_inverso': {
@@ -43,6 +48,11 @@ export function generateAnalisiStatisticaExercises(topicId, difficulty = DIFFICU
             'Il campione è inferiore al 5% della scuola? Rispondi sì o no.';
           answer = grande ? 'no' : 'sì';
           hints = ['Calcola il 5% degli alunni e confrontalo con il campione'];
+          template = {
+            key: 'grado5.dati.analisi_statistica.campione_inverso',
+            family: 'confronto',
+            params: { scuola, intervistati }
+          };
           break;
         }
       }
@@ -57,12 +67,22 @@ export function generateAnalisiStatisticaExercises(topicId, difficulty = DIFFICU
           question = `In un sondaggio, ${si} alunni su ${totale} preferiscono la matematica. Che percentuale è?`;
           answer = `${percSi}%`;
           hints = [`Calcola ${si}/${totale} x 100`];
+          template = {
+            key: 'grado5.dati.analisi_statistica.percentuale',
+            family: 'calcolo_diretto',
+            params: { si, totale }
+          };
           break;
         }
         case 'numero_alunni': {
           question = `Il ${percSi}% di ${totale} alunni preferisce la matematica. Quanti alunni sono?`;
           answer = si.toString();
           hints = ['Moltiplica il totale per la percentuale e dividi per 100'];
+          template = {
+            key: 'grado5.dati.analisi_statistica.numero_alunni',
+            family: 'dato_mancante',
+            params: { percSi, totale }
+          };
           break;
         }
       }
@@ -75,6 +95,11 @@ export function generateAnalisiStatisticaExercises(topicId, difficulty = DIFFICU
             'o alunni scelti a caso da tutte le classi? Rispondi: una classe oppure tutte le classi.';
           answer = 'tutte le classi';
           hints = ['Un campione scelto tra tutte le classi può rappresentare meglio la scuola'];
+          template = {
+            key: 'grado5.dati.analisi_statistica.scelta_campione',
+            family: 'ragionamento_statistico',
+            params: {}
+          };
           break;
         }
         case 'distorsione': {
@@ -82,12 +107,17 @@ export function generateAnalisiStatisticaExercises(topicId, difficulty = DIFFICU
             'un sondaggio sullo sport preferito della scuola? Rispondi sì o no.';
           answer = 'sì';
           hints = ['Gli iscritti alla squadra condividono già un interesse'];
+          template = {
+            key: 'grado5.dati.analisi_statistica.distorsione',
+            family: 'ragionamento_statistico',
+            params: {}
+          };
           break;
         }
       }
     }
 
-    exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateAnalisiStatisticaExercises' }));
+    exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateAnalisiStatisticaExercises', template }));
   }
 
   return exercises;
@@ -104,7 +134,7 @@ export function generateTabelleIncrociateExercises(topicId, difficulty = DIFFICU
   const conArticolo = { maschi: 'i maschi', femmine: 'le femmine' };
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     const valori = {};
     righe.forEach(r => {
@@ -124,12 +154,22 @@ export function generateTabelleIncrociateExercises(topicId, difficulty = DIFFICU
           question = `Tabella incrociata sport-genere: ${tabellaTesto}. Quante persone tra ${conArticolo[riga]} praticano ${colonna}?`;
           answer = valori[riga][colonna].toString();
           hints = ['Trova la cella dove riga e colonna si incrociano'];
+          template = {
+            key: 'grado5.dati.tabelle_incrociate.cella',
+            family: 'lettura_dati',
+            params: { valori, riga, colonna }
+          };
           break;
         }
         case 'differenza': {
           question = `Tabella: ${tabellaTesto}. Qual è la differenza tra maschi e femmine che praticano ${colonna}?`;
           answer = Math.abs(valori.maschi[colonna] - valori.femmine[colonna]).toString();
           hints = ['Sottrai il valore minore da quello maggiore'];
+          template = {
+            key: 'grado5.dati.tabelle_incrociate.differenza',
+            family: 'lettura_dati',
+            params: { valori, colonna }
+          };
           break;
         }
       }
@@ -143,6 +183,11 @@ export function generateTabelleIncrociateExercises(topicId, difficulty = DIFFICU
           question = `Tabella: ${tabellaTesto}. Quanti alunni in totale praticano ${colonna}?`;
           answer = totaleColonna.toString();
           hints = [`Somma i valori della colonna ${colonna}`];
+          template = {
+            key: 'grado5.dati.tabelle_incrociate.totale_colonna',
+            family: 'lettura_dati',
+            params: { valori, colonna }
+          };
           break;
         }
         case 'totale_riga': {
@@ -150,6 +195,11 @@ export function generateTabelleIncrociateExercises(topicId, difficulty = DIFFICU
           question = `Tabella: ${tabellaTesto}. Quanti sono in totale ${conArticolo[riga]} nei tre sport?`;
           answer = colonne.reduce((sum, c) => sum + valori[riga][c], 0).toString();
           hints = ['Somma i tre valori della riga'];
+          template = {
+            key: 'grado5.dati.tabelle_incrociate.totale_riga',
+            family: 'lettura_dati',
+            params: { valori, riga }
+          };
           break;
         }
       }
@@ -165,6 +215,11 @@ export function generateTabelleIncrociateExercises(topicId, difficulty = DIFFICU
             'Scrivi la frazione senza semplificarla.';
           answer = `${parziale}/${totale}`;
           hints = ['Somma la riga e dividi per il totale di tutte le celle'];
+          template = {
+            key: 'grado5.dati.tabelle_incrociate.frazione_totale',
+            family: 'lettura_dati',
+            params: { valori, riga }
+          };
           break;
         }
         case 'totale_escluso': {
@@ -174,12 +229,17 @@ export function generateTabelleIncrociateExercises(topicId, difficulty = DIFFICU
           question = `Tabella: ${tabellaTesto}. Quanti alunni praticano uno sport diverso da ${colonna}?`;
           answer = (totale - esclusi).toString();
           hints = ['Dal totale sottrai gli alunni della colonna indicata'];
+          template = {
+            key: 'grado5.dati.tabelle_incrociate.totale_escluso',
+            family: 'lettura_dati',
+            params: { valori, colonna }
+          };
           break;
         }
       }
     }
 
-    exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateTabelleIncrociateExercises' }));
+    exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateTabelleIncrociateExercises', template }));
   }
 
   return exercises;
@@ -193,7 +253,7 @@ export function generateProbabilitaFrazionePercentualeExercises(topicId, difficu
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['decimale', 'decimale_da_percentuale']);
@@ -205,6 +265,11 @@ export function generateProbabilitaFrazionePercentualeExercises(topicId, difficu
           question = `Probabilità di ${favorevoli}/${totale}: esprimila come numero decimale`;
           answer = (favorevoli / totale).toString();
           hints = ['Dividi il numeratore per il denominatore'];
+          template = {
+            key: 'grado5.dati.probabilita_frazione_percentuale.decimale',
+            family: 'conversione',
+            params: { favorevoli, totale }
+          };
           break;
         }
         case 'decimale_da_percentuale': {
@@ -212,6 +277,11 @@ export function generateProbabilitaFrazionePercentualeExercises(topicId, difficu
           question = `Una probabilità è del ${percentuale}%. Esprimila come numero decimale.`;
           answer = (percentuale / 100).toString();
           hints = ['Dividi la percentuale per 100'];
+          template = {
+            key: 'grado5.dati.probabilita_frazione_percentuale.decimale_da_percentuale',
+            family: 'conversione',
+            params: { percentuale }
+          };
           break;
         }
       }
@@ -227,6 +297,11 @@ export function generateProbabilitaFrazionePercentualeExercises(topicId, difficu
           question = `Probabilità di ${favorevoli}/${totale}: esprimila come percentuale`;
           answer = perc.toString() + '%';
           hints = ['Moltiplica la frazione per 100'];
+          template = {
+            key: 'grado5.dati.probabilita_frazione_percentuale.percentuale',
+            family: 'conversione',
+            params: { favorevoli, totale }
+          };
           break;
         }
         case 'palline': {
@@ -235,6 +310,11 @@ export function generateProbabilitaFrazionePercentualeExercises(topicId, difficu
             'Qual è la probabilità percentuale di estrarre una pallina rossa?';
           answer = `${rosse * 10}%`;
           hints = ['Dividi le palline rosse per il totale e moltiplica per 100'];
+          template = {
+            key: 'grado5.dati.probabilita_frazione_percentuale.palline',
+            family: 'calcolo_diretto',
+            params: { rosse, blu: 10 - rosse }
+          };
           break;
         }
       }
@@ -250,6 +330,11 @@ export function generateProbabilitaFrazionePercentualeExercises(topicId, difficu
           const frazioni = { 0.25: '1/4', 0.5: '1/2', 0.75: '3/4', 0.2: '1/5', 0.4: '2/5', 0.1: '1/10' };
           answer = `${frazioni[decimale]} e ${decimale * 100}%`;
           hints = ['Moltiplica per 100 per la percentuale, semplifica la frazione ai minimi termini'];
+          template = {
+            key: 'grado5.dati.probabilita_frazione_percentuale.frazione_e_percentuale',
+            family: 'conversione',
+            params: { decimale }
+          };
           break;
         }
         case 'percentuale_da_decimale': {
@@ -258,12 +343,17 @@ export function generateProbabilitaFrazionePercentualeExercises(topicId, difficu
             'Qual è la probabilità percentuale di non vincere?';
           answer = `${100 - percentuale}%`;
           hints = ['Converti in percentuale e sottrai da 100%'];
+          template = {
+            key: 'grado5.dati.probabilita_frazione_percentuale.percentuale_da_decimale',
+            family: 'conversione',
+            params: { decimale: percentuale / 100 }
+          };
           break;
         }
       }
     }
 
-    exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateProbabilitaFrazionePercentualeExercises' }));
+    exercises.push(makeExercise(topicId, i, { question, answer, difficulty, hints, generator: 'generateProbabilitaFrazionePercentualeExercises', template }));
   }
 
   return exercises;

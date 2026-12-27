@@ -34,7 +34,7 @@ export function generateNumerazioneMilioneExercises(topicId, difficulty = DIFFIC
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['milioni_contenuti', 'componi_numero']);
@@ -46,6 +46,11 @@ export function generateNumerazioneMilioneExercises(topicId, difficulty = DIFFIC
           question = `Quante volte "un milione" è contenuto nel numero ${num}?`;
           answer = milioni.toString();
           hints = ['Dividi il numero per 1.000.000 e prendi la parte intera'];
+          template = {
+            key: 'grado5.numeri.numerazione_milione.milioni_contenuti',
+            family: 'composizione_scomposizione',
+            params: { num }
+          };
           break;
         }
         case 'componi_numero': {
@@ -54,6 +59,11 @@ export function generateNumerazioneMilioneExercises(topicId, difficulty = DIFFIC
           question = `Scrivi in cifre ${milioni} milioni e ${migliaia} mila.`;
           answer = (milioni * 1000000 + migliaia * 1000).toString();
           hints = ['Un milione vale 1.000.000 e un migliaio vale 1.000'];
+          template = {
+            key: 'grado5.numeri.numerazione_milione.componi_numero',
+            family: 'composizione_scomposizione',
+            params: { milioni, migliaia }
+          };
           break;
         }
       }
@@ -69,6 +79,11 @@ export function generateNumerazioneMilioneExercises(topicId, difficulty = DIFFIC
             `e ${b.toLocaleString('it-IT')}?`;
           answer = a > b ? '>' : '<';
           hints = ['Confronta cifra per cifra partendo da sinistra'];
+          template = {
+            key: 'grado5.numeri.numerazione_milione.confronto',
+            family: 'confronto',
+            params: { a, b }
+          };
           break;
         }
         case 'valore_cifra': {
@@ -78,6 +93,11 @@ export function generateNumerazioneMilioneExercises(topicId, difficulty = DIFFIC
           question = `Qual è il valore della cifra delle decine di milioni nel numero ${num}?`;
           answer = (cifra * 10000000).toString();
           hints = ['Ogni decina di milioni vale 10.000.000'];
+          template = {
+            key: 'grado5.numeri.numerazione_milione.valore_cifra',
+            family: 'composizione_scomposizione',
+            params: { num }
+          };
           break;
         }
       }
@@ -91,6 +111,11 @@ export function generateNumerazioneMilioneExercises(topicId, difficulty = DIFFIC
           question = `Quanti milioni ci sono in ${miliardi} miliardi e ${milioni} milioni?`;
           answer = (miliardi * 1000 + milioni).toString() + ' milioni';
           hints = ['1 miliardo = 1000 milioni, poi aggiungi i milioni in più'];
+          template = {
+            key: 'grado5.numeri.numerazione_milione.milioni_in_miliardi',
+            family: 'conversione',
+            params: { miliardi, milioni }
+          };
           break;
         }
         case 'completamento_miliardo': {
@@ -98,6 +123,11 @@ export function generateNumerazioneMilioneExercises(topicId, difficulty = DIFFIC
           question = `Quanti milioni mancano a ${milioni} milioni per arrivare a un miliardo?`;
           answer = `${1000 - milioni} milioni`;
           hints = ['Un miliardo equivale a 1000 milioni'];
+          template = {
+            key: 'grado5.numeri.numerazione_milione.completamento_miliardo',
+            family: 'dato_mancante',
+            params: { milioni }
+          };
           break;
         }
       }
@@ -108,7 +138,8 @@ export function generateNumerazioneMilioneExercises(topicId, difficulty = DIFFIC
       answer,
       difficulty,
       hints,
-      generator: 'generateNumerazioneMilioneExercises'
+      generator: 'generateNumerazioneMilioneExercises',
+      template
     }));
   }
 
@@ -123,7 +154,7 @@ export function generateNumeriRelativiExercises(topicId, difficulty = DIFFICULTY
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['temperatura_maggiore', 'temperatura_opposta']);
@@ -136,6 +167,11 @@ export function generateNumeriRelativiExercises(topicId, difficulty = DIFFICULTY
             'Qual è la temperatura più alta?';
           answer = Math.max(temp1, temp2).toString() + '°C';
           hints = ['Sulla retta numerica, i numeri più a destra sono maggiori (anche tra i negativi)'];
+          template = {
+            key: 'grado5.numeri.numeri_relativi.temperatura_maggiore',
+            family: 'confronto',
+            params: { temp1, temp2 }
+          };
           break;
         }
         case 'temperatura_opposta': {
@@ -143,6 +179,11 @@ export function generateNumeriRelativiExercises(topicId, difficulty = DIFFICULTY
           question = `Qual è la temperatura opposta a ${temperatura}°C rispetto a 0°C?`;
           answer = `${-temperatura}°C`;
           hints = ['La temperatura opposta ha la stessa distanza da zero e segno diverso'];
+          template = {
+            key: 'grado5.numeri.numeri_relativi.temperatura_opposta',
+            family: 'calcolo_diretto',
+            params: { temperatura }
+          };
           break;
         }
       }
@@ -158,6 +199,11 @@ export function generateNumeriRelativiExercises(topicId, difficulty = DIFFICULTY
             'quale delle due è più vicina al livello del mare (0)?';
           answer = Math.abs(alt1) < Math.abs(alt2) ? `${alt1} m` : `${alt2} m`;
           hints = ['Confronta la distanza dal valore 0, ignorando il segno'];
+          template = {
+            key: 'grado5.numeri.numeri_relativi.altitudine_vicina',
+            family: 'confronto',
+            params: { alt1, alt2 }
+          };
           break;
         }
         case 'variazione_temperatura': {
@@ -166,6 +212,11 @@ export function generateNumeriRelativiExercises(topicId, difficulty = DIFFICULTY
           question = `La temperatura è ${iniziale}°C e sale di ${aumento}°C. Qual è la nuova temperatura?`;
           answer = `${iniziale + aumento}°C`;
           hints = ['Sulla retta numerica spostati verso destra'];
+          template = {
+            key: 'grado5.numeri.numeri_relativi.variazione_temperatura',
+            family: 'calcolo_diretto',
+            params: { iniziale, aumento }
+          };
           break;
         }
       }
@@ -181,6 +232,11 @@ export function generateNumeriRelativiExercises(topicId, difficulty = DIFFICULTY
           hints = [
             'Se i segni sono uguali sommi i valori assoluti, se diversi sottrai il minore dal maggiore'
           ];
+          template = {
+            key: 'grado5.numeri.numeri_relativi.somma_relativi',
+            family: 'calcolo_diretto',
+            params: { a, b }
+          };
           break;
         }
         case 'discesa_piani': {
@@ -190,6 +246,11 @@ export function generateNumeriRelativiExercises(topicId, difficulty = DIFFICULTY
             'A quale piano arriva?';
           answer = (piano - discesa).toString();
           hints = ['Sottrai i piani percorsi dal piano di partenza'];
+          template = {
+            key: 'grado5.numeri.numeri_relativi.discesa_piani',
+            family: 'problema_contesto',
+            params: { piano, discesa }
+          };
           break;
         }
       }
@@ -201,7 +262,8 @@ export function generateNumeriRelativiExercises(topicId, difficulty = DIFFICULTY
       difficulty,
       hints,
       type: 'calcolo',
-      generator: 'generateNumeriRelativiExercises'
+      generator: 'generateNumeriRelativiExercises',
+      template
     }));
   }
 
@@ -216,7 +278,7 @@ export function generateDivisibilitaExercises(topicId, difficulty = DIFFICULTY.L
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['primo_composto', 'multiplo_successivo']);
@@ -226,6 +288,11 @@ export function generateDivisibilitaExercises(topicId, difficulty = DIFFICULTY.L
           question = `Il numero ${num} è primo o composto?`;
           answer = isPrime(num) ? 'primo' : 'composto';
           hints = ['Un numero primo ha solo 1 e se stesso come divisori'];
+          template = {
+            key: 'grado5.numeri.divisibilita.primo_composto',
+            family: 'classificazione',
+            params: { num }
+          };
           break;
         }
         case 'multiplo_successivo': {
@@ -234,6 +301,11 @@ export function generateDivisibilitaExercises(topicId, difficulty = DIFFICULTY.L
           question = `Qual è il multiplo di ${base} subito successivo a ${base * fattore}?`;
           answer = (base * (fattore + 1)).toString();
           hints = ['Aggiungi il numero di cui cerchi il multiplo'];
+          template = {
+            key: 'grado5.numeri.divisibilita.multiplo_successivo',
+            family: 'calcolo_diretto',
+            params: { base, multiplo: base * fattore }
+          };
           break;
         }
       }
@@ -248,6 +320,11 @@ export function generateDivisibilitaExercises(topicId, difficulty = DIFFICULTY.L
           question = `Elenca tutti i divisori di ${num}`;
           answer = divisori.join(', ');
           hints = ['Prova a dividere il numero per 1, 2, 3, ... fino al numero stesso'];
+          template = {
+            key: 'grado5.numeri.divisibilita.elenco_divisori',
+            family: 'calcolo_diretto',
+            params: { num }
+          };
           break;
         }
         case 'divisore_mancante': {
@@ -256,6 +333,11 @@ export function generateDivisibilitaExercises(topicId, difficulty = DIFFICULTY.L
           question = `Completa la divisione esatta: ${a * b} : ___ = ${a}.`;
           answer = b.toString();
           hints = ['Dividi il numero iniziale per il risultato'];
+          template = {
+            key: 'grado5.numeri.divisibilita.divisore_mancante',
+            family: 'dato_mancante',
+            params: { dividendo: a * b, a }
+          };
           break;
         }
       }
@@ -276,6 +358,11 @@ export function generateDivisibilitaExercises(topicId, difficulty = DIFFICULTY.L
           question = `Scomponi ${num} in fattori primi`;
           answer = fattori.join(' x ');
           hints = ['Dividi ripetutamente per i numeri primi più piccoli (2, 3, 5, 7, ...)'];
+          template = {
+            key: 'grado5.numeri.divisibilita.fattori_primi',
+            family: 'composizione_scomposizione',
+            params: { num }
+          };
           break;
         }
         case 'minimo_multiplo_comune': {
@@ -286,6 +373,11 @@ export function generateDivisibilitaExercises(topicId, difficulty = DIFFICULTY.L
           question = `Qual è il più piccolo multiplo comune diverso da zero di ${a} e ${b}?`;
           answer = multiplo.toString();
           hints = ['Scrivi i multipli dei due numeri e cerca il primo in comune diverso da zero'];
+          template = {
+            key: 'grado5.numeri.divisibilita.minimo_multiplo_comune',
+            family: 'calcolo_diretto',
+            params: { a, b }
+          };
           break;
         }
       }
@@ -296,7 +388,8 @@ export function generateDivisibilitaExercises(topicId, difficulty = DIFFICULTY.L
       answer,
       difficulty,
       hints,
-      generator: 'generateDivisibilitaExercises'
+      generator: 'generateDivisibilitaExercises',
+      template
     }));
   }
 
@@ -311,7 +404,7 @@ export function generateCriteriDivisibilitaExercises(topicId, difficulty = DIFFI
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['verifica_2_5_10', 'cifra_finale']);
@@ -326,6 +419,11 @@ export function generateCriteriDivisibilitaExercises(topicId, difficulty = DIFFI
             divisore === 5 ? 'Divisibile per 5 se termina per 0 o 5' :
             'Divisibile per 10 se termina per 0'
           ];
+          template = {
+            key: 'grado5.numeri.criteri_divisibilita.verifica_2_5_10',
+            family: 'classificazione',
+            params: { num, divisore }
+          };
           break;
         }
         case 'cifra_finale': {
@@ -333,6 +431,11 @@ export function generateCriteriDivisibilitaExercises(topicId, difficulty = DIFFI
           question = `Quale cifra devi aggiungere a destra di ${prefisso} per ottenere un multiplo di 10?`;
           answer = '0';
           hints = ['I multipli di 10 terminano con zero'];
+          template = {
+            key: 'grado5.numeri.criteri_divisibilita.cifra_finale',
+            family: 'dato_mancante',
+            params: { prefisso }
+          };
           break;
         }
       }
@@ -346,6 +449,11 @@ export function generateCriteriDivisibilitaExercises(topicId, difficulty = DIFFI
           const sommaCifre = num.toString().split('').reduce((sum, c) => sum + parseInt(c), 0);
           answer = sommaCifre % 3 === 0 ? 'sì' : 'no';
           hints = [`La somma delle cifre è ${sommaCifre}: è divisibile per 3 se anche la somma lo è`];
+          template = {
+            key: 'grado5.numeri.criteri_divisibilita.verifica_3',
+            family: 'classificazione',
+            params: { num }
+          };
           break;
         }
         case 'prossimo_multiplo_3': {
@@ -354,6 +462,11 @@ export function generateCriteriDivisibilitaExercises(topicId, difficulty = DIFFI
           question = `Qual è il più piccolo numero maggiore di ${num} divisibile per 3?`;
           answer = prossimo.toString();
           hints = ['I multipli consecutivi di 3 distano tre unità'];
+          template = {
+            key: 'grado5.numeri.criteri_divisibilita.prossimo_multiplo_3',
+            family: 'calcolo_diretto',
+            params: { num }
+          };
           break;
         }
       }
@@ -367,6 +480,11 @@ export function generateCriteriDivisibilitaExercises(topicId, difficulty = DIFFI
           const sommaCifre = num.toString().split('').reduce((sum, c) => sum + parseInt(c), 0);
           answer = sommaCifre % 9 === 0 ? 'sì' : 'no';
           hints = [`La somma delle cifre è ${sommaCifre}: è divisibile per 9 se anche la somma lo è`];
+          template = {
+            key: 'grado5.numeri.criteri_divisibilita.verifica_9',
+            family: 'classificazione',
+            params: { num }
+          };
           break;
         }
         case 'cifra_mancante_9': {
@@ -375,6 +493,11 @@ export function generateCriteriDivisibilitaExercises(topicId, difficulty = DIFFI
           question = `Quale cifra va al posto di □ in ${a}${b}□ per ottenere un numero divisibile per 9?`;
           answer = (9 - a - b).toString();
           hints = ['La somma delle tre cifre deve essere un multiplo di 9'];
+          template = {
+            key: 'grado5.numeri.criteri_divisibilita.cifra_mancante_9',
+            family: 'dato_mancante',
+            params: { a, b }
+          };
           break;
         }
       }
@@ -385,7 +508,8 @@ export function generateCriteriDivisibilitaExercises(topicId, difficulty = DIFFI
       answer,
       difficulty,
       hints,
-      generator: 'generateCriteriDivisibilitaExercises'
+      generator: 'generateCriteriDivisibilitaExercises',
+      template
     }));
   }
 
@@ -400,7 +524,7 @@ export function generatePotenzeExercises(topicId, difficulty = DIFFICULTY.LOW, c
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['quadrato', 'base_del_quadrato']);
@@ -411,6 +535,11 @@ export function generatePotenzeExercises(topicId, difficulty = DIFFICULTY.LOW, c
           question = `Calcola: ${base}^${esp} = ___`;
           answer = Math.pow(base, esp).toString();
           hints = [`${base}^2 = ${base} x ${base}`];
+          template = {
+            key: 'grado5.numeri.potenze.quadrato',
+            family: 'calcolo_diretto',
+            params: { base, esp }
+          };
           break;
         }
         case 'base_del_quadrato': {
@@ -418,6 +547,11 @@ export function generatePotenzeExercises(topicId, difficulty = DIFFICULTY.LOW, c
           question = `Quale numero naturale elevato alla seconda dà ${base * base}?`;
           answer = base.toString();
           hints = ['Cerca il numero che moltiplicato per se stesso dà il risultato'];
+          template = {
+            key: 'grado5.numeri.potenze.base_del_quadrato',
+            family: 'dato_mancante',
+            params: { quadrato: base * base }
+          };
           break;
         }
       }
@@ -430,6 +564,11 @@ export function generatePotenzeExercises(topicId, difficulty = DIFFICULTY.LOW, c
           question = `Calcola: 10^${esp} = ___`;
           answer = Math.pow(10, esp).toString();
           hints = [`10 elevato a ${esp} è un 1 seguito da ${esp} zeri`];
+          template = {
+            key: 'grado5.numeri.potenze.potenza_di_dieci',
+            family: 'calcolo_diretto',
+            params: { esp }
+          };
           break;
         }
         case 'esponente_di_dieci': {
@@ -437,6 +576,11 @@ export function generatePotenzeExercises(topicId, difficulty = DIFFICULTY.LOW, c
           question = `Completa con l'esponente: 10^___ = ${10 ** esp}.`;
           answer = esp.toString();
           hints = ['Conta gli zeri dopo la cifra 1'];
+          template = {
+            key: 'grado5.numeri.potenze.esponente_di_dieci',
+            family: 'dato_mancante',
+            params: { potenza: 10 ** esp }
+          };
           break;
         }
       }
@@ -450,6 +594,11 @@ export function generatePotenzeExercises(topicId, difficulty = DIFFICULTY.LOW, c
           question = `Calcola: ${base}^${esp} = ___`;
           answer = Math.pow(base, esp).toString();
           hints = [`${base}^3 = ${base} x ${base} x ${base}`];
+          template = {
+            key: 'grado5.numeri.potenze.cubo',
+            family: 'calcolo_diretto',
+            params: { base, esp }
+          };
           break;
         }
         case 'volume_cubo': {
@@ -457,6 +606,11 @@ export function generatePotenzeExercises(topicId, difficulty = DIFFICULTY.LOW, c
           question = `Un cubo ha lo spigolo di ${lato} cm. Qual è il suo volume in cm³?`;
           answer = `${lato ** 3} cm³`;
           hints = ['Moltiplica la lunghezza dello spigolo per se stessa tre volte'];
+          template = {
+            key: 'grado5.numeri.potenze.volume_cubo',
+            family: 'problema_contesto',
+            params: { lato }
+          };
           break;
         }
       }
@@ -468,7 +622,8 @@ export function generatePotenzeExercises(topicId, difficulty = DIFFICULTY.LOW, c
       difficulty,
       hints,
       type: 'calcolo',
-      generator: 'generatePotenzeExercises'
+      generator: 'generatePotenzeExercises',
+      template
     }));
   }
 
@@ -483,7 +638,7 @@ export function generatePercentualiAvanzateExercises(topicId, difficulty = DIFFI
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['calcolo_percentuale', 'percentuale_da_cento']);
@@ -494,6 +649,11 @@ export function generatePercentualiAvanzateExercises(topicId, difficulty = DIFFI
           question = `Calcola il ${perc}% di ${num}`;
           answer = ((num * perc) / 100).toString();
           hints = [`Moltiplica ${num} per ${perc} e dividi per 100`];
+          template = {
+            key: 'grado5.numeri.percentuali_avanzate.calcolo_percentuale',
+            family: 'calcolo_diretto',
+            params: { perc, num }
+          };
           break;
         }
         case 'percentuale_da_cento': {
@@ -502,6 +662,11 @@ export function generatePercentualiAvanzateExercises(topicId, difficulty = DIFFI
             'Quale percentuale rappresentano?';
           answer = `${quantita}%`;
           hints = ['La percentuale indica quante parti ci sono su 100'];
+          template = {
+            key: 'grado5.numeri.percentuali_avanzate.percentuale_da_cento',
+            family: 'conversione',
+            params: { quantita }
+          };
           break;
         }
       }
@@ -516,6 +681,11 @@ export function generatePercentualiAvanzateExercises(topicId, difficulty = DIFFI
           question = `Un oggetto costa ${prezzo} euro con uno sconto del ${perc}%. Quanto si risparmia?`;
           answer = sconto.toString() + ' euro';
           hints = [`Calcola il ${perc}% di ${prezzo}`];
+          template = {
+            key: 'grado5.numeri.percentuali_avanzate.risparmio',
+            family: 'problema_contesto',
+            params: { perc, prezzo }
+          };
           break;
         }
         case 'prezzo_scontato': {
@@ -526,6 +696,11 @@ export function generatePercentualiAvanzateExercises(topicId, difficulty = DIFFI
             'Quanto costa dopo lo sconto?';
           answer = `${finale} euro`;
           hints = ['Calcola lo sconto e sottrailo dal prezzo iniziale'];
+          template = {
+            key: 'grado5.numeri.percentuali_avanzate.prezzo_scontato',
+            family: 'problema_contesto',
+            params: { perc, prezzo }
+          };
           break;
         }
       }
@@ -541,6 +716,11 @@ export function generatePercentualiAvanzateExercises(topicId, difficulty = DIFFI
             'Qual era il prezzo originale?';
           answer = `${prezzoOriginale} euro`;
           hints = [`Il prezzo finale è il (100-${perc})% del prezzo originale`];
+          template = {
+            key: 'grado5.numeri.percentuali_avanzate.prezzo_originale',
+            family: 'dato_mancante',
+            params: { perc, prezzoFinale }
+          };
           break;
         }
         case 'percentuale_sconto': {
@@ -551,6 +731,11 @@ export function generatePercentualiAvanzateExercises(topicId, difficulty = DIFFI
             'Qual è lo sconto in percentuale?';
           answer = `${perc}%`;
           hints = ['Dividi lo sconto per il prezzo iniziale e moltiplica per 100'];
+          template = {
+            key: 'grado5.numeri.percentuali_avanzate.percentuale_sconto',
+            family: 'dato_mancante',
+            params: { prezzo, sconto }
+          };
           break;
         }
       }
@@ -561,7 +746,8 @@ export function generatePercentualiAvanzateExercises(topicId, difficulty = DIFFI
       answer,
       difficulty,
       hints,
-      generator: 'generatePercentualiAvanzateExercises'
+      generator: 'generatePercentualiAvanzateExercises',
+      template
     }));
   }
 

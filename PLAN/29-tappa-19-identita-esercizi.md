@@ -15,12 +15,13 @@ La tappa è divisa in parti (2026-12-27): la prima prepara gli strumenti, le alt
 - [x] Le 41 copie di `makeExercise` (Gradi 3-13) e i 33 esercizi scritti a mano dei Gradi 1-2 usano `createExerciseFactory`; tempo e punti si possono indicare anche nella singola chiamata (19 test)
 - [x] Fotografia prima e dopo identica (salvo la frase della soluzione, ora sempre con "è")
 
-**19.2 — Grado 5 (pilota)**
-- [ ] `templateKey` in ogni variante (nome stabile della variante scelta da `randomChoice` + `switch`, es. `grado5.numeri.potenze.quadrato`), unico in tutto il progetto
-- [ ] `templateVersion` per variante: si alza quando cambia la matematica della variante, non per un ritocco del testo
-- [ ] `family` (famiglia di ragionamento) per variante: prima classificazione di Claude, poi rivista dall'utente; elenco delle famiglie in un solo file
-- [ ] `params` canonici per variante (i numeri e le scelte che definiscono l'istanza; per le scelte multiple l'insieme delle opzioni, non il loro ordine)
-- [ ] Test: nessun `templateKey` ripetuto, ogni `family` nell'elenco, impronte stabili
+**19.2 — Grado 5 (pilota)** (fatta il 2026-12-27, manca solo la revisione delle famiglie)
+- [x] `templateKey` in ogni variante (nome stabile della variante scelta da `randomChoice` + `switch`, es. `grado5.numeri.potenze.quadrato`), unico in tutto il progetto: 108 varianti
+- [x] `templateVersion` per variante: si alza quando cambia la matematica della variante, non per un ritocco del testo (per ora tutte 1, il valore predefinito)
+- [x] `family` (famiglia di ragionamento) per variante: prima classificazione di Claude; elenco delle famiglie in `server/src/exercises/families.js` (11 famiglie)
+- [ ] Revisione delle famiglie da parte dell'utente
+- [x] `params` canonici per variante (i numeri e le scelte che definiscono l'istanza; per le scelte multiple l'insieme delle opzioni, non il loro ordine)
+- [x] Test: nessun `templateKey` ripetuto, ogni `family` nell'elenco, impronte stabili (`identita.test.js` e `node scripts/controlla-identita.js 5`)
 
 **19.3 e successive — gli altri gradi**, a lotti, insieme alla ripresa della [Tappa 04](13-tappa-04-varieta-gradi-5-13.md)
 - [ ] Regola per i generatori futuri: ogni variante nuova nasce con `templateKey`, `family`, `templateVersion` e `params`
@@ -41,15 +42,26 @@ La tappa è divisa in parti (2026-12-27): la prima prepara gli strumenti, le alt
 - Gradi 6 e 8: `shuffleArray` al posto di `Math.random` (3 file).
 - Verifiche: fotografia identica (5.880 differenze, tutte nella frase della soluzione dei Gradi 6-13, "e:" → "è:"); nessun `Math.random` nei generatori; server 390 test verdi, frontend 45 verdi, lint pulito, build ok.
 
+**19.2 (2026-12-27):** fatta, in attesa della revisione delle famiglie.
+- `server/src/exercises/families.js` (nuovo): 11 famiglie di ragionamento.
+- `server/src/exercises/identityCheck.js` e `server/scripts/controlla-identita.js` (nuovi): controllano chiavi, famiglie e params generando 10.800 esercizi del Grado 5. Regola forte: stessa impronta → stessa risposta (se no manca un parametro); stessa domanda → stessa impronta (se no c'è un parametro che non si vede). Provato togliendo apposta un parametro: il controllo lo trova.
+- `server/src/exercises/generators/__tests__/identita.test.js` (nuovo): lo stesso controllo dentro `pnpm test`.
+- I 4 file del Grado 5: 108 varianti con `template`. Il primo generatore lo ha fatto Claude come esempio; gli altri 102 Codex, un file per giro, quattro giri tutti buoni al primo tentativo. Chiavi e famiglie scelte da Claude (tabella nel prompt), params da Codex, controllati da Claude a campione.
+- Verifiche: controllo dell'identità senza problemi (108 varianti); fotografia identica; server 393 test verdi; lint pulito.
+
 ## Decisioni prese
 - Tre identificatori distinti (decisione dell'utente, 2026-12-17): `templateKey` (modello didattico), `instanceFingerprint` (istanza matematica, da parametri canonici), `contentHash` (versione del testo). Una correzione grammaticale non cambia l'identità ([ADR 0013](../ADR/0013-identita-degli-esercizi-a-tre-livelli.md)).
 - Duplicato = stessa istanza matematica normalizzata; nessuna equivalenza algebrica (es. `12 + 8` e `8 + 12` restano diversi) nella prima versione.
 - Famiglie: prima bozza di Claude, revisione dell'utente.
 - L'impronta non diventa l'id dell'esercizio (2026-12-27): nella scheda l'id resta un UUID casuale, perché due esercizi uguali nella stessa scheda devono avere risposte separate; l'identità sta in `metadata`, solo nel server ([ADR 0022](../ADR/0022-impronta-separata-dall-id-della-scheda.md)).
+- Famiglia = tipo di ragionamento (calcolo diretto, dato mancante, conversione, ...), non argomento: l'argomento c'è già nel `topicId`. Così si può vedere se uno studente fa solo calcoli diretti e mai problemi inversi.
+- `templateKey` = `grado<N>.<nucleo>.<generatore>.<variante>`, senza la difficoltà: nel Grado 5 ogni variante appartiene a un solo livello (lo controlla il test).
+- `params` = i valori che lo studente vede, già calcolati (non le estrazioni casuali intermedie); fuori nomi di persone e parole di contesto; `{}` per le domande sempre uguali.
 - La frase della soluzione diventa sempre "La risposta corretta è" (in 29 copie era senza accento): non si vede nella scheda, cambia solo il testo salvato.
 
 ## Problemi aperti
-- Dichiarare i `params` di ogni variante è il lavoro più lungo (centinaia di varianti): si fa a lotti per grado.
+- Dichiarare i `params` di ogni variante è il lavoro più lungo (centinaia di varianti): si fa a lotti per grado. Grado 5 fatto; i Gradi 6-13 non usano `case` con nome (una sola forma per livello, a volte rami interni): serve una regola per i nomi delle loro varianti.
+- `percentuale_da_decimale` (Grado 5, dati) ha un parametro calcolato in virgola mobile (`percentuale / 100`): stabile, ma se un giorno si confrontano impronte tra versioni diverse del codice conviene usare l'intero.
 - Le opzioni delle scelte multiple sono mescolate: nei `params` va l'insieme delle opzioni, non il loro ordine.
 - Il vecchio id dei generatori (`exercise_<argomento>_<n>_<ora>`) non serve più (il server lo sostituisce con un UUID): da togliere in una pulizia futura.
 - La fotografia non confronta `metadata`: i nomi dei generatori dei Gradi 1-2 sono stati controllati a parte, sul diff.
