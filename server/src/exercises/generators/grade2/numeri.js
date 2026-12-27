@@ -35,7 +35,7 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const num = randomInt(10, 50);
@@ -49,21 +49,41 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
           question = `Scomponi il numero ${num} in decine e unità`;
           answer = `${tens} decine e ${units} unità`;
           hints = [`${tens} decine = ${tens * 10}, ${units} unità = ${units}`, `Conta quante decine complete ci sono in ${num}`];
+          template = {
+            key: 'grado2.numeri.sistema_decimale.scomponi',
+            family: 'composizione_scomposizione',
+            params: { num }
+          };
           break;
         case 'componi':
           question = `Componi il numero con ${tens} decine e ${units} unità`;
           answer = num.toString();
           hints = [`${tens} decine = ${tens * 10}`, `Aggiungi ${units} unità a ${tens * 10}`];
+          template = {
+            key: 'grado2.numeri.sistema_decimale.componi',
+            family: 'composizione_scomposizione',
+            params: { tens, units }
+          };
           break;
         case 'identifica_decine':
           question = `Quante decine ci sono nel numero ${num}?`;
           answer = tens.toString();
           hints = [`Conta di 10 in 10 fino a ${num}`];
+          template = {
+            key: 'grado2.numeri.sistema_decimale.identifica_decine',
+            family: 'composizione_scomposizione',
+            params: { num }
+          };
           break;
         case 'identifica_unita':
           question = `Quante unità ci sono nel numero ${num}?`;
           answer = units.toString();
           hints = [`Le unità sono la cifra delle unità in ${num}`];
+          template = {
+            key: 'grado2.numeri.sistema_decimale.identifica_unita',
+            family: 'composizione_scomposizione',
+            params: { num }
+          };
           break;
       }
 
@@ -80,6 +100,11 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
           question = `Quale numero ha più decine: ${num1} o ${num2}?`;
           answer = tens1 > tens2 ? num1.toString() : tens1 < tens2 ? num2.toString() : 'Sono uguali';
           hints = [`${num1} ha ${tens1} decine, ${num2} ha ${tens2} decine`];
+          template = {
+            key: 'grado2.numeri.sistema_decimale.confronta_valore',
+            family: 'confronto',
+            params: { num1, num2 }
+          };
           break;
         }
         case 'completa_scomposizione': {
@@ -92,6 +117,11 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
           question = `Il numero ${num} ha ${shownValue} ${missing}. Completa: ___ ${missing === 'decine' ? 'unità' : 'decine'}`;
           answer = (missing === 'decine' ? units : tens).toString();
           hints = [`${num} = ${tens} decine + ${units} unità`];
+          template = {
+            key: 'grado2.numeri.sistema_decimale.completa_scomposizione',
+            family: 'composizione_scomposizione',
+            params: { num, missing }
+          };
           break;
         }
         case 'num_dalla_parola': {
@@ -100,6 +130,11 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
           question = `Scrivi il numero: ${tensW} decine e ${unitsW} ${unitsW === 1 ? 'unità' : 'unità'}`;
           answer = (tensW * 10 + unitsW).toString();
           hints = [`${tensW} decine = ${tensW * 10}`, `Aggiungi ${unitsW}`];
+          template = {
+            key: 'grado2.numeri.sistema_decimale.num_dalla_parola',
+            family: 'composizione_scomposizione',
+            params: { tensW, unitsW }
+          };
           break;
         }
       }
@@ -118,6 +153,11 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
           question = `Qual è il valore della cifra delle ${digitPos} nel numero ${num}?`;
           answer = digitValue.toString();
           hints = [`Nel numero ${num}, la cifra delle decine è ${tens} e vale ${tens * 10}, la cifra delle unità è ${units} e vale ${units}`];
+          template = {
+            key: 'grado2.numeri.sistema_decimale.valore_cifra',
+            family: 'composizione_scomposizione',
+            params: { num, digitPos }
+          };
           break;
         }
         case 'cambia_cifra': {
@@ -131,6 +171,11 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
           question = `Se nel numero ${baseNum} cambi la cifra delle ${changePos} con ${newDigit}, qual è il nuovo numero?`;
           answer = newNum.toString();
           hints = [`Numero originale: ${tens} decine + ${units} unità = ${baseNum}`, `Nuovo numero: ${changePos === 'decine' ? newDigit : tens} decine + ${changePos === 'unità' ? newDigit : units} unità`];
+          template = {
+            key: 'grado2.numeri.sistema_decimale.cambia_cifra',
+            family: 'composizione_scomposizione',
+            params: { baseNum, changePos, newDigit }
+          };
           break;
         }
         case 'confronto_posizionale': {
@@ -144,6 +189,11 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
           question = `Metti il simbolo corretto: ${num1} ? ${num2}`;
           answer = num1 > num2 ? '>' : num1 < num2 ? '<' : '=';
           hints = [`Confronta prima le decine: ${tens1} vs ${tens2}`, `Se le decine sono uguali, confronta le unità: ${units1} vs ${units2}`];
+          template = {
+            key: 'grado2.numeri.sistema_decimale.confronto_posizionale',
+            family: 'confronto',
+            params: { num1, num2 }
+          };
           break;
         }
       }
@@ -155,7 +205,8 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
       difficulty,
       hints,
       type: 'aperta',
-      generator: 'generateSistemaDecimaleExercises'
+      generator: 'generateSistemaDecimaleExercises',
+      template
     }));
   }
 
@@ -178,7 +229,7 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const exerciseType = randomChoice(['progressivo_1', 'regressivo_1', 'completa_sequenza']);
@@ -190,6 +241,11 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           question = `Conta in senso progressivo da ${startLow} fino a ${endLow}: ${startLow}, ___`;
           answer = Array.from({ length: endLow - startLow + 1 }, (_, j) => startLow + j).join(', ');
           hints = [`Inizia da ${startLow} e aggiungi 1 ogni volta`];
+          template = {
+            key: 'grado2.numeri.conteggio100.progressivo_1',
+            family: 'regolarita',
+            params: { startLow, endLow }
+          };
           break;
         }
         case 'regressivo_1': {
@@ -198,6 +254,11 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           question = `Conta all'indietro da ${startHigh} fino a ${endHigh}: ${startHigh}, ___`;
           answer = Array.from({ length: startHigh - endHigh + 1 }, (_, j) => startHigh - j).join(', ');
           hints = [`Inizia da ${startHigh} e sottrai 1 ogni volta`];
+          template = {
+            key: 'grado2.numeri.conteggio100.regressivo_1',
+            family: 'regolarita',
+            params: { startHigh, endHigh }
+          };
           break;
         }
         case 'completa_sequenza': {
@@ -208,6 +269,11 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           question = `Completa la sequenza: ${sequence.join(', ')}`;
           answer = (startSeq + missingPos).toString();
           hints = [`Conta in ordine per trovare il numero mancante`];
+          template = {
+            key: 'grado2.numeri.conteggio100.completa_sequenza',
+            family: 'regolarita',
+            params: { sequence }
+          };
           break;
         }
       }
@@ -223,6 +289,11 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           question = `Conta di 2 in 2 da ${start2} fino a ${end2}: ${start2}, ___`;
           answer = Array.from({ length: count2 + 1 }, (_, j) => start2 + j * 2).join(', ');
           hints = [`Aggiungi 2 ogni volta: ${start2}, ${start2 + 2}, ${start2 + 4}, ...`];
+          template = {
+            key: 'grado2.numeri.conteggio100.passo_2',
+            family: 'regolarita',
+            params: { start2, end2 }
+          };
           break;
         }
         case 'passo_5': {
@@ -232,6 +303,11 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           question = `Conta di 5 in 5 da ${start5} fino a ${end5}: ${start5}, ___`;
           answer = Array.from({ length: count5 + 1 }, (_, j) => start5 + j * 5).join(', ');
           hints = [`Aggiungi 5 ogni volta`];
+          template = {
+            key: 'grado2.numeri.conteggio100.passo_5',
+            family: 'regolarita',
+            params: { start5, end5 }
+          };
           break;
         }
         case 'passo_10': {
@@ -241,6 +317,11 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           question = `Conta di 10 in 10 da ${start10} fino a ${end10}: ${start10}, ___`;
           answer = Array.from({ length: count10 + 1 }, (_, j) => start10 + j * 10).join(', ');
           hints = [`Aggiungi 10 ogni volta: ${start10}, ${start10 + 10}, ${start10 + 20}, ...`];
+          template = {
+            key: 'grado2.numeri.conteggio100.passo_10',
+            family: 'regolarita',
+            params: { start10, end10 }
+          };
           break;
         }
       }
@@ -256,6 +337,11 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           question = `Conta di ${step} in ${step} partendo da ${startMixed}: ${startMixed}, ___ (scrivi ${lengthMixed} numeri)`;
           answer = Array.from({ length: lengthMixed }, (_, j) => startMixed + j * step).join(', ');
           hints = [`Aggiungi ${step} ogni volta`];
+          template = {
+            key: 'grado2.numeri.conteggio100.misto_passi',
+            family: 'regolarita',
+            params: { step, startMixed, lengthMixed }
+          };
           break;
         }
         case 'sequenza_decrescente_passo': {
@@ -265,6 +351,11 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           question = `Conta all'indietro di ${stepDown} in ${stepDown} da ${startDown}: ${startDown}, ___ (scrivi ${lengthDown} numeri)`;
           answer = Array.from({ length: lengthDown }, (_, j) => startDown - j * stepDown).join(', ');
           hints = [`Sottrai ${stepDown} ogni volta`];
+          template = {
+            key: 'grado2.numeri.conteggio100.sequenza_decrescente_passo',
+            family: 'regolarita',
+            params: { stepDown, startDown, lengthDown }
+          };
           break;
         }
         case 'trova_numero_mancante': {
@@ -276,6 +367,11 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
           question = `Completa la sequenza: ${sequenceMissing.join(', ')}`;
           answer = (startMissing + missingIndex * stepMissing).toString();
           hints = [`La sequenza aumenta di ${stepMissing} ogni volta`];
+          template = {
+            key: 'grado2.numeri.conteggio100.trova_numero_mancante',
+            family: 'regolarita',
+            params: { sequenceMissing }
+          };
           break;
         }
       }
@@ -289,7 +385,8 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
       type: 'aperta',
       estimatedTime: 2,
       points: [1, 2, 3],
-      generator: 'generateConteggio100Exercises'
+      generator: 'generateConteggio100Exercises',
+      template
     }));
   }
 
@@ -312,7 +409,7 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const exerciseType = randomChoice(['2_cifre_1_cifra', '2_cifre_2_cifre_senza_cambio']);
@@ -325,6 +422,11 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           question = `Esegui l'addizione in colonna:<br/><pre>${num1}<br/>+ ${num2}<br/>----</pre>`;
           answer = sum1.toString();
           hints = [`Aggiungi le unità: ${num1 % 10} + ${num2} = ${num1 % 10 + num2}`, `Le decine rimangono ${Math.floor(num1 / 10)}`];
+          template = {
+            key: 'grado2.numeri.addizione_colonna.2_cifre_1_cifra',
+            family: 'calcolo_diretto',
+            params: { num1, num2 }
+          };
           break;
         }
         case '2_cifre_2_cifre_senza_cambio': {
@@ -337,6 +439,11 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           question = `Esegui l'addizione in colonna:<br/><pre>${a}<br/>+ ${b}<br/>----</pre>`;
           answer = sum2.toString();
           hints = [`Aggiungi le unità: ${unitsA} + ${unitsB} = ${unitsA + unitsB}`, `Aggiungi le decine: ${Math.floor(a / 10)} + ${Math.floor(b / 10)} = ${Math.floor(a / 10) + Math.floor(b / 10)}`];
+          template = {
+            key: 'grado2.numeri.addizione_colonna.2_cifre_2_cifre_senza_cambio',
+            family: 'calcolo_diretto',
+            params: { a, b }
+          };
           break;
         }
       }
@@ -355,6 +462,11 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           question = `Esegui l'addizione in colonna con il cambio:<br/><pre>${num1c}<br/>+ ${num2c}<br/>----</pre>`;
           answer = sumc.toString();
           hints = [`Unità: ${units1} + ${units2} = ${units1 + units2} (scrivi ${units1 + units2 - 10} e riporta 1)`, `Decine: ${Math.floor(num1c / 10)} + ${Math.floor(num2c / 10)} + 1 = ${Math.floor(num1c / 10) + Math.floor(num2c / 10) + 1}`];
+          template = {
+            key: 'grado2.numeri.addizione_colonna.con_cambio_unita',
+            family: 'calcolo_diretto',
+            params: { num1c, num2c }
+          };
           break;
         }
         case '2_addendi_con_cambio': {
@@ -366,6 +478,11 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           question = `Esegui l'addizione in colonna:<br/><pre>${a2}<br/>+ ${b2}<br/>+ ${c2}<br/>----</pre>`;
           answer = sum2c.toString();
           hints = [`Somma prima due numeri, poi aggiungi il terzo`, `Ricordati del riporto tra le unità e le decine`];
+          template = {
+            key: 'grado2.numeri.addizione_colonna.2_addendi_con_cambio',
+            family: 'calcolo_diretto',
+            params: { a2, b2, c2 }
+          };
           break;
         }
       }
@@ -386,6 +503,11 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           question = `Esegui l'addizione in colonna con riporto multiplo:<br/><pre>${num1m}<br/>+ ${num2m}<br/>----</pre>`;
           answer = sumMulti.toString();
           hints = [`Unità: ${units1m} + ${units2m} = ${units1m + units2m} (riporta 1)`, `Decine: ${tens1} + ${tens2} + 1 = ${tens1 + tens2 + 1}`];
+          template = {
+            key: 'grado2.numeri.addizione_colonna.multiplo_cambio',
+            family: 'calcolo_diretto',
+            params: { num1m, num2m }
+          };
           break;
         }
         case '3_addendi_cambio': {
@@ -396,6 +518,11 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
           question = `Esegui l'addizione in colonna con tre addendi:<br/><pre>${a3}<br/>+ ${b3}<br/>+ ${c3}<br/>----</pre>`;
           answer = sum3.toString();
           hints = [`Somma passo dopo passo, ricordando i riporti`];
+          template = {
+            key: 'grado2.numeri.addizione_colonna.3_addendi_cambio',
+            family: 'calcolo_diretto',
+            params: { a3, b3, c3 }
+          };
           break;
         }
       }
@@ -408,7 +535,8 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
       hints,
       answerType: 'number',
       estimatedTime: 4,
-      generator: 'generateAddizioneColonnaExercises'
+      generator: 'generateAddizioneColonnaExercises',
+      template
     }));
   }
 
@@ -431,7 +559,7 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const exerciseType = randomChoice(['senza_prestito_2cifre', '1cifra_da_2cifre']);
@@ -447,6 +575,11 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           question = `Esegui la sottrazione in colonna:<br/><pre>${minuend}<br/>- ${subtrahend}<br/>----</pre>`;
           answer = diff.toString();
           hints = [`Sottrai le unità: ${minuend % 10} - ${subtrahend % 10} = ${minuend % 10 - subtrahend % 10}`, `Sottrai le decine: ${Math.floor(minuend / 10)} - ${Math.floor(subtrahend / 10)} = ${Math.floor(minuend / 10) - Math.floor(subtrahend / 10)}`];
+          template = {
+            key: 'grado2.numeri.sottrazione_colonna.senza_prestito_2cifre',
+            family: 'calcolo_diretto',
+            params: { minuend, subtrahend }
+          };
           break;
         }
         case '1cifra_da_2cifre': {
@@ -457,6 +590,11 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           question = `Esegui la sottrazione in colonna:<br/><pre>${num2c}<br/>-  ${num1c}<br/>----</pre>`;
           answer = diff1c.toString();
           hints = [`Sottrai le unità: ${num2c % 10} - ${num1c} = ${num2c % 10 - num1c}`, `Le decine rimangono ${Math.floor(num2c / 10)}`];
+          template = {
+            key: 'grado2.numeri.sottrazione_colonna.1cifra_da_2cifre',
+            family: 'calcolo_diretto',
+            params: { num2c, num1c }
+          };
           break;
         }
       }
@@ -475,6 +613,11 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           question = `Esegui la sottrazione in colonna con il prestito:<br/><pre>${minuendP}<br/>- ${subtrahendP}<br/>----</pre>`;
           answer = diffP.toString();
           hints = [`Non puoi sottrarre ${subtrahendP % 10} da ${minuendP % 10}, prendi 1 decina`, `Decine: ${Math.floor(minuendP / 10) - 1} - ${Math.floor(subtrahendP / 10)} = ${Math.floor(minuendP / 10) - 1 - Math.floor(subtrahendP / 10)}`];
+          template = {
+            key: 'grado2.numeri.sottrazione_colonna.con_prestito_unita',
+            family: 'calcolo_diretto',
+            params: { minuendP, subtrahendP }
+          };
           break;
         }
         case 'con_prestito_decine': {
@@ -487,6 +630,11 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           question = `Esegui la sottrazione in colonna con prestito delle decine:<br/><pre>${minuendD}<br/>- ${subtrahendD}<br/>----</pre>`;
           answer = diffD.toString();
           hints = [`Presta 1 decina alle unità, poi se necessario prendi in prestito dalle centinaia`];
+          template = {
+            key: 'grado2.numeri.sottrazione_colonna.con_prestito_decine',
+            family: 'calcolo_diretto',
+            params: { minuendD, subtrahendD }
+          };
           break;
         }
       }
@@ -505,6 +653,11 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           question = `Esegui la sottrazione in colonna con prestiti multipli:<br/><pre>${minuendM}<br/>- ${subtrahendM}<br/>----</pre>`;
           answer = diffM.toString();
           hints = [`Fai attenzione ai prestiti a catena tra unità, decine e centinaia`];
+          template = {
+            key: 'grado2.numeri.sottrazione_colonna.prestito_multiplo',
+            family: 'calcolo_diretto',
+            params: { minuendM, subtrahendM }
+          };
           break;
         }
         case '3_numeri_prestito': {
@@ -516,6 +669,11 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
           question = `Esegui la sottrazione in colonna:<br/><pre>${baseNum}<br/>- ${sub1}<br/>- ${sub2}<br/>----</pre>`;
           answer = result.toString();
           hints = [`Sottrai il primo numero, poi sottrai il secondo dal risultato`];
+          template = {
+            key: 'grado2.numeri.sottrazione_colonna.3_numeri_prestito',
+            family: 'calcolo_diretto',
+            params: { baseNum, sub1, sub2 }
+          };
           break;
         }
       }
@@ -528,7 +686,8 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
       hints,
       answerType: 'number',
       estimatedTime: 4,
-      generator: 'generateSottrazioneColonnaExercises'
+      generator: 'generateSottrazioneColonnaExercises',
+      template
     }));
   }
 
@@ -551,7 +710,7 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const exerciseType = randomChoice(['addizione_ripetuta', 'schieramento_semplice']);
@@ -564,6 +723,11 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           question = `Quanto fa ${num} + ${num} + ... (${times} volte)? Oppure: ${num} x ${times} = ___`;
           answer = result.toString();
           hints = [`${num} aggiunto ${times} volte: ${num} + ${num} = ${num * 2}, + ${num} = ${num * 3}, ...`];
+          template = {
+            key: 'grado2.numeri.moltiplicazione.addizione_ripetuta',
+            family: 'calcolo_diretto',
+            params: { num, times }
+          };
           break;
         }
         case 'schieramento_semplice': {
@@ -573,6 +737,11 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           question = `In un cartellone ci sono ${rows} righe con ${cols} stelle ciascuna. Quante stelle ci sono in totale?`;
           answer = total.toString();
           hints = [`Moltiplica il numero di righe per il numero di colonne: ${rows} x ${cols}`];
+          template = {
+            key: 'grado2.numeri.moltiplicazione.schieramento_semplice',
+            family: 'calcolo_diretto',
+            params: { rows, cols }
+          };
           break;
         }
       }
@@ -588,6 +757,11 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           question = `Calcola: ${factor1} x ${factor2} = ___`;
           answer = product.toString();
           hints = [`${factor1} x ${factor2} = ${factor1} + ${factor1} + ... (${factor2} volte)`];
+          template = {
+            key: 'grado2.numeri.moltiplicazione.tabelline_fino_5',
+            family: 'calcolo_diretto',
+            params: { factor1, factor2 }
+          };
           break;
         }
         case 'problema_schieramento': {
@@ -598,6 +772,11 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           question = `Ci sono ${groups} scatole, ognuna contiene ${itemsPerGroup} ${objects}. Quante ${objects} ci sono in tutto?`;
           answer = totalItems.toString();
           hints = [`Moltiplica il numero di scatole per gli oggetti in ogni scatola`];
+          template = {
+            key: 'grado2.numeri.moltiplicazione.problema_schieramento',
+            family: 'problema_contesto',
+            params: { groups, itemsPerGroup }
+          };
           break;
         }
       }
@@ -613,6 +792,11 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           question = `Calcola: ${f1} x ${f2} = ___`;
           answer = prod.toString();
           hints = [`Usa la tabellina del ${f1}: ${f1} x 1 = ${f1}, ${f1} x 2 = ${f1 * 2}, ...`];
+          template = {
+            key: 'grado2.numeri.moltiplicazione.tabelline_fino_10',
+            family: 'calcolo_diretto',
+            params: { f1, f2 }
+          };
           break;
         }
         case 'moltiplicazione_proprieta': {
@@ -622,6 +806,11 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
           question = `Se ${base} x ${multiplier} = ${prod2}, quanto fa ${multiplier} x ${base}?`;
           answer = prod2.toString();
           hints = [`La moltiplicazione è commutativa: a x b = b x a`];
+          template = {
+            key: 'grado2.numeri.moltiplicazione.moltiplicazione_proprieta',
+            family: 'calcolo_diretto',
+            params: { base, multiplier, prod2 }
+          };
           break;
         }
       }
@@ -633,7 +822,8 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
       difficulty,
       hints,
       answerType: 'number',
-      generator: 'generateMoltiplicazioneExercises'
+      generator: 'generateMoltiplicazioneExercises',
+      template
     }));
   }
 
@@ -656,7 +846,7 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints, options, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const exerciseType = randomChoice(['tabellina_diretta', 'sequenza_tabellina', 'tabellina_multipla']);
@@ -668,6 +858,11 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Quanto fa ${tableLow} x ${multiplierLow}?`;
           answer = (tableLow * multiplierLow).toString();
           hints = [`${tableLow} x ${multiplierLow} = ${tableLow} + ${tableLow} + ... (${multiplierLow} volte)`];
+          template = {
+            key: 'grado2.numeri.tabelline.tabellina_diretta',
+            family: 'calcolo_diretto',
+            params: { tableLow, multiplierLow }
+          };
           break;
         }
         case 'sequenza_tabellina': {
@@ -679,6 +874,11 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Completa la sequenza della tabellina del ${tableSeq}: ${sequenceSeq.join(', ')}`;
           answer = (tableSeq * (startSeq + missingPosSeq)).toString();
           hints = [`La tabellina del ${tableSeq} aumenta di ${tableSeq} ogni volta`];
+          template = {
+            key: 'grado2.numeri.tabelline.sequenza_tabellina',
+            family: 'regolarita',
+            params: { tableSeq, sequenceSeq }
+          };
           break;
         }
         case 'tabellina_multipla': {
@@ -699,6 +899,11 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
             correct: value === resultM
           })));
           hints = [`Calcola: ${tableM} + ${tableM} + ... (${multiplierM} volte)`];
+          template = {
+            key: 'grado2.numeri.tabelline.tabellina_multipla',
+            family: 'calcolo_diretto',
+            params: { tableM, multiplierM, opzioni: options.map((option) => String(option.label)).sort() }
+          };
           break;
         }
       }
@@ -713,6 +918,11 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Calcola: ${tableMid} x ${multiplierMid} = ___`;
           answer = (tableMid * multiplierMid).toString();
           hints = [`Usa la tabellina del ${tableMid}`];
+          template = {
+            key: 'grado2.numeri.tabelline.tabellina_completa',
+            family: 'calcolo_diretto',
+            params: { tableMid, multiplierMid }
+          };
           break;
         }
         case 'trova_moltiplicatore': {
@@ -721,6 +931,11 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Quale numero moltiplicato per ${baseT} da ${resultT}?`;
           answer = (resultT / baseT).toString();
           hints = [`Dividi ${resultT} per ${baseT}`];
+          template = {
+            key: 'grado2.numeri.tabelline.trova_moltiplicatore',
+            family: 'dato_mancante',
+            params: { baseT, resultT }
+          };
           break;
         }
         case 'confronto_tabelline': {
@@ -733,6 +948,11 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Quale prodotto è più grande: ${table1} x ${mult1} o ${table2} x ${mult2}?`;
           answer = result1 > result2 ? `${table1} x ${mult1}` : result1 < result2 ? `${table2} x ${mult2}` : 'Sono uguali';
           hints = [`Calcola entrambi i prodotti: ${table1} x ${mult1} = ${result1}, ${table2} x ${mult2} = ${result2}`];
+          template = {
+            key: 'grado2.numeri.tabelline.confronto_tabelline',
+            family: 'confronto',
+            params: { table1, mult1, table2, mult2 }
+          };
           break;
         }
       }
@@ -751,6 +971,11 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Calcola: ${factors[0]} x ${multipliers[0]} = ___ , ${factors[1]} x ${multipliers[1]} = ___ , ${factors[2]} x ${multipliers[2]} = ___`;
           answer = `${factors[0] * multipliers[0]}, ${factors[1] * multipliers[1]}, ${factors[2] * multipliers[2]}`;
           hints = [`Calcola ogni moltiplicazione separatamente`];
+          template = {
+            key: 'grado2.numeri.tabelline.tabelline_miste',
+            family: 'calcolo_diretto',
+            params: { factors, multipliers }
+          };
           break;
         }
         case 'problema_tabelline': {
@@ -760,6 +985,11 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `In ogni pacco ci sono ${tableP} matite. Se ci sono ${groupsP} pacchi, quante matite ci sono in totale?`;
           answer = totalP.toString();
           hints = [`Moltiplica ${tableP} x ${groupsP}`];
+          template = {
+            key: 'grado2.numeri.tabelline.problema_tabelline',
+            family: 'problema_contesto',
+            params: { tableP, groupsP }
+          };
           break;
         }
         case 'sequenza_inversa': {
@@ -772,6 +1002,11 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Completa la sequenza inversa della tabellina del ${tableInv}: ${sequenceInv.join(', ')}`;
           answer = (tableInv * (startInv - missingInv)).toString();
           hints = [`La sequenza diminuisce di ${tableInv} ogni volta`];
+          template = {
+            key: 'grado2.numeri.tabelline.sequenza_inversa',
+            family: 'regolarita',
+            params: { tableInv, sequenceInv }
+          };
           break;
         }
       }
@@ -784,7 +1019,8 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
       hints,
       answerType: 'number',
       options,
-      generator: 'generateTabellineExercises'
+      generator: 'generateTabellineExercises',
+      template
     });
 
     exercises.push(exercise);
@@ -809,7 +1045,7 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const exerciseType = randomChoice(['ripartizione_semplice', 'contenenza_semplice']);
@@ -823,6 +1059,11 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Se hai ${totalR} caramelle e le vuoi dividere equamente tra ${groupsR} amici, quante caramelle spetta a ciascun amico?`;
           answer = resultR.toString();
           hints = [`Dividi ${totalR} per ${groupsR}`];
+          template = {
+            key: 'grado2.numeri.divisione.ripartizione_semplice',
+            family: 'calcolo_diretto',
+            params: { totalR, groupsR }
+          };
           break;
         }
         case 'contenenza_semplice': {
@@ -833,6 +1074,11 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Quanti gruppi di ${groupSizeC} puoi formare con ${totalC} oggetti?`;
           answer = resultC.toString();
           hints = [`Dividi ${totalC} per ${groupSizeC}`];
+          template = {
+            key: 'grado2.numeri.divisione.contenenza_semplice',
+            family: 'calcolo_diretto',
+            params: { totalC, groupSizeC }
+          };
           break;
         }
       }
@@ -848,6 +1094,11 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Calcola: ${dividendD} : ${divisorD} = ___`;
           answer = quotientD.toString();
           hints = [`Pensa: ${divisorD} x ___ = ${dividendD}`];
+          template = {
+            key: 'grado2.numeri.divisione.divisione_diretta',
+            family: 'calcolo_diretto',
+            params: { dividendD, divisorD }
+          };
           break;
         }
         case 'problema_ripartizione': {
@@ -859,6 +1110,11 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Ci sono ${totalP} ${objectsP} da distribuire equamente in ${groupsP} scatole. Quanti ${objectsP} vanno in ogni scatola?`;
           answer = resultP.toString();
           hints = [`Dividi ${totalP} per ${groupsP}`];
+          template = {
+            key: 'grado2.numeri.divisione.problema_ripartizione',
+            family: 'problema_contesto',
+            params: { totalP, groupsP }
+          };
           break;
         }
         case 'divisione_inversa': {
@@ -868,6 +1124,11 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Se ${divisorI} x ${quotientI} = ${dividendI}, allora ${dividendI} : ${divisorI} = ___`;
           answer = quotientI.toString();
           hints = [`La divisione è l'operazione inversa della moltiplicazione`];
+          template = {
+            key: 'grado2.numeri.divisione.divisione_inversa',
+            family: 'calcolo_diretto',
+            params: { divisorI, quotientI, dividendI }
+          };
           break;
         }
       }
@@ -884,6 +1145,11 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Calcola: ${dividendResto} : ${divisorResto} = ___ con resto ___`;
           answer = `${quotientResto}, ${resto}`;
           hints = [`${divisorResto} x ${quotientResto} = ${divisorResto * quotientResto}, resto = ${dividendResto} - ${divisorResto * quotientResto} = ${resto}`];
+          template = {
+            key: 'grado2.numeri.divisione.divisione_con_resto',
+            family: 'calcolo_diretto',
+            params: { dividendResto, divisorResto }
+          };
           break;
         }
         case 'problema_contenenza': {
@@ -894,6 +1160,11 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Con ${totalObj} caramelle, quante bustine da ${perGroup} caramelle puoi preparare? Quante caramelle avanzano?`;
           answer = `${numGroups} bustine, ${remainderObj} caramelle`;
           hints = [`Dividi ${totalObj} per ${perGroup} per trovare le bustine, il resto sono le caramelle avanzate`];
+          template = {
+            key: 'grado2.numeri.divisione.problema_contenenza',
+            family: 'problema_contesto',
+            params: { totalObj, perGroup }
+          };
           break;
         }
         case 'divisione_proprieta': {
@@ -904,6 +1175,11 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Se ${dividendProp} : ${divisorProp} = ${quotientProp}, allora ${dividendProp} : ${quotientProp} = ___`;
           answer = divisorProp.toString();
           hints = [`Se a : b = c, allora a : c = b`];
+          template = {
+            key: 'grado2.numeri.divisione.divisione_proprieta',
+            family: 'calcolo_diretto',
+            params: { dividendProp, divisorProp, quotientProp }
+          };
           break;
         }
       }
@@ -915,7 +1191,8 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
       difficulty,
       hints,
       estimatedTime: 4,
-      generator: 'generateDivisioneExercises'
+      generator: 'generateDivisioneExercises',
+      template
     }));
   }
 

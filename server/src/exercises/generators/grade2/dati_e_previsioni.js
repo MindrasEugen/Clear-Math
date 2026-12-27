@@ -34,7 +34,7 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
   const coloriPreferiti = ['rosso', 'blu', 'verde', 'giallo'];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['frequenza_diretta', 'non_frequenza']);
@@ -46,6 +46,11 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
           question = `In un'indagine di classe, ${freq} bambini hanno indicato "${cat}" come animale preferito. Qual è la frequenza di questa risposta?`;
           answer = freq.toString();
           hints = ['La frequenza è il numero di volte che una risposta è stata data'];
+          template = {
+            key: 'grado2.dati.tabelle_frequenza.frequenza_diretta',
+            family: 'lettura_dati',
+            params: { freq }
+          };
           break;
         }
         case 'non_frequenza': {
@@ -54,6 +59,11 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
           question = `In una classe di ${totaleBambini} bambini, ${freq} hanno indicato "${cat}" come animale preferito. Quanti bambini NON hanno scelto "${cat}"?`;
           answer = (totaleBambini - freq).toString();
           hints = [`Sottrai: ${totaleBambini} - ${freq}`];
+          template = {
+            key: 'grado2.dati.tabelle_frequenza.non_frequenza',
+            family: 'calcolo_diretto',
+            params: { totaleBambini, freq }
+          };
           break;
         }
       }
@@ -70,6 +80,11 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
           question = `Tabella di frequenza dei colori preferiti: ${tabellaTesto}. Quanti bambini in totale sono stati intervistati?`;
           answer = totale.toString();
           hints = ['Somma tutte le frequenze della tabella'];
+          template = {
+            key: 'grado2.dati.tabelle_frequenza.totale',
+            family: 'lettura_dati',
+            params: { frequenze }
+          };
           break;
         }
         case 'differenza': {
@@ -78,6 +93,11 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
           question = `Tabella di frequenza dei colori preferiti: ${tabellaTesto}. Qual è la differenza tra la frequenza più alta e quella più bassa?`;
           answer = (maxF - minF).toString();
           hints = ['Sottrai il valore più basso dal valore più alto'];
+          template = {
+            key: 'grado2.dati.tabelle_frequenza.differenza',
+            family: 'lettura_dati',
+            params: { frequenze }
+          };
           break;
         }
       }
@@ -95,6 +115,11 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
           question = `Tabella di frequenza: ${tabellaTesto}. Quale colore è stato scelto più frequentemente?`;
           answer = coloreMax;
           hints = ['Cerca il valore più alto nella tabella e il colore corrispondente'];
+          template = {
+            key: 'grado2.dati.tabelle_frequenza.colore_piu_frequente',
+            family: 'lettura_dati',
+            params: { frequenze }
+          };
           break;
         }
         case 'range_frequenze': {
@@ -103,6 +128,11 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
           question = `Tabella di frequenza: ${tabellaTesto}. Quanti bambini in più ha ottenuto il colore più scelto rispetto al colore meno scelto?`;
           answer = (maxFreq - minFreq).toString();
           hints = ['Sottrai la frequenza più bassa da quella più alta'];
+          template = {
+            key: 'grado2.dati.tabelle_frequenza.range_frequenze',
+            family: 'lettura_dati',
+            params: { frequenze }
+          };
           break;
         }
       }
@@ -112,6 +142,7 @@ export function generateTabelleFrequenzaExercises(topicId, difficulty = DIFFICUL
       answer,
       difficulty,
       hints,
+      template,
       generator: 'generateTabelleFrequenzaExercises'
     }));
   }
@@ -137,7 +168,7 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
   const frutti = ['mele', 'banane', 'arance', 'pere'];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['diretto', 'quante_mancano']);
@@ -149,6 +180,11 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
           question = `In un istogramma, la barra che rappresenta "${frutto}" è alta ${altezzaBarra} quadretti, dove ogni quadretto vale 1 unità. Quante ${frutto} rappresenta la barra?`;
           answer = altezzaBarra.toString();
           hints = ['L\'altezza della barra corrisponde al valore rappresentato'];
+          template = {
+            key: 'grado2.dati.istogrammi.diretto',
+            family: 'lettura_dati',
+            params: { altezzaBarra }
+          };
           break;
         }
         case 'quante_mancano': {
@@ -157,6 +193,11 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
           question = `In un istogramma, la barra di "${frutto}" è alta ${altezzaBarra} quadretti. Quanti quadretti in più servono perché la barra arrivi a ${target}?`;
           answer = (target - altezzaBarra).toString();
           hints = [`Calcola ${target} - ${altezzaBarra}`];
+          template = {
+            key: 'grado2.dati.istogrammi.quante_mancano',
+            family: 'lettura_dati',
+            params: { altezzaBarra, target }
+          };
           break;
         }
       }
@@ -172,6 +213,11 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
           question = `Istogramma della frutta preferita: ${tabellaTesto}. Quante barre in più ha "${frutti[0]}" rispetto a "${frutti[1]}" (in valore assoluto)?`;
           answer = differenza.toString();
           hints = [`Calcola la differenza tra ${valori[0]} e ${valori[1]}`];
+          template = {
+            key: 'grado2.dati.istogrammi.differenza',
+            family: 'lettura_dati',
+            params: { valori }
+          };
           break;
         }
         case 'somma_due': {
@@ -182,6 +228,11 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
           question = `Istogramma della frutta preferita: ${tabellaTesto}. Quante ${frutti[idx1]} e ${frutti[idx2]} ci sono insieme?`;
           answer = somma.toString();
           hints = [`Somma i valori di ${frutti[idx1]} e ${frutti[idx2]}`];
+          template = {
+            key: 'grado2.dati.istogrammi.somma_due',
+            family: 'lettura_dati',
+            params: { valori, idx1, idx2 }
+          };
           break;
         }
       }
@@ -198,12 +249,22 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
           question = `Istogramma della frutta preferita (totale ${totale} bambini): ${tabellaTesto}. Circa che percentuale del totale rappresenta il frutto più scelto?`;
           answer = `circa ${percentualeApprox}%`;
           hints = ['Dividi il valore massimo per il totale e moltiplica per 100'];
+          template = {
+            key: 'grado2.dati.istogrammi.percentuale',
+            family: 'lettura_dati',
+            params: { valori, totale }
+          };
           break;
         }
         case 'totale': {
           question = `Istogramma della frutta preferita: ${tabellaTesto}. Quanti bambini in totale sono stati intervistati?`;
           answer = totale.toString();
           hints = ['Somma tutti i valori dell\'istogramma'];
+          template = {
+            key: 'grado2.dati.istogrammi.totale',
+            family: 'lettura_dati',
+            params: { valori }
+          };
           break;
         }
       }
@@ -213,6 +274,7 @@ export function generateIstogrammiExercises(topicId, difficulty = DIFFICULTY.LOW
       answer,
       difficulty,
       hints,
+      template,
       generator: 'generateIstogrammiExercises'
     }));
   }
@@ -245,7 +307,7 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
   ];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints, options, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['classifica', 'multipla']);
@@ -256,6 +318,11 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
           question = `L'evento "${evento.testo}" è certo, possibile o impossibile?`;
           answer = evento.livello;
           hints = ['Certo = accade sempre, possibile = può accadere, impossibile = non può accadere mai'];
+          template = {
+            key: 'grado2.dati.probabilita_semplice.classifica',
+            family: 'classificazione',
+            params: { evento: evento.testo }
+          };
           break;
         }
         case 'multipla': {
@@ -263,6 +330,11 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
           answer = evento.livello;
           options = ['certo', 'possibile', 'impossibile'].map(l => ({ id: l, label: l, correct: l === evento.livello }));
           hints = ['Certo = accade sempre, possibile = può accadere, impossibile = non può accadere mai'];
+          template = {
+            key: 'grado2.dati.probabilita_semplice.multipla',
+            family: 'classificazione',
+            params: { evento: evento.testo, opzioni: ['certo', 'possibile', 'impossibile'] }
+          };
           break;
         }
       }
@@ -277,6 +349,11 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
           question = `In un sacchetto ci sono ${palline.rosse} palline rosse e ${palline.blu} palline blu. Estraendo una pallina a caso, è più probabile che sia rossa o blu?`;
           answer = piuProbabile;
           hints = ['È più probabile il colore con più palline nel sacchetto'];
+          template = {
+            key: 'grado2.dati.probabilita_semplice.confronto',
+            family: 'confronto',
+            params: { palline }
+          };
           break;
         }
         case 'frazione_semplice': {
@@ -284,6 +361,11 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
           question = `In un sacchetto ci sono ${palline.rosse} palline rosse e ${palline.blu} palline blu. Qual è la probabilità di estrarre una pallina rossa, scritta come frazione?`;
           answer = `${palline.rosse}/${totale}`;
           hints = ['La probabilità è casi favorevoli su casi totali'];
+          template = {
+            key: 'grado2.dati.probabilita_semplice.frazione_semplice',
+            family: 'calcolo_diretto',
+            params: { palline }
+          };
           break;
         }
       }
@@ -298,6 +380,11 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
           question = `In un sacchetto ci sono ${totale} palline in totale, di cui ${favorevoli} sono verdi. Esprimi la probabilità di estrarre una pallina verde come frazione (casi favorevoli su casi possibili).`;
           answer = `${favorevoli}/${totale}`;
           hints = ['La probabilità è il rapporto tra i casi favorevoli e i casi possibili'];
+          template = {
+            key: 'grado2.dati.probabilita_semplice.frazione_diretta',
+            family: 'calcolo_diretto',
+            params: { favorevoli, totale }
+          };
           break;
         }
         case 'frazione_complementare': {
@@ -305,6 +392,11 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
           question = `In un sacchetto ci sono ${totale} palline in totale, di cui ${favorevoli} sono verdi (le altre sono di un colore diverso). Esprimi come frazione la probabilità di NON estrarre una pallina verde.`;
           answer = `${nonFavorevoli}/${totale}`;
           hints = [`Le palline non verdi sono ${totale} - ${favorevoli} = ${nonFavorevoli}`];
+          template = {
+            key: 'grado2.dati.probabilita_semplice.frazione_complementare',
+            family: 'calcolo_diretto',
+            params: { favorevoli, totale }
+          };
           break;
         }
       }
@@ -315,6 +407,7 @@ export function generateProbabilitaSempliceExercises(topicId, difficulty = DIFFI
       difficulty,
       hints,
       options,
+      template,
       generator: 'generateProbabilitaSempliceExercises'
     });
 

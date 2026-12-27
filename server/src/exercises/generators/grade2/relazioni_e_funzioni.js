@@ -34,7 +34,7 @@ export function generateEquivalenzaExercises(topicId, difficulty = DIFFICULTY.LO
   const oggetti = ['mele', 'palloncini', 'matite', 'quaderni', 'caramelle', 'stelline'];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const exerciseType = randomChoice(['stesso_numero', 'simbolo_uguale']);
@@ -48,6 +48,11 @@ export function generateEquivalenzaExercises(topicId, difficulty = DIFFICULTY.LO
           question = `Anna ha ${n} ${oggetto1}, Luca ha ${n} ${oggetto2}. I due insiemi sono equivalenti (hanno lo stesso numero di elementi)?`;
           answer = 'sì';
           hints = ['Conta gli elementi di entrambi gli insiemi e confrontali'];
+          template = {
+            key: 'grado2.relazioni.equivalenza.stesso_numero',
+            family: 'confronto',
+            params: { n }
+          };
           break;
         }
         case 'simbolo_uguale': {
@@ -56,6 +61,11 @@ export function generateEquivalenzaExercises(topicId, difficulty = DIFFICULTY.LO
           question = `Un insieme ha ${n1} elementi, un altro ne ha ${n2}. Quale simbolo usi per confrontarli: = oppure ≠?`;
           answer = n1 === n2 ? '=' : '≠';
           hints = ['Se i due numeri sono uguali, gli insiemi sono equivalenti'];
+          template = {
+            key: 'grado2.relazioni.equivalenza.simbolo_uguale',
+            family: 'confronto',
+            params: { n1, n2 }
+          };
           break;
         }
       }
@@ -73,6 +83,11 @@ export function generateEquivalenzaExercises(topicId, difficulty = DIFFICULTY.LO
           question = `Un cesto ha ${n1} ${oggetto1}, un altro ha ${n2} ${oggetto2}. Sono insiemi equivalenti?`;
           answer = n1 === n2 ? 'sì, sono equivalenti' : 'no, non sono equivalenti';
           hints = [`Confronta ${n1} con ${n2}`];
+          template = {
+            key: 'grado2.relazioni.equivalenza.confronta_due_insiemi',
+            family: 'confronto',
+            params: { n1, n2 }
+          };
           break;
         }
         case 'completa_insieme': {
@@ -81,6 +96,11 @@ export function generateEquivalenzaExercises(topicId, difficulty = DIFFICULTY.LO
           question = `Un insieme ha ${n1} ${oggetto}. Quanti elementi deve avere un secondo insieme per essere equivalente al primo?`;
           answer = n1.toString();
           hints = ['Due insiemi equivalenti hanno lo stesso numero di elementi'];
+          template = {
+            key: 'grado2.relazioni.equivalenza.completa_insieme',
+            family: 'confronto',
+            params: { n1 }
+          };
           break;
         }
       }
@@ -94,6 +114,11 @@ export function generateEquivalenzaExercises(topicId, difficulty = DIFFICULTY.LO
           question = `Se ogni bambino di una classe di ${n} alunni riceve esattamente 1 penna, e vengono usate tutte le ${n} penne disponibili, l'insieme dei bambini è equivalente all'insieme delle penne?`;
           answer = 'sì, perché c\'è una corrispondenza uno a uno tra i due insiemi';
           hints = ['Se ogni elemento del primo insieme corrisponde a uno e un solo elemento del secondo, gli insiemi sono equivalenti'];
+          template = {
+            key: 'grado2.relazioni.equivalenza.corrispondenza_biunivoca',
+            family: 'confronto',
+            params: { n }
+          };
           break;
         }
         case 'problema_equivalenza': {
@@ -106,6 +131,11 @@ export function generateEquivalenzaExercises(topicId, difficulty = DIFFICULTY.LO
           question = `Marco ha ${n1} ${oggetto1}, Sara ha ${n2} ${oggetto2}. Quanti ${oggetto1} in più deve trovare Marco per avere un insieme equivalente a quello di Sara?`;
           answer = diff.toString();
           hints = [`Calcola la differenza: ${n2} - ${n1}`];
+          template = {
+            key: 'grado2.relazioni.equivalenza.problema_equivalenza',
+            family: 'problema_contesto',
+            params: { n1, n2 }
+          };
           break;
         }
       }
@@ -116,7 +146,8 @@ export function generateEquivalenzaExercises(topicId, difficulty = DIFFICULTY.LO
       answer,
       difficulty,
       hints,
-      generator: 'generateEquivalenzaExercises'
+      generator: 'generateEquivalenzaExercises',
+      template
     }));
   }
 
@@ -139,7 +170,7 @@ export function generateOrdineExercises(topicId, difficulty = DIFFICULTY.LOW, co
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const exerciseType = randomChoice(['confronta_due', 'simbolo_confronto']);
@@ -152,6 +183,11 @@ export function generateOrdineExercises(topicId, difficulty = DIFFICULTY.LOW, co
           question = `Quale numero è maggiore: ${a} o ${b}?`;
           answer = Math.max(a, b).toString();
           hints = ['Confronta prima le decine, poi le unità se necessario'];
+          template = {
+            key: 'grado2.relazioni.ordine.confronta_due',
+            family: 'confronto',
+            params: { a, b }
+          };
           break;
         }
         case 'simbolo_confronto': {
@@ -160,6 +196,11 @@ export function generateOrdineExercises(topicId, difficulty = DIFFICULTY.LOW, co
           question = `Inserisci il simbolo corretto (>, < oppure =): ${a} ___ ${b}`;
           answer = a > b ? '>' : a < b ? '<' : '=';
           hints = ['> significa maggiore, < significa minore, = significa uguale'];
+          template = {
+            key: 'grado2.relazioni.ordine.simbolo_confronto',
+            family: 'confronto',
+            params: { a, b }
+          };
           break;
         }
       }
@@ -173,6 +214,11 @@ export function generateOrdineExercises(topicId, difficulty = DIFFICULTY.LOW, co
           question = `Ordina questi numeri dal più piccolo al più grande: ${numeri.join(', ')}`;
           answer = [...numeri].sort((x, y) => x - y).join(', ');
           hints = ['Cerca prima il numero più piccolo, poi il successivo'];
+          template = {
+            key: 'grado2.relazioni.ordine.ordina_crescente',
+            family: 'confronto',
+            params: { numeri }
+          };
           break;
         }
         case 'ordina_decrescente': {
@@ -180,6 +226,11 @@ export function generateOrdineExercises(topicId, difficulty = DIFFICULTY.LOW, co
           question = `Ordina questi numeri dal più grande al più piccolo: ${numeri.join(', ')}`;
           answer = [...numeri].sort((x, y) => y - x).join(', ');
           hints = ['Cerca prima il numero più grande, poi il successivo'];
+          template = {
+            key: 'grado2.relazioni.ordine.ordina_decrescente',
+            family: 'confronto',
+            params: { numeri }
+          };
           break;
         }
       }
@@ -197,6 +248,11 @@ export function generateOrdineExercises(topicId, difficulty = DIFFICULTY.LOW, co
           question = `${descrizione}. Ordina i bambini dal più basso al più alto.`;
           answer = ordinati.join(', ');
           hints = ['Confronta le altezze in centimetri, dalla più piccola alla più grande'];
+          template = {
+            key: 'grado2.relazioni.ordine.ordina_grandezze',
+            family: 'confronto',
+            params: { altezze }
+          };
           break;
         }
         case 'catena_confronti': {
@@ -206,6 +262,11 @@ export function generateOrdineExercises(topicId, difficulty = DIFFICULTY.LOW, co
           question = `Sapendo che ${a} < ${b} e ${b} < ${c}, quale relazione c'è tra ${a} e ${c}?`;
           answer = `${a} < ${c}`;
           hints = ['Se a < b e b < c, allora a < c (proprietà transitiva)'];
+          template = {
+            key: 'grado2.relazioni.ordine.catena_confronti',
+            family: 'confronto',
+            params: { a, b, c }
+          };
           break;
         }
       }
@@ -216,7 +277,8 @@ export function generateOrdineExercises(topicId, difficulty = DIFFICULTY.LOW, co
       answer,
       difficulty,
       hints,
-      generator: 'generateOrdineExercises'
+      generator: 'generateOrdineExercises',
+      template
     }));
   }
 
@@ -242,7 +304,7 @@ export function generateTabelleDoppiaEntrataExercises(topicId, difficulty = DIFF
   const colonne = ['piccolo', 'medio', 'grande'];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['valore_cella', 'conta_celle']);
@@ -255,12 +317,22 @@ export function generateTabelleDoppiaEntrataExercises(topicId, difficulty = DIFF
           question = `In una tabella a doppia entrata, la riga "${riga}" incrocia la colonna "${colonna}" nella cella con il valore ${valore}. Qual è il valore per un oggetto ${colonna} di colore ${riga}?`;
           answer = valore.toString();
           hints = ['Il valore si trova nella cella dove riga e colonna si incrociano'];
+          template = {
+            key: 'grado2.relazioni.tabelle_doppia_entrata.valore_cella',
+            family: 'lettura_dati',
+            params: { valore }
+          };
           break;
         }
         case 'conta_celle': {
           question = `Una tabella a doppia entrata ha ${righe.length} righe (colori) e ${colonne.length} colonne (taglie). Quante celle ci sono in totale?`;
           answer = (righe.length * colonne.length).toString();
           hints = ['Moltiplica il numero di righe per il numero di colonne'];
+          template = {
+            key: 'grado2.relazioni.tabelle_doppia_entrata.conta_celle',
+            family: 'calcolo_diretto',
+            params: {}
+          };
           break;
         }
       }
@@ -283,6 +355,11 @@ export function generateTabelleDoppiaEntrataExercises(topicId, difficulty = DIFF
           question = `Tabella a doppia entrata (righe=colore, colonne=taglia): ${tabellaTesto}. Qual è il totale della riga "${rigaScelta}"?`;
           answer = totaleRiga.toString();
           hints = [`Somma i valori di tutte le celle della riga "${rigaScelta}"`];
+          template = {
+            key: 'grado2.relazioni.tabelle_doppia_entrata.totale_riga',
+            family: 'lettura_dati',
+            params: { valori, rigaScelta }
+          };
           break;
         }
         case 'totale_colonna': {
@@ -291,6 +368,11 @@ export function generateTabelleDoppiaEntrataExercises(topicId, difficulty = DIFF
           question = `Tabella a doppia entrata (righe=colore, colonne=taglia): ${tabellaTesto}. Qual è il totale della colonna "${colonnaScelta}"?`;
           answer = totaleColonna.toString();
           hints = [`Somma i valori di tutte le celle della colonna "${colonnaScelta}"`];
+          template = {
+            key: 'grado2.relazioni.tabelle_doppia_entrata.totale_colonna',
+            family: 'lettura_dati',
+            params: { valori, colonnaScelta }
+          };
           break;
         }
       }
@@ -312,6 +394,11 @@ export function generateTabelleDoppiaEntrataExercises(topicId, difficulty = DIFF
           question = `Tabella a doppia entrata (righe=colore, colonne=taglia): ${tabellaTesto}. Qual è il totale generale di tutta la tabella?`;
           answer = totaleGenerale.toString();
           hints = ['Somma tutti i valori di tutte le celle della tabella'];
+          template = {
+            key: 'grado2.relazioni.tabelle_doppia_entrata.totale_generale',
+            family: 'lettura_dati',
+            params: { valori }
+          };
           break;
         }
         case 'valore_massimo': {
@@ -319,6 +406,11 @@ export function generateTabelleDoppiaEntrataExercises(topicId, difficulty = DIFF
           question = `Tabella a doppia entrata (righe=colore, colonne=taglia): ${tabellaTesto}. Qual è il valore più alto nella tabella?`;
           answer = maxVal.toString();
           hints = ['Confronta tutti i valori della tabella per trovare il massimo'];
+          template = {
+            key: 'grado2.relazioni.tabelle_doppia_entrata.valore_massimo',
+            family: 'lettura_dati',
+            params: { valori }
+          };
           break;
         }
       }
@@ -331,7 +423,8 @@ export function generateTabelleDoppiaEntrataExercises(topicId, difficulty = DIFF
       hints,
       type: 'calcolo',
       estimatedTime: 4,
-      generator: 'generateTabelleDoppiaEntrataExercises'
+      generator: 'generateTabelleDoppiaEntrataExercises',
+      template
     }));
   }
 
@@ -357,7 +450,7 @@ export function generateProblemiExercises(topicId, difficulty = DIFFICULTY.LOW, 
   const oggetti = ['figurine', 'biglie', 'caramelle', 'matite', 'palloncini'];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const exerciseType = randomChoice(['addizione', 'sottrazione']);
@@ -371,6 +464,11 @@ export function generateProblemiExercises(topicId, difficulty = DIFFICULTY.LOW, 
           question = `${nome} ha ${a} ${oggetto}. Il suo amico gliene regala altre ${b}. Quante ${oggetto} ha adesso ${nome}?`;
           answer = (a + b).toString();
           hints = [`Somma le due quantità: ${a} + ${b}`];
+          template = {
+            key: 'grado2.relazioni.problemi.addizione',
+            family: 'problema_contesto',
+            params: { a, b }
+          };
           break;
         }
         case 'sottrazione': {
@@ -379,6 +477,11 @@ export function generateProblemiExercises(topicId, difficulty = DIFFICULTY.LOW, 
           question = `${nome} ha ${a} ${oggetto} e ne regala ${b} a un amico. Quante ${oggetto} gli rimangono?`;
           answer = (a - b).toString();
           hints = [`Sottrai: ${a} - ${b}`];
+          template = {
+            key: 'grado2.relazioni.problemi.sottrazione',
+            family: 'problema_contesto',
+            params: { a, b }
+          };
           break;
         }
       }
@@ -395,6 +498,11 @@ export function generateProblemiExercises(topicId, difficulty = DIFFICULTY.LOW, 
           question = `${nome} ha ${gruppi} sacchetti con ${perGruppo} ${oggetto} ciascuno. Quante ${oggetto} ha in totale?`;
           answer = (gruppi * perGruppo).toString();
           hints = [`Moltiplica: ${gruppi} x ${perGruppo}`];
+          template = {
+            key: 'grado2.relazioni.problemi.moltiplicazione',
+            family: 'problema_contesto',
+            params: { gruppi, perGruppo }
+          };
           break;
         }
         case 'divisione': {
@@ -404,6 +512,11 @@ export function generateProblemiExercises(topicId, difficulty = DIFFICULTY.LOW, 
           question = `${nome} ha ${totale} ${oggetto} e le vuole dividere equamente in ${gruppi} sacchetti. Quante ${oggetto} mette in ogni sacchetto?`;
           answer = perGruppo.toString();
           hints = [`Dividi: ${totale} : ${gruppi}`];
+          template = {
+            key: 'grado2.relazioni.problemi.divisione',
+            family: 'problema_contesto',
+            params: { totale, gruppi }
+          };
           break;
         }
       }
@@ -431,6 +544,11 @@ export function generateProblemiExercises(topicId, difficulty = DIFFICULTY.LOW, 
             answer = `moltiplicazione: ${b} x ${perScatola} = ${b * perScatola}`;
           }
           hints = ['Individua prima i dati e la domanda, poi scegli l\'operazione corretta'];
+          template = {
+            key: 'grado2.relazioni.problemi.scegli_operazione',
+            family: 'problema_contesto',
+            params: { opType, primo: opType === 'mul' ? b : a, secondo: opType === 'mul' ? a % 10 || 2 : opType === 'sub' ? Math.min(b, a - 1) : b }
+          };
           break;
         }
         case 'problema_con_dato_mancante': {
@@ -440,6 +558,11 @@ export function generateProblemiExercises(topicId, difficulty = DIFFICULTY.LOW, 
           question = `${nome} aveva un certo numero di ${oggetto}. Ne ha date ${parte1} a un amico e gliene sono rimaste ${parte2}. Quante ${oggetto} aveva all'inizio?`;
           answer = totale.toString();
           hints = [`Il totale iniziale è la somma di quelle date e quelle rimaste: ${parte1} + ${parte2}`];
+          template = {
+            key: 'grado2.relazioni.problemi.problema_con_dato_mancante',
+            family: 'dato_mancante',
+            params: { parte1, parte2 }
+          };
           break;
         }
       }
@@ -451,7 +574,8 @@ export function generateProblemiExercises(topicId, difficulty = DIFFICULTY.LOW, 
       difficulty,
       hints,
       estimatedTime: 4,
-      generator: 'generateProblemiExercises'
+      generator: 'generateProblemiExercises',
+      template
     }));
   }
 

@@ -45,3 +45,4 @@ Ultima modifica: 2026-12-27
 - 2026-12-27 — Famiglie di ragionamento e assegnazione del Grado 5 approvate dall'utente: Tappa 19.2 completata.
 - 2026-12-27 — Tappa 19.3 iniziata (Gradi 1-4, 405 varianti) con il via dell'utente; regola dei nomi per i livelli senza `case` e per i nomi ripetuti.
 - 2026-12-27 — Tappa 19.3: Grado 1 fatto (93 varianti); aggiunte le famiglie ragionamento_spaziale e ragionamento_logico con l'okay dell'utente; 395 test verdi.
+- 2026-12-27 — Tappa 19.3: Grado 2 fatto (120 varianti), problemi a parole riclassificati; 397 test verdi.

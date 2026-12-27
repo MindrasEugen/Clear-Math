@@ -8,7 +8,7 @@ import { checkExerciseIdentity } from '../../identityCheck.js';
 import { FAMILIES, FAMILY_NAMES } from '../../families.js';
 
 // Grado → numero di varianti (case) dei suoi generatori
-const GRADES_WITH_IDENTITY = { 1: 93, 5: 108 };
+const GRADES_WITH_IDENTITY = { 1: 93, 2: 120, 5: 108 };
 
 describe('elenco delle famiglie', () => {
   it('ogni famiglia ha un nome in minuscolo e una descrizione', () => {

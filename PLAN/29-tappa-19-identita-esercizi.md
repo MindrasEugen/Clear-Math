@@ -25,7 +25,7 @@ La tappa è divisa in parti (2026-12-27): la prima prepara gli strumenti, le alt
 
 **19.3 — Gradi 1-4** (in corso dal 2026-12-27)
 - [x] Grado 1 (93 varianti): 4 giri di Codex buoni; 28 famiglie corrette da Claude (spaziale, logico, problemi a parole, verifiche di calcolo)
-- [ ] Grado 2 (120 varianti)
+- [x] Grado 2 (120 varianti): 4 giri di Codex buoni; 10 problemi a parole spostati da Claude in `problema_contesto`
 - [ ] Grado 3 (96 varianti)
 - [ ] Grado 4 (96 varianti)
 - [ ] Revisione di Claude dell'elenco `templateKey → family` proposto da Codex
@@ -66,12 +66,14 @@ La tappa è divisa in parti (2026-12-27): la prima prepara gli strumenti, le alt
 - `templateKey` = `grado<N>.<nucleo>.<generatore>.<variante>`, senza la difficoltà: nel Grado 5 ogni variante appartiene a un solo livello (lo controlla il test).
 - Nomi delle varianti nei Gradi 1-4 (2026-12-27): il nome del `case`; se lo stesso nome compare in più livelli dello stesso generatore, con il livello davanti (`low_quali_sono`); per un livello senza `case` con nome, il nome del livello (`grado1.numeri.quantita.low`). Le scelte interne senza nome (`if/else`, `strategy`) vanno nei `params`.
 - Due famiglie nuove, `ragionamento_spaziale` e `ragionamento_logico`, con l'okay dell'utente (2026-12-27): nel Grado 1 posizioni, orientamento e connettivi non avevano una famiglia adatta.
+- Problemi a parole (anche con una sola operazione) in `problema_contesto`, come nel Grado 5: la famiglia guarda al lavoro di tradurre la situazione in un'operazione.
 - Famiglie nei Gradi 1-4: le propone Codex scegliendo dall'elenco approvato, Claude rivede l'elenco completo (405 varianti: troppe per classificarle a mano una per una come nel Grado 5).
 - `params` = i valori che lo studente vede, già calcolati (non le estrazioni casuali intermedie); fuori nomi di persone e parole di contesto; `{}` per le domande sempre uguali.
 - La frase della soluzione diventa sempre "La risposta corretta è" (in 29 copie era senza accento): non si vede nella scheda, cambia solo il testo salvato.
 
 ## Problemi aperti
 - Dichiarare i `params` di ogni variante è il lavoro più lungo (centinaia di varianti): si fa a lotti per grado. Grado 5 fatto; i Gradi 6-13 non usano `case` con nome (una sola forma per livello, a volte rami interni): serve una regola per i nomi delle loro varianti.
+- Grado 2, `addizione_colonna.2_addendi_con_cambio`: il nome dice due addendi ma la domanda ne ha tre (segnalato da Codex). Il nome della chiave resta stabile; da correggere la variante o il nome del case in una pulizia.
 - `percentuale_da_decimale` (Grado 5, dati) ha un parametro calcolato in virgola mobile (`percentuale / 100`): stabile, ma se un giorno si confrontano impronte tra versioni diverse del codice conviene usare l'intero.
 - Le opzioni delle scelte multiple sono mescolate: nei `params` va l'insieme delle opzioni, non il loro ordine.
 - Il vecchio id dei generatori (`exercise_<argomento>_<n>_<ora>`) non serve più (il server lo sostituisce con un UUID): da togliere in una pulizia futura.
