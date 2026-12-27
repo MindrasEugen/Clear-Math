@@ -1,19 +1,9 @@
 import { randomInt, randomChoice } from '../../random.js';
 import { DIFFICULTY } from '../../../data/constants.js';
+import { createExerciseFactory } from '../../makeExercise.js';
 
-const makeExercise = (topicId, i, { question, answer, difficulty, hints, type = 'aperta', generator }) => ({
-  id: `exercise_${topicId}_${i}_${Date.now()}`,
-  topicId: topicId,
-  type: type,
-  question: question,
-  answer: { type: 'string', value: answer },
-  difficulty: difficulty,
-  points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
-  estimatedTime: 5,
-  hints: hints || [],
-  solution: `La risposta corretta e: ${answer}`,
-  metadata: { author: 'ClearMath Generator', createdAt: new Date().toISOString(), version: '1.0', generator, seed: randomInt(1000, 9999) }
-});
+// Costruzione comune degli esercizi (Tappa 19): qui solo le differenze di questo file
+const makeExercise = createExerciseFactory({ estimatedTime: 5 });
 
 const gcd = (a, b) => { let x = Math.abs(a), y = Math.abs(b); while (y !== 0) [x, y] = [y, x % y]; return x; };
 const simplifyFraction = (num, den) => { if (den === 0) return `${num}/0`; if (num === 0) return '0'; const g = gcd(num, den), n = num / g, d = den / g; return d === 1 ? `${n}` : `${n}/${d}`; };

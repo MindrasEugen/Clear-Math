@@ -1,6 +1,6 @@
 # 0013 — Identità degli esercizi a tre livelli: modello, istanza, contenuto
 
-**Stato:** accettata
+**Stato:** accettata; l'id nella scheda precisato da [ADR 0022](0022-impronta-separata-dall-id-della-scheda.md) (l'impronta non diventa l'id)
 **Data:** 2026-12-17
 **Commit:** —
 

@@ -8,30 +8,12 @@
  * - Interpretazione critica dei dati
  */
 
-import { randomInt, randomChoice } from '../../random.js';
+import { randomInt, randomChoice, shuffleArray } from '../../random.js';
 import { DIFFICULTY } from '../../../data/constants.js';
+import { createExerciseFactory } from '../../makeExercise.js';
 
-function makeExercise(topicId, i, { question, answer, difficulty, hints, type = 'aperta', generator }) {
-  return {
-    id: `exercise_${topicId}_${i}_${Date.now()}`,
-    topicId: topicId,
-    type: type,
-    question: question,
-    answer: { type: 'string', value: answer },
-    difficulty: difficulty,
-    points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
-    estimatedTime: 3,
-    hints: hints || [],
-    solution: `La risposta corretta e: ${answer}`,
-    metadata: {
-      author: 'ClearMath Generator',
-      createdAt: new Date().toISOString(),
-      version: '1.0',
-      generator: generator,
-      seed: randomInt(1000, 9999)
-    }
-  };
-}
+// Costruzione comune degli esercizi (Tappa 19): qui solo le differenze di questo file
+const makeExercise = createExerciseFactory({ estimatedTime: 3 });
 
 // ============================================================================
 // GENERATORE: VARIABILI DISCRETE E CONTINUE
@@ -61,7 +43,7 @@ export function generateVariabiliExercises(topicId, difficulty = DIFFICULTY.LOW,
       hints = ['Una variabile discreta assume valori isolati (contabili), una continua puo assumere qualsiasi valore in un intervallo'];
 
     } else if (difficulty === DIFFICULTY.MID) {
-      const scelte = [...pool].sort(() => Math.random() - 0.5).slice(0, 4);
+      const scelte = shuffleArray([...pool]).slice(0, 4);
       const nDiscrete = scelte.filter(s => s.tipo === 'discreta').length;
       question = `Tra queste variabili statistiche: ${scelte.map(s => s.desc).join(', ')} — quante sono discrete?`;
       answer = `${nDiscrete}`;

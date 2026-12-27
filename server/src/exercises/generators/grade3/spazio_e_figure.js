@@ -12,30 +12,10 @@
 
 import { randomInt, randomChoice } from '../../random.js';
 import { DIFFICULTY } from '../../../data/constants.js';
+import { createExerciseFactory } from '../../makeExercise.js';
 
-function makeExercise(topicId, i, { question, answer, difficulty, hints, type = 'aperta', answerType = 'string', options, generator }) {
-  const ex = {
-    id: `exercise_${topicId}_${i}_${Date.now()}`,
-    topicId: topicId,
-    type: options ? 'multipla' : type,
-    question: question,
-    answer: { type: options ? 'multiple_choice' : answerType, value: answer },
-    difficulty: difficulty,
-    points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
-    estimatedTime: 3,
-    hints: hints || [],
-    solution: `La risposta corretta è: ${answer}`,
-    metadata: {
-      author: 'ClearMath Generator',
-      createdAt: new Date().toISOString(),
-      version: '1.0',
-      generator: generator,
-      seed: randomInt(1000, 9999)
-    }
-  };
-  if (options) ex.options = options;
-  return ex;
-}
+// Costruzione comune degli esercizi (Tappa 19): qui solo le differenze di questo file
+const makeExercise = createExerciseFactory({ estimatedTime: 3 });
 
 // ============================================================================
 // GENERATORE: RETTE INCIDENTI, PARALLELE, PERPENDICOLARI

@@ -12,28 +12,10 @@
 
 import { randomInt, randomChoice } from '../../random.js';
 import { DIFFICULTY } from '../../../data/constants.js';
+import { createExerciseFactory } from '../../makeExercise.js';
 
-function makeExercise(topicId, i, { question, answer, difficulty, hints, type = 'calcolo', generator }) {
-  return {
-    id: `exercise_${topicId}_${i}_${Date.now()}`,
-    topicId: topicId,
-    type: type,
-    question: question,
-    answer: { type: 'string', value: answer },
-    difficulty: difficulty,
-    points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
-    estimatedTime: 4,
-    hints: hints || [],
-    solution: `La risposta corretta è: ${answer}`,
-    metadata: {
-      author: 'ClearMath Generator',
-      createdAt: new Date().toISOString(),
-      version: '1.0',
-      generator: generator,
-      seed: randomInt(1000, 9999)
-    }
-  };
-}
+// Costruzione comune degli esercizi (Tappa 19): qui solo le differenze di questo file
+const makeExercise = createExerciseFactory({ estimatedTime: 4, type: 'calcolo' });
 
 // ============================================================================
 // GENERATORE: AREE DI TRIANGOLI E FIGURE PIANE

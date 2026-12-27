@@ -8,30 +8,12 @@
  * - Rappresentazioni grafiche dei dati
  */
 
-import { randomInt, randomChoice } from '../../random.js';
+import { randomInt, randomChoice, shuffleArray } from '../../random.js';
 import { DIFFICULTY } from '../../../data/constants.js';
+import { createExerciseFactory } from '../../makeExercise.js';
 
-function makeExercise(topicId, i, { question, answer, difficulty, hints, type = 'aperta', generator }) {
-  return {
-    id: `exercise_${topicId}_${i}_${Date.now()}`,
-    topicId: topicId,
-    type: type,
-    question: question,
-    answer: { type: 'string', value: answer },
-    difficulty: difficulty,
-    points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
-    estimatedTime: 3,
-    hints: hints || [],
-    solution: `La risposta corretta e: ${answer}`,
-    metadata: {
-      author: 'ClearMath Generator',
-      createdAt: new Date().toISOString(),
-      version: '1.0',
-      generator: generator,
-      seed: randomInt(1000, 9999)
-    }
-  };
-}
+// Costruzione comune degli esercizi (Tappa 19): qui solo le differenze di questo file
+const makeExercise = createExerciseFactory({ estimatedTime: 3 });
 
 // ============================================================================
 // GENERATORE: FREQUENZA ASSOLUTA, RELATIVA E PERCENTUALE
@@ -115,7 +97,7 @@ export function generateIndiciPosizioneExercises(topicId, difficulty = DIFFICULT
         while (v === modaValue) v = randomInt(1, 10);
         values.push(v);
       }
-      const shuffled = [...values].sort(() => Math.random() - 0.5);
+      const shuffled = shuffleArray([...values]);
       question = `Calcola la moda di questi valori: ${shuffled.join(', ')}`;
       answer = `${modaValue}`;
       hints = ['La moda e il valore che compare piu frequentemente'];
@@ -154,7 +136,7 @@ export function generateRappresentazioniGraficheExercises(topicId, difficulty = 
 
     if (difficulty === DIFFICULTY.LOW) {
       const categorie = ['A', 'B', 'C', 'D'];
-      const valori = [randomInt(5, 15), randomInt(16, 25), randomInt(26, 35), randomInt(36, 45)].sort(() => Math.random() - 0.5);
+      const valori = shuffleArray([randomInt(5, 15), randomInt(16, 25), randomInt(26, 35), randomInt(36, 45)]);
       const tableStr = categorie.map((c, idx) => `${c}: ${valori[idx]}`).join(', ');
       const maxVal = Math.max(...valori);
       const maxCat = categorie[valori.indexOf(maxVal)];
@@ -164,7 +146,7 @@ export function generateRappresentazioniGraficheExercises(topicId, difficulty = 
 
     } else if (difficulty === DIFFICULTY.MID) {
       const classi = ['0-10', '11-20', '21-30', '31-40'];
-      const valori = [randomInt(5, 15), randomInt(16, 25), randomInt(26, 35), randomInt(36, 45)].sort(() => Math.random() - 0.5);
+      const valori = shuffleArray([randomInt(5, 15), randomInt(16, 25), randomInt(26, 35), randomInt(36, 45)]);
       const tableStr = classi.map((c, idx) => `${c}: ${valori[idx]} alunni`).join(', ');
       const minVal = Math.min(...valori);
       const minClasse = classi[valori.indexOf(minVal)];

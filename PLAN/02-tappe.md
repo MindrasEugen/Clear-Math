@@ -1,6 +1,6 @@
 # Tappe
 
-Ultima modifica: 2026-12-18
+Ultima modifica: 2026-12-27
 
 | # | Tappa | Stato |
 |---|---|---|
@@ -23,7 +23,7 @@ Ultima modifica: 2026-12-18
 | 16 | [Centro ripasso legato al grado](26-tappa-16-ripasso-per-grado.md) | ☐ |
 | 17 | [Area insegnante: soluzioni e passaggi](27-tappa-17-area-insegnante.md) | ☐ |
 | 18 | [Archivio degli esercizi senza duplicati](28-tappa-18-archivio-esercizi.md) | ☐ |
-| 19 | [Identità stabile degli esercizi](29-tappa-19-identita-esercizi.md) | ☐ |
+| 19 | [Identità stabile degli esercizi](29-tappa-19-identita-esercizi.md) | ◐ |
 | 20 | [Monitoraggio della copertura didattica](30-tappa-20-copertura-didattica.md) | ☐ |
 | 21 | [Storico individuale e selezione degli esercizi](31-tappa-21-storico-e-selezione.md) | ☐ |
 | 22 | [Esercizi esterni (AI) verificati per il seme dell'archivio](32-tappa-22-esercizi-esterni.md) | ◐ |

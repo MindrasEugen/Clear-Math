@@ -1,6 +1,6 @@
 # Registro
 
-Ultima modifica: 2026-12-18
+Ultima modifica: 2026-12-27
 
 - 2026-08-05 — Progetto avviato, programma ministeriale e primo `PLAN.md`.
 - 2026-08-06 — Fondamenta (componenti comuni, curriculum e generatori del Grado 1).
@@ -38,3 +38,5 @@ Ultima modifica: 2026-12-18
 - 2026-12-18 — Controlli dei lotti del seme: frazioni non ridotte (errore nella risposta, avviso nelle opzioni e negli esercizi sulle frazioni equivalenti), opzioni con lo stesso valore, `^` e `->`; 6 test nuovi. Trovato un difetto sfuggito nel lotto approvato del Grado 6 (es. 5).
 - 2026-12-18 — Lotto approvato del Grado 6, esercizio 5: opzione "2/5" (stesso valore di "4/10") cambiata in "4/5" con l'okay dell'utente; ricontrollo 0 errori, nota nel report.
 - 2026-12-18 — Fine sessione: aggiornati conteggio dei test in Stato attuale, README del seme (dove stanno i controlli) ed Esito della Tappa 22.
+- 2026-12-27 — Cancellato il vecchio `.env` del frontend (variabili Supabase non più usate), con il via dell'utente.
+- 2026-12-27 — Tappa 19 iniziata e divisa in parti (19.1 strumenti, 19.2 Grado 5 pilota, poi gli altri gradi); percorsi dei generatori aggiornati a `server/`. Via `Math.random` dai Gradi 6 e 8, script della fotografia, `makeExercise.js` unico con 18 test. ADR 0022: l'impronta non diventa l'id della scheda.

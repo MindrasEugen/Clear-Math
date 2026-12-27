@@ -1,6 +1,6 @@
 # Decisioni architetturali (ADR)
 
-Ultima modifica: 2026-12-18
+Ultima modifica: 2026-12-27
 
 Una decisione per file. Le decisioni 0001-0003 sono state scritte il 2026-11-15 ricostruendo scelte già prese prima che la cartella esistesse.
 
@@ -27,6 +27,7 @@ Una decisione per file. Le decisioni 0001-0003 sono state scritte il 2026-11-15 
 | [0019](0019-tetto-di-controlli-per-scheda.md) | Tetto di controlli per scheda e IP vero dietro un proxy | 2026-12-18 | `81be1d5` |
 | [0020](0020-formato-dei-lotti-del-seme.md) | Formato dei lotti del seme e prompt per le AI esterne | 2026-12-18 | `da7b6b9` |
 | [0021](0021-lotti-scritti-solo-in-in-arrivo.md) | I lotti del seme li scrive l'agente esterno, solo in `seme-esercizi/in-arrivo/` | 2026-12-18 | `1236f80` |
+| [0022](0022-impronta-separata-dall-id-della-scheda.md) | L'impronta dell'esercizio resta separata dall'id nella scheda, e solo nel server | 2026-12-27 | — |
 
 ## Decisioni sostituite
 

@@ -1,19 +1,9 @@
-import { randomInt, randomChoice } from '../../random.js';
+import { randomChoice } from '../../random.js';
 import { DIFFICULTY } from '../../../data/constants.js';
+import { createExerciseFactory } from '../../makeExercise.js';
 
-const makeExercise = (topicId, i, { question, answer, difficulty, hints, type = 'aperta', generator }) => ({
-  id: `exercise_${topicId}_${i}_${Date.now()}`,
-  topicId: topicId,
-  type: type,
-  question: question,
-  answer: { type: 'string', value: answer },
-  difficulty: difficulty,
-  points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
-  estimatedTime: 5,
-  hints: hints || [],
-  solution: `La risposta corretta e: ${answer}`,
-  metadata: { author: 'ClearMath Generator', createdAt: new Date().toISOString(), version: '1.0', generator, seed: randomInt(1000, 9999) }
-});
+// Costruzione comune degli esercizi (Tappa 19): qui solo le differenze di questo file
+const makeExercise = createExerciseFactory({ estimatedTime: 5 });
 
 // Tabelle estese con segno, verificate contro Math.sin/Math.cos
 const SIN_EXT = { 0: '0', 30: '1/2', 45: '√2/2', 60: '√3/2', 90: '1', 120: '√3/2', 135: '√2/2', 150: '1/2', 180: '0', 210: '-1/2', 225: '-√2/2', 240: '-√3/2', 270: '-1', 300: '-√3/2', 315: '-√2/2', 330: '-1/2' };
