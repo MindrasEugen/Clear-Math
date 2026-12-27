@@ -15,11 +15,11 @@ La tappa è divisa in parti (2026-12-27): la prima prepara gli strumenti, le alt
 - [x] Le 41 copie di `makeExercise` (Gradi 3-13) e i 33 esercizi scritti a mano dei Gradi 1-2 usano `createExerciseFactory`; tempo e punti si possono indicare anche nella singola chiamata (19 test)
 - [x] Fotografia prima e dopo identica (salvo la frase della soluzione, ora sempre con "è")
 
-**19.2 — Grado 5 (pilota)** (fatta il 2026-12-27, manca solo la revisione delle famiglie)
+**19.2 — Grado 5 (pilota)** (completata il 2026-12-27)
 - [x] `templateKey` in ogni variante (nome stabile della variante scelta da `randomChoice` + `switch`, es. `grado5.numeri.potenze.quadrato`), unico in tutto il progetto: 108 varianti
 - [x] `templateVersion` per variante: si alza quando cambia la matematica della variante, non per un ritocco del testo (per ora tutte 1, il valore predefinito)
 - [x] `family` (famiglia di ragionamento) per variante: prima classificazione di Claude; elenco delle famiglie in `server/src/exercises/families.js` (11 famiglie)
-- [ ] Revisione delle famiglie da parte dell'utente
+- [x] Revisione delle famiglie da parte dell'utente: approvate così come sono (2026-12-27)
 - [x] `params` canonici per variante (i numeri e le scelte che definiscono l'istanza; per le scelte multiple l'insieme delle opzioni, non il loro ordine)
 - [x] Test: nessun `templateKey` ripetuto, ogni `family` nell'elenco, impronte stabili (`identita.test.js` e `node scripts/controlla-identita.js 5`)
 
@@ -42,7 +42,7 @@ La tappa è divisa in parti (2026-12-27): la prima prepara gli strumenti, le alt
 - Gradi 6 e 8: `shuffleArray` al posto di `Math.random` (3 file).
 - Verifiche: fotografia identica (5.880 differenze, tutte nella frase della soluzione dei Gradi 6-13, "e:" → "è:"); nessun `Math.random` nei generatori; server 390 test verdi, frontend 45 verdi, lint pulito, build ok.
 
-**19.2 (2026-12-27):** fatta, in attesa della revisione delle famiglie.
+**19.2 (2026-12-27):** fatta; famiglie e assegnazione approvate dall'utente.
 - `server/src/exercises/families.js` (nuovo): 11 famiglie di ragionamento.
 - `server/src/exercises/identityCheck.js` e `server/scripts/controlla-identita.js` (nuovi): controllano chiavi, famiglie e params generando 10.800 esercizi del Grado 5. Regola forte: stessa impronta → stessa risposta (se no manca un parametro); stessa domanda → stessa impronta (se no c'è un parametro che non si vede). Provato togliendo apposta un parametro: il controllo lo trova.
 - `server/src/exercises/generators/__tests__/identita.test.js` (nuovo): lo stesso controllo dentro `pnpm test`.

@@ -2,7 +2,7 @@
 
 Ultima modifica: 2026-12-27
 
-**Tappa in corso:** [Tappa 19 — Identità stabile degli esercizi](29-tappa-19-identita-esercizi.md), iniziata il 2026-12-27: parti 19.1 (strumenti comuni) e 19.2 (Grado 5 pilota: 108 varianti con identità) fatte; manca la revisione delle famiglie da parte dell'utente. [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md) completata il 2026-12-18: gli esercizi nascono nel server e il browser non riceve più le risposte. [Tappa 23](33-tappa-23-correzioni-didattiche.md) completata il 2026-12-18. [Tappa 11](20-tappa-11-backend.md) completata il 2026-12-18 in locale; collegamento a Supabase rimandato dall'utente (per ora Postgres in Docker). [Tappa 04](13-tappa-04-varieta-gradi-5-13.md) in pausa dopo il Grado 5.
+**Tappa in corso:** [Tappa 19 — Identità stabile degli esercizi](29-tappa-19-identita-esercizi.md), iniziata il 2026-12-27: parti 19.1 (strumenti comuni) e 19.2 (Grado 5 pilota: 108 varianti con identità) completate (famiglie approvate dall'utente); prossima la 19.3, gli altri gradi. [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md) completata il 2026-12-18: gli esercizi nascono nel server e il browser non riceve più le risposte. [Tappa 23](33-tappa-23-correzioni-didattiche.md) completata il 2026-12-18. [Tappa 11](20-tappa-11-backend.md) completata il 2026-12-18 in locale; collegamento a Supabase rimandato dall'utente (per ora Postgres in Docker). [Tappa 04](13-tappa-04-varieta-gradi-5-13.md) in pausa dopo il Grado 5.
 
 **Avanzamento:** 7 tappe su 24 completate; in corso o in parte: 04, 05, 06, 13, 19, 22 (primi 13 lotti del seme verificati il 2026-12-18: tutti approvati, 11 dopo le correzioni di Claude).
 

@@ -7,7 +7,7 @@
  * Serve al monitoraggio della copertura (Tappa 20) e a variare il tipo di sforzo nello storico
  * dello studente (Tappa 21).
  *
- * Prima classificazione proposta da Claude il 2026-12-27, da rivedere con l'utente.
+ * Prima classificazione proposta da Claude e approvata dall'utente il 2026-12-27.
  * Per aggiungere una famiglia: una riga qui, con una descrizione che la distingua dalle altre.
  */
 export const FAMILIES = {
