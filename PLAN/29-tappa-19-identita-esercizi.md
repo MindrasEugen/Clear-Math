@@ -8,12 +8,12 @@ Ogni esercizio deve sapere **chi è**: da quale modello nasce, quale istanza mat
 ## Attività
 La tappa è divisa in parti (2026-12-27): la prima prepara gli strumenti, le altre dichiarano l'identità delle varianti un grado alla volta. I generatori stanno in `server/src/exercises/generators/` dalla [Tappa 11.1](25-tappa-11-1-esercizi-dal-server.md).
 
-**19.1 — Strumenti comuni** (in corso)
+**19.1 — Strumenti comuni** (completata il 2026-12-27)
 - [x] Via `Math.random` dai generatori dei Gradi 6 e 8 (seme unico per tutti): `shuffleArray` al posto di `sort(() => Math.random() - 0.5)` in 3 file
 - [x] Script della fotografia `server/scripts/fotografia-esercizi.js`: 10.920 esercizi con un seme fisso, ripetibile
 - [x] `server/src/exercises/makeExercise.js`: `createExerciseFactory` (le differenze tra le copie diventano parametri: tempo stimato, punti, tipo predefinito), `canonicalJson`, `instanceFingerprintOf`, `contentHashOf`; 18 test
-- [ ] Le 41 copie di `makeExercise` e gli esercizi scritti a mano dei Gradi 1-2 usano `createExerciseFactory`
-- [ ] Fotografia prima e dopo identica (salvo la frase della soluzione, ora sempre con "è")
+- [x] Le 41 copie di `makeExercise` (Gradi 3-13) e i 33 esercizi scritti a mano dei Gradi 1-2 usano `createExerciseFactory`; tempo e punti si possono indicare anche nella singola chiamata (19 test)
+- [x] Fotografia prima e dopo identica (salvo la frase della soluzione, ora sempre con "è")
 
 **19.2 — Grado 5 (pilota)**
 - [ ] `templateKey` in ogni variante (nome stabile della variante scelta da `randomChoice` + `switch`, es. `grado5.numeri.potenze.quadrato`), unico in tutto il progetto
@@ -34,7 +34,12 @@ La tappa è divisa in parti (2026-12-27): la prima prepara gli strumenti, le alt
 - `pnpm test`, `pnpm lint`, `pnpm build` verdi; PDF e validatore invariati.
 
 ## Esito
-Da fare.
+**19.1 (2026-12-27):** fatta.
+- `server/src/exercises/makeExercise.js` (nuovo, con `makeExercise.test.js`, 19 test): factory unica e calcolo di `instanceFingerprint` e `contentHash`. Per ora nessun generatore dichiara il suo `template`: `templateKey` e `instanceFingerprint` valgono `null`, `contentHash` c'è sempre.
+- `server/scripts/fotografia-esercizi.js` (nuovo): 10.920 esercizi con seme fisso.
+- Gradi 3-13: 41 file, giro di Codex buono al primo tentativo. Gradi 1-2: 8 file, fatti da Claude con uno script dopo due giri di Codex che si sono fermati senza modificare nulla (vedi `failures.md`).
+- Gradi 6 e 8: `shuffleArray` al posto di `Math.random` (3 file).
+- Verifiche: fotografia identica (5.880 differenze, tutte nella frase della soluzione dei Gradi 6-13, "e:" → "è:"); nessun `Math.random` nei generatori; server 390 test verdi, frontend 45 verdi, lint pulito, build ok.
 
 ## Decisioni prese
 - Tre identificatori distinti (decisione dell'utente, 2026-12-17): `templateKey` (modello didattico), `instanceFingerprint` (istanza matematica, da parametri canonici), `contentHash` (versione del testo). Una correzione grammaticale non cambia l'identità ([ADR 0013](../ADR/0013-identita-degli-esercizi-a-tre-livelli.md)).
@@ -46,3 +51,5 @@ Da fare.
 ## Problemi aperti
 - Dichiarare i `params` di ogni variante è il lavoro più lungo (centinaia di varianti): si fa a lotti per grado.
 - Le opzioni delle scelte multiple sono mescolate: nei `params` va l'insieme delle opzioni, non il loro ordine.
+- Il vecchio id dei generatori (`exercise_<argomento>_<n>_<ora>`) non serve più (il server lo sostituisce con un UUID): da togliere in una pulizia futura.
+- La fotografia non confronta `metadata`: i nomi dei generatori dei Gradi 1-2 sono stati controllati a parte, sul diff.

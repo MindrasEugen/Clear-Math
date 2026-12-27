@@ -105,6 +105,8 @@ export function createExerciseFactory({ estimatedTime = 3, points = [2, 3, 4], t
    * @param {string} [fields.answerType='string'] tipo della risposta; con le opzioni 'multiple_choice'
    * @param {Array<{ id: unknown, label: unknown, correct: boolean }>} [fields.options] scelte multiple
    * @param {string} fields.generator nome della funzione che ha generato l'esercizio
+   * @param {number} [fields.estimatedTime] minuti stimati, se diversi da quelli del file
+   * @param {[number, number, number]} [fields.points] punti per difficoltà, se diversi da quelli del file
    * @param {{ key: string, version?: number, family?: string, params?: object }} [fields.template]
    *   identità della variante (Tappa 19); senza params l'esercizio non ha impronta d'istanza
    */
@@ -117,6 +119,8 @@ export function createExerciseFactory({ estimatedTime = 3, points = [2, 3, 4], t
     answerType = 'string',
     options,
     generator,
+    estimatedTime: exerciseTime = estimatedTime,
+    points: exercisePoints = points,
     template
   }) {
     const hasOptions = Array.isArray(options);
@@ -127,8 +131,10 @@ export function createExerciseFactory({ estimatedTime = 3, points = [2, 3, 4], t
       question,
       answer: { type: hasOptions ? 'multiple_choice' : answerType, value: answer },
       difficulty,
-      points: difficulty === DIFFICULTY.LOW ? points[0] : difficulty === DIFFICULTY.MID ? points[1] : points[2],
-      estimatedTime,
+      points: difficulty === DIFFICULTY.LOW
+        ? exercisePoints[0]
+        : difficulty === DIFFICULTY.MID ? exercisePoints[1] : exercisePoints[2],
+      estimatedTime: exerciseTime,
       hints: hints || [],
       solution: `La risposta corretta è: ${answer}`,
       metadata: {

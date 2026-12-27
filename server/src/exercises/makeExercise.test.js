@@ -64,6 +64,13 @@ describe('createExerciseFactory', () => {
     expect(ex.type).toBe('calcolo');
   });
 
+  it('tempo e punti della singola chiamata vincono su quelli del file', () => {
+    const make = createExerciseFactory({ estimatedTime: 3 });
+    const ex = make('t', 0, { ...base, difficulty: 'high', estimatedTime: 2, points: [1, 2, 3] });
+    expect(ex.estimatedTime).toBe(2);
+    expect(ex.points).toBe(3);
+  });
+
   it('con le opzioni diventa una scelta multipla', () => {
     const make = createExerciseFactory();
     const options = [{ id: 'a', label: '20', correct: true }, { id: 'b', label: '18', correct: false }];

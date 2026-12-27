@@ -14,6 +14,10 @@
 
 import { randomInt, randomChoice, shuffleArray } from '../../random.js';
 import { DIFFICULTY } from '../../../data/constants.js';
+import { createExerciseFactory } from '../../makeExercise.js';
+
+// Costruzione comune degli esercizi (Tappa 19): qui solo le differenze di questo file
+const makeExercise = createExerciseFactory({ estimatedTime: 3, type: 'calcolo' });
 
 // ============================================================================
 // GENERATORE: SISTEMA DECIMALE E VALORE POSIZIONALE FINO A 100
@@ -145,25 +149,14 @@ export function generateSistemaDecimaleExercises(topicId, difficulty = DIFFICULT
       }
     }
 
-    exercises.push({
-      id: `exercise_${topicId}_${i}_${Date.now()}`,
-      topicId: topicId,
+    exercises.push(makeExercise(topicId, i, {
+      question,
+      answer,
+      difficulty,
+      hints,
       type: 'aperta',
-      question: question,
-      answer: { type: 'string', value: answer },
-      difficulty: difficulty,
-      points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
-      estimatedTime: 3,
-      hints: hints || [],
-      solution: `La risposta corretta è: ${answer}`,
-      metadata: {
-        author: 'ClearMath Generator',
-        createdAt: new Date().toISOString(),
-        version: '1.0',
-        generator: 'generateSistemaDecimaleExercises',
-        seed: randomInt(1000, 9999)
-      }
-    });
+      generator: 'generateSistemaDecimaleExercises'
+    }));
   }
 
   return exercises;
@@ -288,25 +281,16 @@ export function generateConteggio100Exercises(topicId, difficulty = DIFFICULTY.L
       }
     }
 
-    exercises.push({
-      id: `exercise_${topicId}_${i}_${Date.now()}`,
-      topicId: topicId,
+    exercises.push(makeExercise(topicId, i, {
+      question,
+      answer,
+      difficulty,
+      hints,
       type: 'aperta',
-      question: question,
-      answer: { type: 'string', value: answer },
-      difficulty: difficulty,
-      points: difficulty === DIFFICULTY.LOW ? 1 : difficulty === DIFFICULTY.MID ? 2 : 3,
       estimatedTime: 2,
-      hints: hints || [],
-      solution: `La risposta corretta è: ${answer}`,
-      metadata: {
-        author: 'ClearMath Generator',
-        createdAt: new Date().toISOString(),
-        version: '1.0',
-        generator: 'generateConteggio100Exercises',
-        seed: randomInt(1000, 9999)
-      }
-    });
+      points: [1, 2, 3],
+      generator: 'generateConteggio100Exercises'
+    }));
   }
 
   return exercises;
@@ -417,25 +401,15 @@ export function generateAddizioneColonnaExercises(topicId, difficulty = DIFFICUL
       }
     }
 
-    exercises.push({
-      id: `exercise_${topicId}_${i}_${Date.now()}`,
-      topicId: topicId,
-      type: 'calcolo',
-      question: question,
-      answer: { type: 'number', value: answer },
-      difficulty: difficulty,
-      points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
+    exercises.push(makeExercise(topicId, i, {
+      question,
+      answer,
+      difficulty,
+      hints,
+      answerType: 'number',
       estimatedTime: 4,
-      hints: hints || [],
-      solution: `La risposta corretta è: ${answer}`,
-      metadata: {
-        author: 'ClearMath Generator',
-        createdAt: new Date().toISOString(),
-        version: '1.0',
-        generator: 'generateAddizioneColonnaExercises',
-        seed: randomInt(1000, 9999)
-      }
-    });
+      generator: 'generateAddizioneColonnaExercises'
+    }));
   }
 
   return exercises;
@@ -547,25 +521,15 @@ export function generateSottrazioneColonnaExercises(topicId, difficulty = DIFFIC
       }
     }
 
-    exercises.push({
-      id: `exercise_${topicId}_${i}_${Date.now()}`,
-      topicId: topicId,
-      type: 'calcolo',
-      question: question,
-      answer: { type: 'number', value: answer },
-      difficulty: difficulty,
-      points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
+    exercises.push(makeExercise(topicId, i, {
+      question,
+      answer,
+      difficulty,
+      hints,
+      answerType: 'number',
       estimatedTime: 4,
-      hints: hints || [],
-      solution: `La risposta corretta è: ${answer}`,
-      metadata: {
-        author: 'ClearMath Generator',
-        createdAt: new Date().toISOString(),
-        version: '1.0',
-        generator: 'generateSottrazioneColonnaExercises',
-        seed: randomInt(1000, 9999)
-      }
-    });
+      generator: 'generateSottrazioneColonnaExercises'
+    }));
   }
 
   return exercises;
@@ -663,25 +627,14 @@ export function generateMoltiplicazioneExercises(topicId, difficulty = DIFFICULT
       }
     }
 
-    exercises.push({
-      id: `exercise_${topicId}_${i}_${Date.now()}`,
-      topicId: topicId,
-      type: 'calcolo',
-      question: question,
-      answer: { type: 'number', value: answer },
-      difficulty: difficulty,
-      points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
-      estimatedTime: 3,
-      hints: hints || [],
-      solution: `La risposta corretta è: ${answer}`,
-      metadata: {
-        author: 'ClearMath Generator',
-        createdAt: new Date().toISOString(),
-        version: '1.0',
-        generator: 'generateMoltiplicazioneExercises',
-        seed: randomInt(1000, 9999)
-      }
-    });
+    exercises.push(makeExercise(topicId, i, {
+      question,
+      answer,
+      difficulty,
+      hints,
+      answerType: 'number',
+      generator: 'generateMoltiplicazioneExercises'
+    }));
   }
 
   return exercises;
@@ -824,29 +777,15 @@ export function generateTabellineExercises(topicId, difficulty = DIFFICULTY.LOW,
       }
     }
 
-    const exercise = {
-      id: `exercise_${topicId}_${i}_${Date.now()}`,
-      topicId: topicId,
-      type: options ? 'multipla' : 'calcolo',
-      question: question,
-      answer: { type: options ? 'multiple_choice' : 'number', value: answer },
-      difficulty: difficulty,
-      points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
-      estimatedTime: 3,
-      hints: hints || [],
-      solution: `La risposta corretta è: ${answer}`,
-      metadata: {
-        author: 'ClearMath Generator',
-        createdAt: new Date().toISOString(),
-        version: '1.0',
-        generator: 'generateTabellineExercises',
-        seed: randomInt(1000, 9999)
-      }
-    };
-
-    if (options) {
-      exercise.options = options;
-    }
+    const exercise = makeExercise(topicId, i, {
+      question,
+      answer,
+      difficulty,
+      hints,
+      answerType: 'number',
+      options,
+      generator: 'generateTabellineExercises'
+    });
 
     exercises.push(exercise);
   }
@@ -970,25 +909,14 @@ export function generateDivisioneExercises(topicId, difficulty = DIFFICULTY.LOW,
       }
     }
 
-    exercises.push({
-      id: `exercise_${topicId}_${i}_${Date.now()}`,
-      topicId: topicId,
-      type: 'calcolo',
-      question: question,
-      answer: { type: 'string', value: answer },
-      difficulty: difficulty,
-      points: difficulty === DIFFICULTY.LOW ? 2 : difficulty === DIFFICULTY.MID ? 3 : 4,
+    exercises.push(makeExercise(topicId, i, {
+      question,
+      answer,
+      difficulty,
+      hints,
       estimatedTime: 4,
-      hints: hints || [],
-      solution: `La risposta corretta è: ${answer}`,
-      metadata: {
-        author: 'ClearMath Generator',
-        createdAt: new Date().toISOString(),
-        version: '1.0',
-        generator: 'generateDivisioneExercises',
-        seed: randomInt(1000, 9999)
-      }
-    });
+      generator: 'generateDivisioneExercises'
+    }));
   }
 
   return exercises;
