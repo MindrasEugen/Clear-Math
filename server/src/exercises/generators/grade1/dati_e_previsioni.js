@@ -60,7 +60,7 @@ export function generateRaccoltaDatiExercises(topicId, difficulty = DIFFICULTY.L
   }
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Raccolta semplice
@@ -75,6 +75,11 @@ export function generateRaccoltaDatiExercises(topicId, difficulty = DIFFICULTY.L
           const unique = [...new Set(responses)];
           answer = unique.length.toString();
           hints = [`Conta quante risposte diverse ci sono`];
+          template = {
+            key: 'grado1.dati.raccolta_dati.risposte_diverse',
+            family: 'lettura_dati',
+            params: { responses }
+          };
           break;
         }
         case 'moda': {
@@ -85,6 +90,11 @@ export function generateRaccoltaDatiExercises(topicId, difficulty = DIFFICULTY.L
           question = `Hai chiesto a ${responses.length} bambini qual è il loro ${topic}. Le risposte sono: ${responses.join(', ')}. Qual è la risposta più comune?`;
           answer = target.toString();
           hints = [`Conta quante volte compare ogni risposta e trova quella più frequente`];
+          template = {
+            key: 'grado1.dati.raccolta_dati.moda',
+            family: 'lettura_dati',
+            params: { responses }
+          };
           break;
         }
       }
@@ -108,6 +118,11 @@ export function generateRaccoltaDatiExercises(topicId, difficulty = DIFFICULTY.L
           const freq = responses.filter(r => r === targetValue).length;
           answer = freq.toString();
           hints = [`Conta quante volte compare "${targetValue}"`];
+          template = {
+            key: 'grado1.dati.raccolta_dati.quanti_hanno',
+            family: 'lettura_dati',
+            params: { responses, targetValue }
+          };
           break;
         }
         case 'quanti_non_hanno': {
@@ -115,6 +130,11 @@ export function generateRaccoltaDatiExercises(topicId, difficulty = DIFFICULTY.L
           const notFreq = responses.filter(r => r !== targetValue).length;
           answer = notFreq.toString();
           hints = [`Sottrai da ${numStudents} quanti hanno risposto "${targetValue}"`];
+          template = {
+            key: 'grado1.dati.raccolta_dati.quanti_non_hanno',
+            family: 'lettura_dati',
+            params: { responses, targetValue }
+          };
           break;
         }
       }
@@ -130,6 +150,11 @@ export function generateRaccoltaDatiExercises(topicId, difficulty = DIFFICULTY.L
           question = `Vuoi fare un'indagine su "${topic}" in una classe di ${numStudents} bambini. Che domanda puoi fare?`;
           answer = `Qual è il tuo ${topic}?`;
           hints = [`La domanda deve essere chiara e adatta ai bambini`];
+          template = {
+            key: 'grado1.dati.raccolta_dati.domanda_indagine',
+            family: 'ragionamento_statistico',
+            params: { topic }
+          };
           break;
         }
         case 'media_risposte': {
@@ -138,6 +163,11 @@ export function generateRaccoltaDatiExercises(topicId, difficulty = DIFFICULTY.L
           question = `In un'indagine su "${topic}" hai intervistato ${numStudents} bambini e hai ottenuto ${numDiverse} risposte diverse. In media, quanti bambini hanno dato ciascuna risposta (arrotonda all'intero più vicino)?`;
           answer = Math.round(numStudents / numDiverse).toString();
           hints = [`Dividi il numero di bambini per il numero di risposte diverse`];
+          template = {
+            key: 'grado1.dati.raccolta_dati.media_risposte',
+            family: 'calcolo_diretto',
+            params: { numStudents, numDiverse }
+          };
           break;
         }
       }
@@ -148,6 +178,7 @@ export function generateRaccoltaDatiExercises(topicId, difficulty = DIFFICULTY.L
       answer,
       difficulty,
       hints,
+      template,
       generator: 'generateRaccoltaDatiExercises'
     }));
   }
@@ -168,7 +199,7 @@ export function generateRappresentazioneExercises(topicId, difficulty = DIFFICUL
   const fruits = ['mela', ' banana', 'pera', 'arancia'];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Leggere pittogramma semplice
@@ -181,6 +212,11 @@ export function generateRappresentazioneExercises(topicId, difficulty = DIFFICUL
           question = `Nel pittogramma ci sono ${symbolCount} simboli di ${fruit}. Quante ${fruit} sono rappresentate?`;
           answer = symbolCount.toString();
           hints = [`Ogni simbolo rappresenta una ${fruit}`];
+          template = {
+            key: 'grado1.dati.rappresentazione.diretto',
+            family: 'lettura_dati',
+            params: { symbolCount }
+          };
           break;
         }
         case 'quante_mancano': {
@@ -189,6 +225,11 @@ export function generateRappresentazioneExercises(topicId, difficulty = DIFFICUL
           question = `Nel pittogramma ci sono ${symbolCount} simboli di ${fruit}. Quanti ne mancano per arrivare a ${target}?`;
           answer = (target - symbolCount).toString();
           hints = [`Calcola ${target} - ${symbolCount}`];
+          template = {
+            key: 'grado1.dati.rappresentazione.quante_mancano',
+            family: 'lettura_dati',
+            params: { symbolCount, target }
+          };
           break;
         }
       }
@@ -206,12 +247,22 @@ export function generateRappresentazioneExercises(topicId, difficulty = DIFFICUL
           question = `Nel pittogramma ci sono ${count1} ${fruit1} e ${count2} ${fruit2}. Ci sono più ${fruit1} o più ${fruit2}?`;
           answer = count1 > count2 ? fruit1 : count2 > count1 ? fruit2 : 'uguali';
           hints = [`Conta i simboli di ogni frutta e confrontali`];
+          template = {
+            key: 'grado1.dati.rappresentazione.confronto',
+            family: 'lettura_dati',
+            params: { count1, count2, fruit1, fruit2 }
+          };
           break;
         }
         case 'totale': {
           question = `Nel pittogramma ci sono ${count1} ${fruit1} e ${count2} ${fruit2}. Quante ne rappresenta il pittogramma in totale?`;
           answer = (count1 + count2).toString();
           hints = [`Somma i due valori`];
+          template = {
+            key: 'grado1.dati.rappresentazione.totale',
+            family: 'lettura_dati',
+            params: { count1, count2 }
+          };
           break;
         }
       }
@@ -232,6 +283,11 @@ export function generateRappresentazioneExercises(topicId, difficulty = DIFFICUL
           question = `Devi rappresentare questi dati con un pittogramma: ${dataString}. Descrivi come lo faresti.`;
           answer = `Disegnerei ${Object.entries(data).map(([k, v]) => `${v} simboli di ${k}`).join(' e ')}`;
           hints = [`Ogni categoria ha bisogno di un numero di simboli proporzionale ai dati`];
+          template = {
+            key: 'grado1.dati.rappresentazione.descrivi',
+            family: 'lettura_dati',
+            params: { dati: Object.entries(data) }
+          };
           break;
         }
         case 'totale_simboli': {
@@ -239,6 +295,11 @@ export function generateRappresentazioneExercises(topicId, difficulty = DIFFICUL
           question = `Un pittogramma mostra questi dati: ${dataString}. Quanti simboli in totale servono per rappresentarli tutti?`;
           answer = total.toString();
           hints = [`Somma tutti i valori dei dati`];
+          template = {
+            key: 'grado1.dati.rappresentazione.totale_simboli',
+            family: 'lettura_dati',
+            params: { valori: Object.values(data) }
+          };
           break;
         }
       }
@@ -249,6 +310,7 @@ export function generateRappresentazioneExercises(topicId, difficulty = DIFFICUL
       answer,
       difficulty,
       hints,
+      template,
       generator: 'generateRappresentazioneExercises'
     }));
   }
@@ -289,7 +351,7 @@ export function generateProbabilitaExercises(topicId, difficulty = DIFFICULTY.LO
   ];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints, options, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Classificazione evento
@@ -304,6 +366,11 @@ export function generateProbabilitaExercises(topicId, difficulty = DIFFICULTY.LO
           question = `L'evento "${event}" è certo, possibile o impossibile?`;
           answer = category;
           hints = [`Pensa se l'evento può accadere sempre, a volte o mai`];
+          template = {
+            key: 'grado1.dati.probabilita.classifica',
+            family: 'classificazione',
+            params: { event }
+          };
           break;
         }
         case 'multipla': {
@@ -315,6 +382,11 @@ export function generateProbabilitaExercises(topicId, difficulty = DIFFICULTY.LO
           answer = category;
           options = ['certo', 'possibile', 'impossibile'].map(c => ({ id: c, label: c, correct: c === category }));
           hints = [`Pensa se l'evento può accadere sempre, a volte o mai`];
+          template = {
+            key: 'grado1.dati.probabilita.multipla',
+            family: 'classificazione',
+            params: { event, opzioni: options.map(option => option.label).sort() }
+          };
           break;
         }
       }
@@ -333,6 +405,11 @@ export function generateProbabilitaExercises(topicId, difficulty = DIFFICULTY.LO
           question = `Quale di questi eventi è più probabile che accada: "${event1}" o "${event2}"?`;
           answer = certainFirst ? 'Il primo' : 'Il secondo';
           hints = [`Un evento certo è sempre più probabile di un evento possibile`];
+          template = {
+            key: 'grado1.dati.probabilita.confronto',
+            family: 'confronto',
+            params: { event1, event2 }
+          };
           break;
         }
         case 'vero_falso': {
@@ -348,6 +425,11 @@ export function generateProbabilitaExercises(topicId, difficulty = DIFFICULTY.LO
             { id: 'falso', label: 'falso', correct: !claimCorrect }
           ];
           hints = [`Un evento certo è sempre più probabile di uno possibile`];
+          template = {
+            key: 'grado1.dati.probabilita.vero_falso',
+            family: 'confronto',
+            params: { certEvent, possEvent, claimCorrect, opzioni: options.map(option => option.label).sort() }
+          };
           break;
         }
       }
@@ -368,6 +450,11 @@ export function generateProbabilitaExercises(topicId, difficulty = DIFFICULTY.LO
           question = `Se so che "${event1}" è ${label1} e "${event2}" è ${label2}, quale dei due accadrà sicuramente?`;
           answer = certainFirst ? 'Il primo' : 'Il secondo';
           hints = [`L'evento certo accadrà sicuramente, quello impossibile non accadrà mai`];
+          template = {
+            key: 'grado1.dati.probabilita.confronto_estremo',
+            family: 'confronto',
+            params: { label1, label2 }
+          };
           break;
         }
         case 'tre_eventi': {
@@ -384,6 +471,11 @@ export function generateProbabilitaExercises(topicId, difficulty = DIFFICULTY.LO
           question = `Tra questi tre eventi, quale è certo? <br /> 1) "${eventsShuffled[0]}" <br /> 2) "${eventsShuffled[1]}" <br /> 3) "${eventsShuffled[2]}"`;
           answer = (certIndex + 1).toString();
           hints = [`Un evento certo accade sempre, senza eccezioni`];
+          template = {
+            key: 'grado1.dati.probabilita.tre_eventi',
+            family: 'classificazione',
+            params: { eventsShuffled }
+          };
           break;
         }
       }
@@ -395,6 +487,7 @@ export function generateProbabilitaExercises(topicId, difficulty = DIFFICULTY.LO
       difficulty,
       hints,
       options,
+      template,
       generator: 'generateProbabilitaExercises'
     });
 

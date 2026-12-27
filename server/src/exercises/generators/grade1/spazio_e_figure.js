@@ -72,7 +72,7 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
   const nonContainerRelations = relations.filter(relation => !relation.pair.includes('dentro'));
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints, options, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Identificazione singola
@@ -89,6 +89,11 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
           question = `${subjectAtStart(obj2)} è ${describePosition(opposite, obj1)}. Allora ${subject(obj1)} è ${describePosition(position, obj2, true)}.`;
           answer = position;
           hints = [`Pensa alle posizioni relative: ${rel.pair.join(' o ')}`];
+          template = {
+            key: 'grado1.spazio.orientamento.low_diretto',
+            family: 'ragionamento_spaziale',
+            params: { opposite }
+          };
           break;
         }
         case 'multipla': {
@@ -96,6 +101,11 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
           answer = position;
           options = rel.pair.map(p => ({ id: p, label: p, correct: p === position }));
           hints = [`Scegli tra: ${rel.pair.join(' o ')}`];
+          template = {
+            key: 'grado1.spazio.orientamento.multipla',
+            family: 'ragionamento_spaziale',
+            params: { position, opzioni: [...rel.pair].sort() }
+          };
           break;
         }
         case 'vero_falso': {
@@ -109,6 +119,11 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
             { id: 'falso', label: 'falso', correct: !isTrue }
           ];
           hints = [`Confronta la posizione descritta con quella della domanda`];
+          template = {
+            key: 'grado1.spazio.orientamento.vero_falso',
+            family: 'ragionamento_spaziale',
+            params: { position, claimed }
+          };
           break;
         }
       }
@@ -127,6 +142,11 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
           question = `Se ${subject(obj)} è ${describePosition(position, reference)}, dove si trova rispetto ${rispetto(reference)}?`;
           answer = position;
           hints = [`La posizione relativa è ${rel.pair.join(' o ')}`];
+          template = {
+            key: 'grado1.spazio.orientamento.mid_diretto',
+            family: 'ragionamento_spaziale',
+            params: { position }
+          };
           break;
         }
         case 'inverso': {
@@ -134,6 +154,11 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
           question = `Se ${subject(obj)} è ${describePosition(position, table)}, il tavolo è ${describePosition(opposite, obj, true)}.`;
           answer = opposite;
           hints = [`Se A è ${position} B, allora B è ${opposite} A`];
+          template = {
+            key: 'grado1.spazio.orientamento.inverso',
+            family: 'ragionamento_spaziale',
+            params: { position }
+          };
           break;
         }
       }
@@ -153,6 +178,11 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
           question = `${subjectAtStart(obj1)} è ${describePosition(direction, obj2)}. ${subjectAtStart(obj2)} è ${describePosition(direction, obj3)}. Dove si trova ${subject(obj1)} rispetto ${rispetto(obj3)}?`;
           answer = direction;
           hints = [`Se la stessa relazione si ripete due volte nella stessa direzione, vale anche tra il primo e il terzo oggetto`];
+          template = {
+            key: 'grado1.spazio.orientamento.catena_transitiva',
+            family: 'ragionamento_spaziale',
+            params: { direction }
+          };
           break;
         }
         case 'catena_vero_falso': {
@@ -165,6 +195,11 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
             { id: 'falso', label: 'falso', correct: !isTrue }
           ];
           hints = [`Segui la catena delle relazioni fino in fondo`];
+          template = {
+            key: 'grado1.spazio.orientamento.catena_vero_falso',
+            family: 'ragionamento_spaziale',
+            params: { direction, claimed }
+          };
           break;
         }
       }
@@ -176,6 +211,7 @@ export function generateOrientamentoExercises(topicId, difficulty = DIFFICULTY.L
       difficulty,
       hints,
       options,
+      template,
       generator: 'generateOrientamentoExercises'
     });
 
@@ -196,7 +232,7 @@ export function generatePosizioniExercises(topicId, difficulty = DIFFICULTY.LOW,
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Posizione singola su griglia
@@ -211,18 +247,33 @@ export function generatePosizioniExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Su una griglia ${rows}x${cols}, in quale posizione si trova l'oggetto in riga ${row}, colonna ${col}?`;
           answer = `Riga ${row}, Colonna ${col}`;
           hints = [`Conta le righe dall'alto e le colonne da sinistra`];
+          template = {
+            key: 'grado1.spazio.posizioni.posizione',
+            family: 'ragionamento_spaziale',
+            params: { rows, cols, row, col }
+          };
           break;
         }
         case 'totale_caselle': {
           question = `Una griglia ha ${rows} righe e ${cols} colonne. Quante caselle ci sono in totale?`;
           answer = (rows * cols).toString();
           hints = [`Moltiplica il numero di righe per il numero di colonne`];
+          template = {
+            key: 'grado1.spazio.posizioni.totale_caselle',
+            family: 'calcolo_diretto',
+            params: { rows, cols }
+          };
           break;
         }
         case 'righe_sopra': {
           question = `Un oggetto si trova in riga ${row} su una griglia di ${rows} righe. Quante righe ci sono sopra di lui?`;
           answer = (row - 1).toString();
           hints = [`Conta le righe prima della riga ${row}`];
+          template = {
+            key: 'grado1.spazio.posizioni.righe_sopra',
+            family: 'ragionamento_spaziale',
+            params: { row, rows }
+          };
           break;
         }
       }
@@ -246,6 +297,11 @@ export function generatePosizioniExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Parti dal punto (0,0) e segui questo percorso: ${path.join(' → ')}. In quale posizione (riga, colonna) ti trovi alla fine?`;
           answer = `(${dRow}, ${dCol})`;
           hints = [`Su/giù cambiano la riga, destra/sinistra cambiano la colonna`];
+          template = {
+            key: 'grado1.spazio.posizioni.posizione_finale',
+            family: 'ragionamento_spaziale',
+            params: { path }
+          };
           break;
         }
         case 'conta_passi': {
@@ -254,6 +310,11 @@ export function generatePosizioniExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `Nel percorso ${path.join(' → ')}, quante volte compare il movimento "${target}"?`;
           answer = occurrences.toString();
           hints = [`Conta quante volte vedi la parola "${target}" nel percorso`];
+          template = {
+            key: 'grado1.spazio.posizioni.conta_passi',
+            family: 'lettura_dati',
+            params: { path, target }
+          };
           break;
         }
       }
@@ -277,6 +338,11 @@ export function generatePosizioniExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `In una griglia ${size}x${size}, trovi l'oggetto in (${startRow},${startCol}) e vuoi raggiungere (${endRow},${endCol}). Quale percorso devi fare (un passo alla volta)?`;
           answer = fullPath.length > 0 ? fullPath.join(', ') : 'nessun movimento';
           hints = [`Calcola prima la differenza di riga, poi quella di colonna`];
+          template = {
+            key: 'grado1.spazio.posizioni.percorso_minimo',
+            family: 'ragionamento_spaziale',
+            params: { size, startRow, startCol, endRow, endCol }
+          };
           break;
         }
         case 'distanza': {
@@ -284,6 +350,11 @@ export function generatePosizioniExercises(topicId, difficulty = DIFFICULTY.LOW,
           question = `In una griglia ${size}x${size}, quanti passi minimi servono per andare da (${startRow},${startCol}) a (${endRow},${endCol}), muovendoti solo su, giù, destra o sinistra?`;
           answer = distance.toString();
           hints = [`Somma la differenza di riga e la differenza di colonna, prese in valore assoluto`];
+          template = {
+            key: 'grado1.spazio.posizioni.distanza',
+            family: 'ragionamento_spaziale',
+            params: { size, startRow, startCol, endRow, endCol }
+          };
           break;
         }
       }
@@ -294,6 +365,7 @@ export function generatePosizioniExercises(topicId, difficulty = DIFFICULTY.LOW,
       answer,
       difficulty,
       hints,
+      template,
       estimatedTime: 3,
       points: [2, 3, 4],
       generator: 'generatePosizioniExercises'
@@ -323,7 +395,7 @@ export function generateFormeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
   const colors = ['rosso', 'blu', 'verde', 'giallo', 'arancione', 'viola'];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints, options, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Riconoscimento singola forma
@@ -335,12 +407,22 @@ export function generateFormeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
           question = `Quale forma è questa? <br /> <b>${shape.description}</b>`;
           answer = shape.name;
           hints = [`Pensa alle forme geometriche di base`];
+          template = {
+            key: 'grado1.spazio.forme.descrizione',
+            family: 'classificazione',
+            params: { descrizione: shape.description }
+          };
           break;
         }
         case 'conta_lati': {
           question = `Quanti lati ha un ${shape.name}?`;
           answer = shape.sides.toString();
           hints = [`Pensa alla forma del ${shape.name} e conta i suoi lati`];
+          template = {
+            key: 'grado1.spazio.forme.conta_lati',
+            family: 'conoscenza',
+            params: { forma: shape.name }
+          };
           break;
         }
       }
@@ -359,6 +441,11 @@ export function generateFormeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
         correct: s.id === shape.id
       })));
       hints = [`Osserva i lati e le altre caratteristiche di ogni forma`];
+      template = {
+        key: 'grado1.spazio.forme.mid',
+        family: 'classificazione',
+        params: { descrizione: shape.clue, opzioni: allShapes.map(s => s.name).sort() }
+      };
 
     } else {
       // Livello HIGH: Classificazione e verifica
@@ -371,6 +458,11 @@ export function generateFormeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
           question = `Hai una forma di colore ${color} che ha ${shape.clue}. Che forma è?`;
           answer = shape.name;
           hints = [`Il colore non è rilevante, osserva le caratteristiche della forma`];
+          template = {
+            key: 'grado1.spazio.forme.colore_lati',
+            family: 'classificazione',
+            params: { descrizione: shape.clue }
+          };
           break;
         }
         case 'vero_falso': {
@@ -385,6 +477,11 @@ export function generateFormeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
             { id: 'falso', label: 'falso', correct: !isTrue }
           ];
           hints = [`Confronta le caratteristiche indicate con quelle della forma proposta`];
+          template = {
+            key: 'grado1.spazio.forme.vero_falso',
+            family: 'classificazione',
+            params: { descrizione: shape.clue, forma: claimedShape.name }
+          };
           break;
         }
       }
@@ -396,6 +493,7 @@ export function generateFormeExercises(topicId, difficulty = DIFFICULTY.LOW, cou
       difficulty,
       hints,
       options,
+      template,
       generator: 'generateFormeExercises'
     });
 

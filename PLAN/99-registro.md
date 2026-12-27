@@ -43,3 +43,5 @@ Ultima modifica: 2026-12-27
 - 2026-12-27 — Tappa 19.1 completata: `makeExercise` unico in tutti i 13 gradi (Gradi 3-13 da Codex, Gradi 1-2 da Claude dopo due giri di Codex fermi), fotografia identica, 390 test del server verdi.
 - 2026-12-27 — Tappa 19.2: 108 varianti del Grado 5 con templateKey, family e params (esempio di Claude, poi 4 giri di Codex tutti buoni); elenco di 11 famiglie, controllo dell'identità con test; fotografia identica, 393 test verdi. In attesa della revisione delle famiglie.
 - 2026-12-27 — Famiglie di ragionamento e assegnazione del Grado 5 approvate dall'utente: Tappa 19.2 completata.
+- 2026-12-27 — Tappa 19.3 iniziata (Gradi 1-4, 405 varianti) con il via dell'utente; regola dei nomi per i livelli senza `case` e per i nomi ripetuti.
+- 2026-12-27 — Tappa 19.3: Grado 1 fatto (93 varianti); aggiunte le famiglie ragionamento_spaziale e ragionamento_logico con l'okay dell'utente; 395 test verdi.

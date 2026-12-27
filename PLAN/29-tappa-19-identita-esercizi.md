@@ -23,7 +23,15 @@ La tappa è divisa in parti (2026-12-27): la prima prepara gli strumenti, le alt
 - [x] `params` canonici per variante (i numeri e le scelte che definiscono l'istanza; per le scelte multiple l'insieme delle opzioni, non il loro ordine)
 - [x] Test: nessun `templateKey` ripetuto, ogni `family` nell'elenco, impronte stabili (`identita.test.js` e `node scripts/controlla-identita.js 5`)
 
-**19.3 e successive — gli altri gradi**, a lotti, insieme alla ripresa della [Tappa 04](13-tappa-04-varieta-gradi-5-13.md)
+**19.3 — Gradi 1-4** (in corso dal 2026-12-27)
+- [x] Grado 1 (93 varianti): 4 giri di Codex buoni; 28 famiglie corrette da Claude (spaziale, logico, problemi a parole, verifiche di calcolo)
+- [ ] Grado 2 (120 varianti)
+- [ ] Grado 3 (96 varianti)
+- [ ] Grado 4 (96 varianti)
+- [ ] Revisione di Claude dell'elenco `templateKey → family` proposto da Codex
+- [ ] `identita.test.js` esteso ai Gradi 1-4
+
+**19.4 e successive — Gradi 6-13**, insieme alla ripresa della [Tappa 04](13-tappa-04-varieta-gradi-5-13.md): prima una regola per i nomi delle varianti, che lì non hanno un `case` con nome
 - [ ] Regola per i generatori futuri: ogni variante nuova nasce con `templateKey`, `family`, `templateVersion` e `params`
 - [ ] Modalità di validazione per famiglia di risposta (numero, frazione, insieme di soluzioni, espressione, scelta multipla, unità di misura): gli insiemi si confrontano senza ordine; nessun sistema di algebra completo ([audit](../audit/2026-12-17-rilettura-tecnica-esterna-audit.md), punto 5)
 
@@ -56,6 +64,9 @@ La tappa è divisa in parti (2026-12-27): la prima prepara gli strumenti, le alt
 - L'impronta non diventa l'id dell'esercizio (2026-12-27): nella scheda l'id resta un UUID casuale, perché due esercizi uguali nella stessa scheda devono avere risposte separate; l'identità sta in `metadata`, solo nel server ([ADR 0022](../ADR/0022-impronta-separata-dall-id-della-scheda.md)).
 - Famiglia = tipo di ragionamento (calcolo diretto, dato mancante, conversione, ...), non argomento: l'argomento c'è già nel `topicId`. Così si può vedere se uno studente fa solo calcoli diretti e mai problemi inversi.
 - `templateKey` = `grado<N>.<nucleo>.<generatore>.<variante>`, senza la difficoltà: nel Grado 5 ogni variante appartiene a un solo livello (lo controlla il test).
+- Nomi delle varianti nei Gradi 1-4 (2026-12-27): il nome del `case`; se lo stesso nome compare in più livelli dello stesso generatore, con il livello davanti (`low_quali_sono`); per un livello senza `case` con nome, il nome del livello (`grado1.numeri.quantita.low`). Le scelte interne senza nome (`if/else`, `strategy`) vanno nei `params`.
+- Due famiglie nuove, `ragionamento_spaziale` e `ragionamento_logico`, con l'okay dell'utente (2026-12-27): nel Grado 1 posizioni, orientamento e connettivi non avevano una famiglia adatta.
+- Famiglie nei Gradi 1-4: le propone Codex scegliendo dall'elenco approvato, Claude rivede l'elenco completo (405 varianti: troppe per classificarle a mano una per una come nel Grado 5).
 - `params` = i valori che lo studente vede, già calcolati (non le estrazioni casuali intermedie); fuori nomi di persone e parole di contesto; `{}` per le domande sempre uguali.
 - La frase della soluzione diventa sempre "La risposta corretta è" (in 29 copie era senza accento): non si vede nella scheda, cambia solo il testo salvato.
 

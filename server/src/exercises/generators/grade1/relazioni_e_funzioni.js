@@ -39,7 +39,7 @@ export function generateClassificazioneExercises(topicId, difficulty = DIFFICULT
   const pluralShape = shape => ({ cerchio: 'cerchi', quadrato: 'quadrati', triangolo: 'triangoli', rettangolo: 'rettangoli' }[shape]);
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Classificazione per colore
@@ -58,12 +58,22 @@ export function generateClassificazioneExercises(topicId, difficulty = DIFFICULT
           question = `Quali oggetti sono di colore ${color}? <br /> ${describedObjects}`;
           answer = objects.filter(o => o.color === color).map(o => o.name).join(', ');
           hints = [`Guarda il colore di ogni oggetto`];
+          template = {
+            key: 'grado1.relazioni.classificazione.low_quali_sono',
+            family: 'classificazione',
+            params: { color, objects }
+          };
           break;
         }
         case 'quanti_non_sono': {
           question = `Quanti oggetti NON sono di colore ${color}? <br /> ${describedObjects}`;
           answer = objects.filter(o => o.color !== color).length.toString();
           hints = [`Conta gli oggetti che hanno un colore diverso da ${color}`];
+          template = {
+            key: 'grado1.relazioni.classificazione.quanti_non_sono',
+            family: 'classificazione',
+            params: { color, objects }
+          };
           break;
         }
       }
@@ -87,12 +97,22 @@ export function generateClassificazioneExercises(topicId, difficulty = DIFFICULT
           question = `Quali figure sono ${criterion}? <br /> ${describedObjects}`;
           answer = matchingObjects.map(o => `${o.shape} ${o.color}`).join(', ') || 'nessuna';
           hints = [`Controlla il ${criteria} di ogni figura`];
+          template = {
+            key: 'grado1.relazioni.classificazione.quali_hanno',
+            family: 'classificazione',
+            params: { criteria, value, objects }
+          };
           break;
         }
         case 'quanti_hanno': {
           question = `Quante figure sono ${criterion}? <br /> ${describedObjects}`;
           answer = matchingObjects.length.toString();
           hints = [`Conta le figure che hanno ${criteria} ${value}`];
+          template = {
+            key: 'grado1.relazioni.classificazione.quanti_hanno',
+            family: 'classificazione',
+            params: { criteria, value, objects }
+          };
           break;
         }
       }
@@ -117,12 +137,22 @@ export function generateClassificazioneExercises(topicId, difficulty = DIFFICULT
           question = `Quali oggetti sono ${objectColor} e ${objectSize}? <br /> ${objects.map(o => o.name).join(', ')}`;
           answer = objects.filter(o => o.color === color && o.size === size).map(o => o.name).join(', ') || 'nessuno';
           hints = [`L'oggetto deve soddisfare ENTRAMBI i criteri`];
+          template = {
+            key: 'grado1.relazioni.classificazione.high_quali_sono',
+            family: 'classificazione',
+            params: { color, size }
+          };
           break;
         }
         case 'quanti_sono': {
           question = `Quanti oggetti sono ${objectColor} e ${objectSize}? <br /> ${objects.map(o => o.name).join(', ')}`;
           answer = objects.filter(o => o.color === color && o.size === size).length.toString();
           hints = [`Conta gli oggetti che soddisfano ENTRAMBI i criteri`];
+          template = {
+            key: 'grado1.relazioni.classificazione.quanti_sono',
+            family: 'classificazione',
+            params: { color, size }
+          };
           break;
         }
       }
@@ -135,7 +165,8 @@ export function generateClassificazioneExercises(topicId, difficulty = DIFFICULT
       hints,
       estimatedTime: 2,
       points: [1, 2, 3],
-      generator: 'generateClassificazioneExercises'
+      generator: 'generateClassificazioneExercises',
+      template
     }));
   }
 
@@ -153,7 +184,7 @@ export function generateOrdinamentoExercises(topicId, difficulty = DIFFICULTY.LO
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Ordinamento di 3 numeri
@@ -166,12 +197,22 @@ export function generateOrdinamentoExercises(topicId, difficulty = DIFFICULTY.LO
           const sorted = [...numbers].sort((a, b) => a - b);
           answer = sorted.join(', ');
           hints = [`Trova il numero più piccolo, poi quello medio, poi il più grande`];
+          template = {
+            key: 'grado1.relazioni.ordinamento.ordina_crescente',
+            family: 'confronto',
+            params: { numbers }
+          };
           break;
         }
         case 'trova_piccolo': {
           question = `Qual è il numero più piccolo tra questi: ${numbers.join(', ')}?`;
           answer = Math.min(...numbers).toString();
           hints = [`Confronta i numeri a coppie per trovare il più piccolo`];
+          template = {
+            key: 'grado1.relazioni.ordinamento.trova_piccolo',
+            family: 'confronto',
+            params: { numbers }
+          };
           break;
         }
       }
@@ -190,6 +231,11 @@ export function generateOrdinamentoExercises(topicId, difficulty = DIFFICULTY.LO
           question = `Ordina questi oggetti dal più corto al più lungo: ${desc}`;
           answer = sorted.map(o => o.name).join(', ');
           hints = [`Confronta le lunghezze in centimetri`];
+          template = {
+            key: 'grado1.relazioni.ordinamento.ordina_lunghezza',
+            family: 'confronto',
+            params: { lengths }
+          };
           break;
         }
         case 'trova_estremo': {
@@ -197,6 +243,11 @@ export function generateOrdinamentoExercises(topicId, difficulty = DIFFICULTY.LO
           question = `Tra questi oggetti, quale è il più lungo? ${desc}`;
           answer = longest.name;
           hints = [`Confronta i valori in centimetri`];
+          template = {
+            key: 'grado1.relazioni.ordinamento.trova_estremo',
+            family: 'confronto',
+            params: { lengths }
+          };
           break;
         }
       }
@@ -212,12 +263,22 @@ export function generateOrdinamentoExercises(topicId, difficulty = DIFFICULTY.LO
           const sorted = [...numbers].sort((a, b) => b - a);
           answer = sorted.join(', ');
           hints = [`Trova il numero più grande prima`];
+          template = {
+            key: 'grado1.relazioni.ordinamento.ordina_decrescente',
+            family: 'confronto',
+            params: { numbers }
+          };
           break;
         }
         case 'trova_grande': {
           question = `Qual è il numero più grande tra questi: ${numbers.join(', ')}?`;
           answer = Math.max(...numbers).toString();
           hints = [`Confronta i numeri uno alla volta`];
+          template = {
+            key: 'grado1.relazioni.ordinamento.trova_grande',
+            family: 'confronto',
+            params: { numbers }
+          };
           break;
         }
       }
@@ -228,7 +289,8 @@ export function generateOrdinamentoExercises(topicId, difficulty = DIFFICULTY.LO
       answer,
       difficulty,
       hints,
-      generator: 'generateOrdinamentoExercises'
+      generator: 'generateOrdinamentoExercises',
+      template
     }));
   }
 
@@ -250,7 +312,7 @@ export function generateConnettiviExercises(topicId, difficulty = DIFFICULTY.LOW
   const properties = ['grande', 'piccolo'];
 
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints, options, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       // Livello LOW: Connettivo E
@@ -263,6 +325,11 @@ export function generateConnettiviExercises(topicId, difficulty = DIFFICULTY.LOW
           question = `Se un oggetto è ${color} E ${shape}, descrivi l'oggetto:`;
           answer = `L'oggetto è ${color} e ${shape}`;
           hints = [`Il connettivo E significa che entrambe le condizioni devono essere vere`];
+          template = {
+            key: 'grado1.relazioni.connettivi.descrivi',
+            family: 'ragionamento_logico',
+            params: { color, shape }
+          };
           break;
         }
         case 'vero_falso': {
@@ -276,6 +343,11 @@ export function generateConnettiviExercises(topicId, difficulty = DIFFICULTY.LOW
             { id: 'falso', label: 'falso', correct: !isTrue }
           ];
           hints = [`Verifica se entrambe le caratteristiche (${color}, ${shape}) sono presenti`];
+          template = {
+            key: 'grado1.relazioni.connettivi.vero_falso',
+            family: 'ragionamento_logico',
+            params: { color, shape, descColor, descShape, opzioni: ['falso', 'vero'] }
+          };
           break;
         }
       }
@@ -291,12 +363,22 @@ export function generateConnettiviExercises(topicId, difficulty = DIFFICULTY.LOW
           question = `Se un oggetto NON è ${wrongColor}, può essere ${color}?`;
           answer = 'sì';
           hints = [`NON ${wrongColor} significa che può essere di qualsiasi altro colore`];
+          template = {
+            key: 'grado1.relazioni.connettivi.puo_essere',
+            family: 'ragionamento_logico',
+            params: { color, wrongColor }
+          };
           break;
         }
         case 'sicuramente': {
           question = `Un oggetto NON è ${wrongColor}. È SICURAMENTE ${color}?`;
           answer = 'no';
           hints = [`NON ${wrongColor} lascia aperte diverse possibilità, non solo ${color}`];
+          template = {
+            key: 'grado1.relazioni.connettivi.sicuramente',
+            family: 'ragionamento_logico',
+            params: { color, wrongColor }
+          };
           break;
         }
       }
@@ -317,6 +399,11 @@ export function generateConnettiviExercises(topicId, difficulty = DIFFICULTY.LOW
           question = `Un oggetto è ${descColor}, ${descShape} e ${descProp}. È vero che è ${color} E ${shape}?`;
           answer = isCorrect ? 'sì' : 'no';
           hints = [`Verifica se tutte e tre le descrizioni corrispondono`];
+          template = {
+            key: 'grado1.relazioni.connettivi.combinazione',
+            family: 'ragionamento_logico',
+            params: { color, shape, descColor, descShape, descProp }
+          };
           break;
         }
         case 'trova_errore': {
@@ -326,6 +413,11 @@ export function generateConnettiviExercises(topicId, difficulty = DIFFICULTY.LOW
           question = `Cerchi un oggetto ${color} E ${shape}. Trovi un oggetto ${descColor} e ${descShape}. Quale caratteristica NON corrisponde?`;
           answer = wrongAttr;
           hints = [`Confronta colore e forma separatamente con quelli cercati`];
+          template = {
+            key: 'grado1.relazioni.connettivi.trova_errore',
+            family: 'ragionamento_logico',
+            params: { color, shape, descColor, descShape }
+          };
           break;
         }
       }
@@ -337,7 +429,8 @@ export function generateConnettiviExercises(topicId, difficulty = DIFFICULTY.LOW
       difficulty,
       hints,
       options,
-      generator: 'generateConnettiviExercises'
+      generator: 'generateConnettiviExercises',
+      template
     });
 
     exercises.push(exercise);

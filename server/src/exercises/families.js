@@ -7,7 +7,8 @@
  * Serve al monitoraggio della copertura (Tappa 20) e a variare il tipo di sforzo nello storico
  * dello studente (Tappa 21).
  *
- * Prima classificazione proposta da Claude e approvata dall'utente il 2026-12-27.
+ * Prima classificazione proposta da Claude e approvata dall'utente il 2026-12-27; ragionamento_spaziale e
+ * ragionamento_logico aggiunte con l'okay dell'utente lo stesso giorno (servivano dal Grado 1).
  * Per aggiungere una famiglia: una riga qui, con una descrizione che la distingua dalle altre.
  */
 export const FAMILIES = {
@@ -21,7 +22,9 @@ export const FAMILIES = {
   problema_contesto: 'Problema a parole in una situazione reale, con più passaggi da scegliere e collegare.',
   lettura_dati: 'Leggere e combinare dati da una tabella, un grafico o una rappresentazione.',
   ragionamento_statistico: 'Giudicare come si raccolgono o si interpretano i dati (campione rappresentativo, distorsioni).',
-  regolarita: 'Trovare o continuare la regola di una sequenza o di uno schema.'
+  regolarita: 'Trovare o continuare la regola di una sequenza o di uno schema.',
+  ragionamento_spaziale: 'Ragionare su posizioni, direzioni, percorsi, simmetrie e relazioni tra linee nello spazio o su una griglia.',
+  ragionamento_logico: 'Usare i connettivi (non, e, o) e i quantificatori (sempre, a volte, mai, sicuramente), o trovare l\'errore in un ragionamento.'
 };
 
 /** Elenco dei nomi delle famiglie. */

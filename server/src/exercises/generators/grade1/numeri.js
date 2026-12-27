@@ -34,7 +34,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let exerciseType, question, answer, hints;
+    let exerciseType, question, answer, hints, template;
     
     // Livello LOW: Conteggio base 1-10
     if (difficulty === DIFFICULTY.LOW) {
@@ -50,6 +50,11 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Inizia da 1 e continua a contare in avanti`,
             `Dopo 1 viene 2, dopo 2 viene 3, e così via`
           ];
+          template = {
+            key: 'grado1.numeri.conteggio.progressivo',
+            family: 'regolarita',
+            params: { maxForward }
+          };
           break;
         }
           
@@ -62,6 +67,11 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Inizia da ${maxBackward} e continua a contare all'indietro`,
             `Dopo ${maxBackward} viene ${maxBackward - 1}, dopo ${maxBackward - 1} viene ${maxBackward - 2}, e così via`
           ];
+          template = {
+            key: 'grado1.numeri.conteggio.regressivo',
+            family: 'regolarita',
+            params: { maxBackward }
+          };
           break;
         }
           
@@ -76,6 +86,11 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Conta una ${objects} alla volta`,
             `Usa le dita per tenere il conto se ti aiuta`
           ];
+          template = {
+            key: 'grado1.numeri.conteggio.quantita',
+            family: 'lettura_dati',
+            params: { numItems }
+          };
           break;
         }
           
@@ -89,6 +104,11 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Conta ogni ${symbol} uno alla volta`,
             `Se ti aiuta, segna ogni ${symbol} con un pennarello`
           ];
+          template = {
+            key: 'grado1.numeri.conteggio.simboli',
+            family: 'lettura_dati',
+            params: { numSymbols }
+          };
           break;
         }
       }
@@ -106,6 +126,11 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Continua a contare da dove ti sei fermato`,
             `Ricordati: dopo 9 viene 10, dopo 10 viene 11`
           ];
+          template = {
+            key: 'grado1.numeri.conteggio.progressivo_1_20',
+            family: 'regolarita',
+            params: { maxMid }
+          };
           break;
         }
           
@@ -117,6 +142,11 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Inizia da ${startMid} e sottrai 1 ogni volta`,
             `Dopo 11 viene 10, dopo 10 viene 9`
           ];
+          template = {
+            key: 'grado1.numeri.conteggio.regressivo_1_20',
+            family: 'regolarita',
+            params: { startMid }
+          };
           break;
         }
           
@@ -131,6 +161,11 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Guarda i numeri prima e dopo lo spazio vuoto`,
             `Conta in ordine per trovare il numero mancante`
           ];
+          template = {
+            key: 'grado1.numeri.conteggio.sequenza_mancante',
+            family: 'regolarita',
+            params: { sequence }
+          };
           break;
         }
           
@@ -144,6 +179,11 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Aggiungi 1 al numero precedente per ogni passaggio`,
             `Pratica: ${startSeq}, ${startSeq + 1}, ${startSeq + 2}`
           ];
+          template = {
+            key: 'grado1.numeri.conteggio.completa_sequenza',
+            family: 'regolarita',
+            params: { startSeq, endSeq: startSeq + seqItems - 1 }
+          };
           break;
         }
       }
@@ -162,6 +202,11 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Continua da ${startHigh} e aggiungi 1 ogni volta`,
             `Attenzione ai passaggi tra decine: 19, 20`
           ];
+          template = {
+            key: 'grado1.numeri.conteggio.progressivo_alt',
+            family: 'regolarita',
+            params: { startHigh, endHigh }
+          };
           break;
         }
           
@@ -174,6 +219,11 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `Inizia da ${startHighDown} e sottrai 1 ogni volta`,
             `Fai attenzione: dopo 20 viene 19, dopo 19 viene 18`
           ];
+          template = {
+            key: 'grado1.numeri.conteggio.regressivo_alt',
+            family: 'regolarita',
+            params: { startHighDown, endHighDown }
+          };
           break;
         }
           
@@ -185,6 +235,11 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
             `La decina del ${decade} include tutti i numeri da ${decade} a ${decade + 9}`,
             `Esempio: la decina del 10 va da 10 a 19`
           ];
+          template = {
+            key: 'grado1.numeri.conteggio.sequenza_decimale',
+            family: 'regolarita',
+            params: { decade }
+          };
           break;
         }
       }
@@ -195,6 +250,7 @@ export function generateConteggioExercises(topicId, difficulty = DIFFICULTY.LOW,
       answer,
       difficulty,
       hints,
+      template,
       estimatedTime: 2,
       generator: 'generateConteggioExercises'
     }));
@@ -214,7 +270,7 @@ export function generateQuantitaExercises(topicId, difficulty = DIFFICULTY.LOW, 
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
 
     if (difficulty === DIFFICULTY.LOW) {
       const num1 = randomInt(1, 5);
@@ -227,11 +283,21 @@ export function generateQuantitaExercises(topicId, difficulty = DIFFICULTY.LOW, 
         question = `Quante ${symbol} ci sono? ${symbol.repeat(num1)}`;
         answer = num1.toString();
         hints = [`Conta ogni ${object} uno alla volta`];
+        template = {
+          key: 'grado1.numeri.quantita.low',
+          family: 'lettura_dati',
+          params: { forma: 'conteggio', num1 }
+        };
       } else {
         // Confronto tra due quantita
         question = `Ci sono più ${symbol} nel primo gruppo o nel secondo gruppo? <br /> Primo: ${symbol.repeat(num1)} <br /> Secondo: ${symbol.repeat(num2)}`;
         answer = num1 > num2 ? 'Primo gruppo' : num1 < num2 ? 'Secondo gruppo' : 'Sono uguali';
         hints = [`Conta le ${object} in ogni gruppo e confrontale`];
+        template = {
+          key: 'grado1.numeri.quantita.low',
+          family: 'lettura_dati',
+          params: { forma: 'confronto', num1, num2 }
+        };
       }
       
     } else if (difficulty === DIFFICULTY.MID) {
@@ -245,11 +311,21 @@ export function generateQuantitaExercises(topicId, difficulty = DIFFICULTY.LOW, 
         question = `Ci sono ${num1} ${object1} e ${num2} ${object2}. Quante ${object1} ci sono in più?`;
         answer = Math.abs(num1 - num2).toString();
         hints = [`Trova la differenza tra i due numeri`];
+        template = {
+          key: 'grado1.numeri.quantita.mid',
+          family: 'calcolo_diretto',
+          params: { forma: 'differenza', num1, num2 }
+        };
       } else {
         // Somma di quantita
         question = `Ci sono ${num1} ${object1} e ${num2} ${object2}. Quante ${object1.split(' ')[0]} ci sono in totale?`;
         answer = (num1 + num2).toString();
         hints = [`Aggiungi i due numeri insieme`];
+        template = {
+          key: 'grado1.numeri.quantita.mid',
+          family: 'calcolo_diretto',
+          params: { forma: 'totale', num1, num2 }
+        };
       }
       
     } else {
@@ -263,18 +339,33 @@ export function generateQuantitaExercises(topicId, difficulty = DIFFICULTY.LOW, 
           question = `Se hai ${num1} ${object} e ne aggiungi ${num2}, quante ${object} hai ora?`;
           answer = (num1 + num2).toString();
           hints = [`Fai l'addizione: ${num1} + ${num2}`];
+          template = {
+            key: 'grado1.numeri.quantita.diretto',
+            family: 'calcolo_diretto',
+            params: { num1, num2 }
+          };
           break;
         case 'inverso':
           // Domanda inversa: "Hai X, se ne avevi Y quante ho aggiunto?"
           question = `Hai ${num1 + num2} ${object}. Se ne avevi ${num1}, quante ${object} ho aggiunto?`;
           answer = num2.toString();
           hints = [`Sottrai il numero iniziale dal totale: ${num1 + num2} - ${num1} = ${num2}`];
+          template = {
+            key: 'grado1.numeri.quantita.inverso',
+            family: 'dato_mancante',
+            params: { totale: num1 + num2, num1 }
+          };
           break;
         case 'totale':
           // Confronto "X e Y, quanti in totale?"
           question = `Hai ${num1} ${object} nel primo gruppo e ${num2} ${object} nel secondo gruppo. Quante ${object} ci sono in totale?`;
           answer = (num1 + num2).toString();
           hints = [`Aggiungi i due numeri: ${num1} + ${num2}`];
+          template = {
+            key: 'grado1.numeri.quantita.totale',
+            family: 'calcolo_diretto',
+            params: { num1, num2 }
+          };
           break;
       }
     }
@@ -284,6 +375,7 @@ export function generateQuantitaExercises(topicId, difficulty = DIFFICULTY.LOW, 
       answer,
       difficulty,
       hints,
+      template,
       answerType: 'number',
       estimatedTime: 2,
       generator: 'generateQuantitaExercises'
@@ -304,7 +396,7 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, options, hints;
+    let question, answer, options, hints, template;
     
     if (difficulty === DIFFICULTY.LOW) {
       const num1 = randomInt(1, 10);
@@ -321,6 +413,11 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
           { id: 'eq', label: '=', correct: num1 === num2 }
         ];
         hints = [`Confronta ${num1} e ${num2}: quale è più grande?`];
+        template = {
+          key: 'grado1.numeri.confronto.low',
+          family: 'confronto',
+          params: { forma: 'simboli', num1, num2, opzioni: ['<', '=', '>'] }
+        };
       } else {
         // Ordinamento crescente
         const nums = [randomInt(1, 10), randomInt(1, 10), randomInt(1, 10)];
@@ -328,6 +425,11 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
         const sorted = [...nums].sort((a, b) => a - b);
         answer = sorted.join(', ');
         hints = [`Confronta i numeri a coppie per stabilire l'ordine`];
+        template = {
+          key: 'grado1.numeri.confronto.low',
+          family: 'confronto',
+          params: { forma: 'crescente', nums }
+        };
       }
 
     } else if (difficulty === DIFFICULTY.MID) {
@@ -340,11 +442,21 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
         question = `Quale numero è il più grande? ${num1}, ${num2}, ${num3}`;
         answer = Math.max(num1, num2, num3).toString();
         hints = [`Confronta i tre numeri tra loro, uno alla volta`];
+        template = {
+          key: 'grado1.numeri.confronto.mid',
+          family: 'confronto',
+          params: { forma: 'massimo', num1, num2, num3 }
+        };
       } else if (randomInt(0, 2) === 1) {
         // Confronto con domande
         question = `È vero che ${num1} è maggiore di ${num2}?`;
         answer = (num1 > num2).toString();
         hints = [`Confronta ${num1} e ${num2}`];
+        template = {
+          key: 'grado1.numeri.confronto.mid',
+          family: 'confronto',
+          params: { forma: 'maggiore', num1, num2 }
+        };
       } else {
         // Ordinamento decrescente
         const nums = [num1, num2, num3];
@@ -352,6 +464,11 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
         const sorted = [...nums].sort((a, b) => b - a);
         answer = sorted.join(', ');
         hints = [`Confronta i numeri a coppie, partendo dal più grande`];
+        template = {
+          key: 'grado1.numeri.confronto.mid',
+          family: 'confronto',
+          params: { forma: 'decrescente', nums }
+        };
       }
 
     } else {
@@ -370,12 +487,22 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
             { id: 'eq', label: '=', correct: num1 === num2 }
           ];
           hints = [`Confronta prima le decine, poi le unità`];
+          template = {
+            key: 'grado1.numeri.confronto.simboli',
+            family: 'confronto',
+            params: { num1, num2, opzioni: ['<', '=', '>'] }
+          };
           break;
         case 'testuale':
           // Testuale "Chi è più grande?"
           question = `Chi è più grande tra ${num1} e ${num2}?`;
           answer = num1 > num2 ? num1.toString() : num1 < num2 ? num2.toString() : 'Sono uguali';
           hints = [`Confronta i due numeri per vedere quale è maggiore`];
+          template = {
+            key: 'grado1.numeri.confronto.testuale',
+            family: 'confronto',
+            params: { num1, num2 }
+          };
           break;
         case 'vero_falso': {
           // Vero/falso "È vero che X > Y?"
@@ -407,6 +534,11 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
             { id: 'falso', label: 'falso', correct: answer === 'falso' }
           ];
           hints = [`Verifica se la relazione ${num1} ${comparison} ${otherNum} è corretta`];
+          template = {
+            key: 'grado1.numeri.confronto.vero_falso',
+            family: 'confronto',
+            params: { num1, comparison, otherNum, opzioni: ['falso', 'vero'] }
+          };
           break;
         }
       }
@@ -417,6 +549,7 @@ export function generateConfrontoExercises(topicId, difficulty = DIFFICULTY.LOW,
       answer,
       difficulty,
       hints,
+      template,
       options,
       generator: 'generateConfrontoExercises'
     });
@@ -438,7 +571,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints, options;
+    let question, answer, hints, options, template;
     let isAddition = randomInt(0, 1) === 0;
     
     if (difficulty === DIFFICULTY.LOW) {
@@ -453,18 +586,33 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             question = `Quanto fa ${num1} + ${num2}?`;
             answer = (num1 + num2).toString();
             hints = [`Conta con le dita: parti da ${num1} e aggiungi ${num2}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.low_diretto',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '+' }
+            };
             break;
           case 'problema':
             // Problema "Marco ha X, riceve Y, quanti ha?"
             question = `Marco ha ${num1} mele. Se ne riceve ${num2} dalla mamma, quante mele ha ora?`;
             answer = (num1 + num2).toString();
             hints = [`Aggiungi le mele nuove a quelle che aveva: ${num1} + ${num2}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.low_problema',
+              family: 'problema_contesto',
+              params: { num1, num2, operazione: '+' }
+            };
             break;
           case 'verifica':
             // Verifica "Se X + Y = ___, qual è il numero?"
             question = `Se ${num1} + ${num2} = ___ , qual è il numero mancante?`;
             answer = (num1 + num2).toString();
             hints = [`Calcola la somma: ${num1} + ${num2}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.low_verifica',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '+' }
+            };
             break;
         }
       } else {
@@ -476,18 +624,33 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             question = `Quanto fa ${num1} - ${num2}?`;
             answer = (num1 - num2).toString();
             hints = [`Togli ${num2} da ${num1}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.low_diretto',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '-' }
+            };
             break;
           case 'problema':
             // Problema "Marco ha X, perde Y, quanti ha?"
             question = `Marco ha ${num1} caramelle. Se ne mangia ${num2}, quante caramelle gli rimangono?`;
             answer = (num1 - num2).toString();
             hints = [`Sottrai le caramelle mangiate: ${num1} - ${num2}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.low_problema',
+              family: 'problema_contesto',
+              params: { num1, num2, operazione: '-' }
+            };
             break;
           case 'verifica':
             // Verifica "Se X - Y = ___, qual è il numero?"
             question = `Se ${num1} - ${num2} = ___ , qual è il numero mancante?`;
             answer = (num1 - num2).toString();
             hints = [`Calcola la differenza: ${num1} - ${num2}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.low_verifica',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '-' }
+            };
             break;
         }
       }
@@ -504,12 +667,22 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             question = `${num1} + ${num2} = ___`;
             answer = (num1 + num2).toString();
             hints = [`Fai l'addizione passo passo`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.mid_diretto',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '+' }
+            };
             break;
           case 'problema':
             // Problema "Marco ha X, riceve Y, quanti ha?"
             question = `Marco ha ${num1} matite. Se il papà gliene compra ${num2}, quante matite ha ora?`;
             answer = (num1 + num2).toString();
             hints = [`Aggiungi le matite nuove: ${num1} + ${num2}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.mid_problema',
+              family: 'problema_contesto',
+              params: { num1, num2, operazione: '+' }
+            };
             break;
           case 'verifica': {
             // Vero/falso "È vero che X + Y = Z?"
@@ -523,6 +696,11 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
               { id: 'falso', label: 'falso', correct: !correctAnswer }
             ];
             hints = [`Calcola ${num1} + ${num2} e confronta con ${z}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.mid_verifica',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '+', z, opzioni: ['falso', 'vero'] }
+            };
             break;
           }
         }
@@ -535,12 +713,22 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             question = `${num1} - ${num2} = ___`;
             answer = (num1 - num2).toString();
             hints = [`Pensa: ${num1} meno ${num2}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.mid_diretto',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '-' }
+            };
             break;
           case 'problema':
             // Problema "Marco ha X, perde Y, quanti ha?"
             question = `Marco ha ${num1} penne. Se ne perde ${num2}, quante penne gli rimangono?`;
             answer = (num1 - num2).toString();
             hints = [`Sottrai le penne perse: ${num1} - ${num2}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.mid_problema',
+              family: 'problema_contesto',
+              params: { num1, num2, operazione: '-' }
+            };
             break;
           case 'verifica': {
             // Vero/falso "È vero che X - Y = Z?"
@@ -554,6 +742,11 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
               { id: 'falso', label: 'falso', correct: !correctAnswer }
             ];
             hints = [`Calcola ${num1} - ${num2} e confronta con ${z}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.mid_verifica',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '-', z, opzioni: ['falso', 'vero'] }
+            };
             break;
           }
         }
@@ -571,12 +764,22 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             question = `Calcola: ${num1} + ${num2}`;
             answer = (num1 + num2).toString();
             hints = [`Usa la strategia del 10: ${num1} + ${num2} = (${num1} + ${10 - num1}) + (${num2} + ${num1 - 10})`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.high_diretto',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '+' }
+            };
             break;
           case 'problema':
             // Problema "Marco ha X, riceve Y, quanti ha?"
             question = `Marco ha ${num1} libri. Se ne riceve ${num2} in regalo, quanti libri ha ora?`;
             answer = (num1 + num2).toString();
             hints = [`Aggiungi i libri nuovi: ${num1} + ${num2}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.high_problema',
+              family: 'problema_contesto',
+              params: { num1, num2, operazione: '+' }
+            };
             break;
           case 'vero_falso': {
             // Vero/falso "È vero che X + Y = Z?"
@@ -590,6 +793,11 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
               { id: 'falso', label: 'falso', correct: !correctAnswer }
             ];
             hints = [`Calcola ${num1} + ${num2} e confronta con ${z}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.vero_falso',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '+', z, opzioni: ['falso', 'vero'] }
+            };
             break;
           }
         }
@@ -602,12 +810,22 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
             question = `Calcola: ${num1} - ${num2}`;
             answer = (num1 - num2).toString();
             hints = [`Scomponi: ${num1} - ${num2} = ${num1} - ${num1 - (num1 - num2)}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.high_diretto',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '-' }
+            };
             break;
           case 'problema':
             // Problema "Marco ha X, perde Y, quanti ha?"
             question = `Marco ha ${num1} biglie. Se ne perde ${num2} giocando, quante biglie gli rimangono?`;
             answer = (num1 - num2).toString();
             hints = [`Sottrai le biglie perse: ${num1} - ${num2}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.high_problema',
+              family: 'problema_contesto',
+              params: { num1, num2, operazione: '-' }
+            };
             break;
           case 'vero_falso': {
             // Vero/falso "È vero che X - Y = Z?"
@@ -621,6 +839,11 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
               { id: 'falso', label: 'falso', correct: !correctAnswer }
             ];
             hints = [`Calcola ${num1} - ${num2} e confronta con ${z}`];
+            template = {
+              key: 'grado1.numeri.addizione_sottrazione.vero_falso',
+              family: 'calcolo_diretto',
+              params: { num1, num2, operazione: '-', z, opzioni: ['falso', 'vero'] }
+            };
             break;
           }
         }
@@ -632,6 +855,7 @@ export function generateAddizioneSottrazioneExercises(topicId, difficulty = DIFF
       answer,
       difficulty,
       hints,
+      template,
       type: 'calcolo',
       answerType: 'number',
       options,
@@ -656,7 +880,7 @@ export function generateValorePosizionaleExercises(topicId, difficulty = DIFFICU
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
     
     if (difficulty === DIFFICULTY.LOW) {
       const num = randomInt(10, 20);
@@ -667,12 +891,22 @@ export function generateValorePosizionaleExercises(topicId, difficulty = DIFFICU
         question = `Scomponi il numero ${num} in decine e unità: ___ decine e ___ unità`;
         answer = `${tens}, ${units}`;
         hints = [`${tens} decine = ${tens * 10}, ${units} unità = ${units}`];
+        template = {
+          key: 'grado1.numeri.valore_posizionale.low',
+          family: 'composizione_scomposizione',
+          params: { forma: 'scomponi', num }
+        };
       } else {
         const missing = randomInt(0, 1) === 0 ? 'decine' : 'unità';
         const shown = missing === 'decine' ? units : tens;
         question = `Il numero ${num} ha ${shown} ${missing === 'decine' ? 'unità' : 'decine'}. Quante ${missing} ha?`;
         answer = (missing === 'decine' ? tens : units).toString();
         hints = [`Ricordati: ${num} = ${tens} decine + ${units} unità`];
+        template = {
+          key: 'grado1.numeri.valore_posizionale.low',
+          family: 'composizione_scomposizione',
+          params: { forma: 'mancante', num, missing, shown }
+        };
       }
       
     } else if (difficulty === DIFFICULTY.MID) {
@@ -684,10 +918,20 @@ export function generateValorePosizionaleExercises(topicId, difficulty = DIFFICU
         question = `Quante decine ci sono in ${num}?`;
         answer = tens.toString();
         hints = [`${num} = ${tens} decine + ${units} unità`];
+        template = {
+          key: 'grado1.numeri.valore_posizionale.mid',
+          family: 'composizione_scomposizione',
+          params: { forma: 'decine', num }
+        };
       } else {
         question = `Quante unità ci sono in ${num}?`;
         answer = units.toString();
         hints = [`${num} = ${tens} decine + ${units} unità`];
+        template = {
+          key: 'grado1.numeri.valore_posizionale.mid',
+          family: 'composizione_scomposizione',
+          params: { forma: 'unita', num }
+        };
       }
       
     } else {
@@ -699,10 +943,20 @@ export function generateValorePosizionaleExercises(topicId, difficulty = DIFFICU
         question = `Componi il numero con ${tens} decine e ${units} unità`;
         answer = num.toString();
         hints = [`${tens} decine = ${tens * 10}, ${units} unità = ${units}, somma = ${tens * 10 + units}`];
+        template = {
+          key: 'grado1.numeri.valore_posizionale.high',
+          family: 'composizione_scomposizione',
+          params: { forma: 'componi', tens, units }
+        };
       } else {
         question = `Che numero si ottiene aggiungendo ${tens * 10} e ${units}?`;
         answer = num.toString();
         hints = [`${tens * 10} + ${units} = ${tens * 10 + units}`];
+        template = {
+          key: 'grado1.numeri.valore_posizionale.high',
+          family: 'composizione_scomposizione',
+          params: { forma: 'somma', decine: tens * 10, units }
+        };
       }
     }
     
@@ -711,6 +965,7 @@ export function generateValorePosizionaleExercises(topicId, difficulty = DIFFICU
       answer,
       difficulty,
       hints,
+      template,
       type: 'calcolo',
       answerType: 'number',
       estimatedTime: 4,
@@ -733,7 +988,7 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
   const exercises = [];
   
   for (let i = 0; i < count; i++) {
-    let question, answer, hints;
+    let question, answer, hints, template;
     
     if (difficulty === DIFFICULTY.LOW) {
       const variant = randomChoice(['addizione', 'mancante_a_5']);
@@ -746,6 +1001,11 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
           question = `Calcola mentalmente: ${num} + ${add}`;
           answer = (num + add).toString();
           hints = [`Usa le dita: parti da ${num} e aggiungi ${add}`];
+          template = {
+            key: 'grado1.numeri.calcolo_mentale.low_addizione',
+            family: 'calcolo_diretto',
+            params: { num, add }
+          };
           break;
         }
         case 'mancante_a_5': {
@@ -754,6 +1014,11 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
           question = `Quanto manca a ${numToFive} per arrivare a 5?`;
           answer = (5 - numToFive).toString();
           hints = [`Calcola 5 - ${numToFive}`];
+          template = {
+            key: 'grado1.numeri.calcolo_mentale.mancante_a_5',
+            family: 'dato_mancante',
+            params: { numToFive }
+          };
           break;
         }
       }
@@ -767,6 +1032,11 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
           question = `Quanto manca a ${num1} per arrivare a 10?`;
           answer = (10 - num1).toString();
           hints = [`10 - ${num1} = ${10 - num1}`];
+          template = {
+            key: 'grado1.numeri.calcolo_mentale.mid',
+            family: 'calcolo_diretto',
+            params: { strategy, num: num1 }
+          };
           break;
         }
           
@@ -775,6 +1045,11 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
           question = `Qual è il doppio di ${num2}?`;
           answer = (num2 * 2).toString();
           hints = [`${num2} + ${num2} = ${num2 * 2}`];
+          template = {
+            key: 'grado1.numeri.calcolo_mentale.mid',
+            family: 'calcolo_diretto',
+            params: { strategy, num: num2 }
+          };
           break;
         }
           
@@ -783,6 +1058,11 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
           question = `Quanto fa ${num3} + ${num3 + 1}?`;
           answer = (num3 + (num3 + 1)).toString();
           hints = [`Pensa al doppio di ${num3} più 1`];
+          template = {
+            key: 'grado1.numeri.calcolo_mentale.mid',
+            family: 'calcolo_diretto',
+            params: { strategy, num: num3, altro: num3 + 1 }
+          };
           break;
         }
       }
@@ -798,6 +1078,11 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
           question = `Calcola rapidamente: ${num1} + ${num2}`;
           answer = (num1 + num2).toString();
           hints = [`Usa la strategia che preferisci: ${num1} + ${num2} = (${num1} + ${10 - num1}) + (${num2} - ${10 - num1}) = 10 + ${num2 - (10 - num1)} = ${num1 + num2}`];
+          template = {
+            key: 'grado1.numeri.calcolo_mentale.high_addizione',
+            family: 'calcolo_diretto',
+            params: { num1, num2 }
+          };
           break;
         }
         case 'strategia_amici_20': {
@@ -810,6 +1095,11 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
               question = `Quanto manca a ${numA} per arrivare a 20?`;
               answer = (20 - numA).toString();
               hints = [`20 - ${numA} = ${20 - numA}`];
+              template = {
+                key: 'grado1.numeri.calcolo_mentale.strategia_amici_20',
+                family: 'calcolo_diretto',
+                params: { subStrategy, num: numA }
+              };
               break;
             }
             case 'doppio_high': {
@@ -817,6 +1107,11 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
               question = `Qual è il doppio di ${numB}?`;
               answer = (numB * 2).toString();
               hints = [`${numB} + ${numB} = ${numB * 2}`];
+              template = {
+                key: 'grado1.numeri.calcolo_mentale.strategia_amici_20',
+                family: 'calcolo_diretto',
+                params: { subStrategy, num: numB }
+              };
               break;
             }
           }
@@ -830,6 +1125,7 @@ export function generateCalcoloMentaleExercises(topicId, difficulty = DIFFICULTY
       answer,
       difficulty,
       hints,
+      template,
       type: 'calcolo',
       answerType: 'number',
       points: [2, 3, 4],
